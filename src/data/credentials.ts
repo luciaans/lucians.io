@@ -1,5 +1,3 @@
-export type CredentialCategory = "All" | "Certificate" | "HKI" | "Internship";
-
 export type CredentialItem = {
     id: string;
     title: string;

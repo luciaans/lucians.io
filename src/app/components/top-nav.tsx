@@ -4,7 +4,7 @@ import { useGlobal } from "../../context-providers/global-provider";
 import LanguageSwitch from "./language-switch";
 import LuciansMark from "./lucians-mark";
 import ThemeIcon from "./theme-icon";
-import { sections, useActiveSection } from "./sections";
+import { navigateSection, sections, useActiveSection } from "./sections";
 
 type TopNavProps = {
     isLight: boolean;
@@ -20,7 +20,8 @@ export default function TopNav({ isLight, toggleTheme, overCover = false }: TopN
     const link = (label: string) => (
         <a
             key={label}
-            href={"/#" + label.toLowerCase()}
+            href={"/" + label}
+            onClick={navigateSection}
             aria-current={active === label.toLowerCase() ? "location" : undefined}
         >
             <span data-label={t(label === "About" ? "About me" : label)}>
@@ -44,7 +45,8 @@ export default function TopNav({ isLight, toggleTheme, overCover = false }: TopN
                 {sections.slice(0, 2).map(link)}
                 <a
                     className="brand"
-                    href="/#top"
+                    href="/Home"
+                    onClick={navigateSection}
                     aria-label={`Lucians · ${t("Home")}`}
                     aria-current={!active ? "location" : undefined}
                 >

@@ -4,113 +4,51 @@ import { useGlobal } from "../../context-providers/global-provider";
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { credentials, type CredentialCategory, type CredentialItem } from "../../data/credentials";
-
-const CATEGORIES: CredentialCategory[] = ["All", "Certificate", "HKI", "Internship"];
+import { credentials, type CredentialItem } from "../../data/credentials";
 
 const UNDERLINE =
     "underline decoration-[color-mix(in_srgb,var(--foreground-color)_35%,transparent)] decoration-1 underline-offset-[5px] outline-none transition-opacity duration-150 hover:decoration-foreground focus-visible:decoration-foreground";
 
 export default function Credentials() {
     const { t, language } = useGlobal();
-    const [selectedCategory, setSelectedCategory] = useState<CredentialCategory>("All");
     const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-    const filteredCredentials =
-        selectedCategory === "All" ? credentials : credentials.filter((c) => c.category === selectedCategory);
 
     return (
         <>
-            <header>
-                {/* Filter tabs */}
-                <div className="flex flex-wrap items-center gap-3 text-[13px] lowercase">
-                    {CATEGORIES.map((cat) => (
+            <section className="credential-grid" aria-label={t("Credentials list")}>
+                {credentials.map((item, idx) => (
+                    <figure key={item.id}>
                         <button
-                            key={cat}
                             type="button"
-                            aria-pressed={selectedCategory === cat}
-                            onClick={() => setSelectedCategory(cat)}
-                            className={`rounded px-2.5 py-1 transition-opacity ${
-                                selectedCategory === cat
-                                    ? "bg-[color-mix(in_srgb,var(--foreground-color)_12%,transparent)] opacity-100"
-                                    : "opacity-70 hover:opacity-100"
-                            }`}
+                            onClick={() => setOpenIndex(idx)}
+                            aria-label={language === "id" ? "Perbesar " + item.title : "View " + item.title + " larger"}
                         >
-                            {t(cat)}
+                            <Image
+                                src={item.image}
+                                alt={item.title}
+                                width={item.width}
+                                height={item.height}
+                                loading="lazy"
+                                sizes="(min-width: 1100px) 22vw, (min-width: 601px) 45vw, 92vw"
+                            />
                         </button>
-                    ))}
-                </div>
-            </header>
-
-            <section
-                aria-label={t("Credentials list")}
-                className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-16"
-            >
-                {filteredCredentials.map((item, idx) => {
-                    const globalIndex = credentials.findIndex((c) => c.id === item.id);
-                    return (
-                        <figure
-                            key={item.id}
-                            className="group flex flex-col justify-between overflow-hidden rounded-[6px] border border-[color-mix(in_srgb,var(--foreground-color)_8%,transparent)] bg-[color-mix(in_srgb,var(--foreground-color)_2%,transparent)] p-4 transition-colors duration-200 hover:border-[color-mix(in_srgb,var(--foreground-color)_18%,transparent)]"
-                        >
-                            <button
-                                type="button"
-                                onClick={() => setOpenIndex(globalIndex)}
-                                aria-label={language === "id" ? "Perbesar " + item.title : `View ${item.title} larger`}
-                                className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[4px] bg-[color-mix(in_srgb,var(--foreground-color)_5%,transparent)] outline-none focus-visible:ring-1 focus-visible:ring-foreground cursor-pointer"
-                            >
-                                <Image
-                                    src={item.image}
-                                    alt={item.title}
-                                    width={item.width}
-                                    height={item.height}
-                                    loading="lazy"
-                                    sizes="(min-width: 1024px) 50vw, 100vw"
-                                    className="h-full w-full object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                                />
-                                <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-[rgb(0_0_0/0.65)] px-3 py-1 font-geistMono text-[11px] text-dark-foreground opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100">
-                                    zoom image
-                                </span>
-                            </button>
-
-                            <figcaption className="mt-4 flex flex-col gap-2 font-geistMono text-[13px]">
-                                <div className="flex items-center justify-between gap-2">
-                                    <span className="rounded bg-[color-mix(in_srgb,var(--foreground-color)_10%,transparent)] px-2 py-0.5 text-[11px] uppercase tracking-wide opacity-75">
-                                        {t(item.category)}
-                                    </span>
-                                    <span className="tabular-nums opacity-75 text-[12px]">{t(item.date)}</span>
-                                </div>
-
-                                <h3 className="font-semibold text-[15px] leading-snug tracking-tight text-foreground">
-                                    {item.title}
-                                </h3>
-
-                                <p className="text-[13px] opacity-70">{item.issuer}</p>
-
-                                {item.credentialId && (
-                                    <p className="font-mono text-[12px] tabular-nums opacity-50">
-                                        ID: {item.credentialId}
-                                    </p>
-                                )}
-
-                                {item.verifyLink && (
-                                    <div className="mt-2">
-                                        <a
-                                            href={item.verifyLink}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className={`${UNDERLINE} text-[12px] opacity-60 hover:opacity-100`}
-                                        >
-                                            {t("verify certificate")} ↗
-                                        </a>
-                                    </div>
-                                )}
-                            </figcaption>
-                        </figure>
-                    );
-                })}
+                        <figcaption>
+                            <div className="credential-meta">
+                                <span>{t(item.category)}</span>
+                                <time>{t(item.date)}</time>
+                            </div>
+                            <h3>{item.title}</h3>
+                            <p>{item.issuer}</p>
+                            {item.credentialId && <small>ID: {item.credentialId}</small>}
+                            {item.verifyLink && (
+                                <a href={item.verifyLink} target="_blank" rel="noopener noreferrer">
+                                    {t("verify certificate")} &#8599;
+                                </a>
+                            )}
+                        </figcaption>
+                    </figure>
+                ))}
             </section>
-
             <Lightbox index={openIndex} items={credentials} onClose={() => setOpenIndex(null)} onStep={setOpenIndex} />
         </>
     );

@@ -1,5 +1,4 @@
 import { ImageResponse } from "next/og";
-import Monogram from "./components/monogram";
 
 export const runtime = "edge";
 export const alt = "Lucians";
@@ -7,14 +6,15 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
-    const [inter, mono] = await Promise.all(
+    const [inter, mono, logo] = await Promise.all(
         [
             new URL("../../node_modules/@fontsource/inter/files/inter-latin-900-normal.woff", import.meta.url),
             new URL(
                 "../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff",
                 import.meta.url
             ),
-        ].map((font) => fetch(font).then((res) => res.arrayBuffer()))
+            new URL("../../public/orbit.png", import.meta.url),
+        ].map((asset) => fetch(asset).then((res) => res.arrayBuffer()))
     );
     return new ImageResponse(
         <div
@@ -39,7 +39,7 @@ export default async function OpenGraphImage() {
                     letterSpacing: "0.1em",
                 }}
             >
-                <Monogram width={108} height={79} fill="#7775ac" />
+                <img src={logo as unknown as string} alt="" width={128} height={78} />
                 <span>LUCIANS.MY.ID</span>
             </div>
             <div

@@ -1,5 +1,5 @@
 ﻿"use client";
-import Footer from "./components/footer";
+import Footer, { StarDivider } from "./components/footer";
 import About from "./about/section";
 import CaseStack, { showProject } from "./components/case-stack";
 import Credentials from "./credentials/section";
@@ -23,6 +23,7 @@ function Opening() {
     useLayoutEffect(() => {
         if (
             !firstVisit ||
+            !["/", "/home"].includes(location.pathname.toLowerCase()) ||
             (location.hash && location.hash !== "#top") ||
             window.matchMedia("(prefers-reduced-motion: reduce)").matches
         )
@@ -80,7 +81,7 @@ function Opening() {
                 { duration: isLogo ? 1750 : 1830, fill: "backwards" }
             );
         }
-        const logo = flyIn(brand.querySelector("svg")!, true);
+        const logo = flyIn(brand.querySelector(".orbit-logo")!, true);
         const orb = flyIn(brand.querySelector("[data-slot='live-orb']")!, false);
         const timer = window.setTimeout(() => setVisible(false), 2300);
         return () => {
@@ -110,7 +111,7 @@ export default function Home() {
     const ready = isMobile !== null;
     useLayoutEffect(() => {
         if (!ready) return;
-        const target = document.getElementById(location.hash.slice(1));
+        const target = document.getElementById(location.hash.slice(1) || location.pathname.slice(1).toLowerCase());
         target?.scrollIntoView({ behavior: "instant" });
         if (target?.matches(".cases article")) showProject(target.id);
         finishTransition();
@@ -128,8 +129,13 @@ export default function Home() {
                     const id = label.toLowerCase();
                     return (
                         <section key={id} id={id} aria-labelledby={id + "-title"} className={"folio chapter " + id}>
+                            {i > 0 && <StarDivider />}
                             <header className="section-title">
-                                <span aria-hidden="true">0{i + 1}</span>
+                                <svg className="title-stars" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                                    <path d="M25 10C28 29 31 32 49 35C31 38 28 41 25 60C22 41 19 38 1 35C19 32 22 29 25 10Z" />
+                                    <path d="M50 0Q51 11 62 12Q51 13 50 24Q49 13 38 12Q49 11 50 0Z" />
+                                    <path d="M53 41Q54 49 62 50Q54 51 53 59Q52 51 44 50Q52 49 53 41Z" />
+                                </svg>
                                 <h2 id={id + "-title"}>{t(label === "About" ? "About me" : label)}</h2>
                             </header>
                             <Section />

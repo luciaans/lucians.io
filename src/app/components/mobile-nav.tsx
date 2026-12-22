@@ -4,7 +4,7 @@ import { EnvelopeSimpleIcon } from "@phosphor-icons/react/dist/csr/EnvelopeSimpl
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { sections, useActiveSection } from "./sections";
+import { navigateSection, sections, useActiveSection } from "./sections";
 import { GithubLogoIcon } from "@phosphor-icons/react/dist/csr/GithubLogo";
 import { LinkedinLogoIcon } from "@phosphor-icons/react/dist/csr/LinkedinLogo";
 import { DiscordLogoIcon } from "@phosphor-icons/react/dist/csr/DiscordLogo";
@@ -31,6 +31,10 @@ interface MobileNavProps {
 
 export default function MobileNav({ isLight, toggleTheme }: MobileNavProps) {
     const [open, setOpen] = useState(false);
+    function handleNavigation(event: React.MouseEvent<HTMLAnchorElement>) {
+        setOpen(false);
+        navigateSection(event);
+    }
     const { t } = useGlobal();
     const active = useActiveSection();
 
@@ -62,8 +66,8 @@ export default function MobileNav({ isLight, toggleTheme }: MobileNavProps) {
                 style={{ backgroundColor: bg }}
             >
                 <a
-                    href="/#top"
-                    onClick={() => setOpen(false)}
+                    href="/Home"
+                    onClick={handleNavigation}
                     aria-label={`Lucians · ${t("Home")}`}
                     className="brand mr-auto pl-5"
                 >
@@ -128,13 +132,13 @@ export default function MobileNav({ isLight, toggleTheme }: MobileNavProps) {
                                         transition={{ delay: i * 0.07 + 0.08, duration: 0.28, ease: "easeOut" }}
                                     >
                                         <a
-                                            href={i === 0 ? "/#top" : "/#" + label.toLowerCase()}
+                                            href={"/" + label}
                                             aria-current={
                                                 (i === 0 ? !active : active === label.toLowerCase())
                                                     ? "location"
                                                     : undefined
                                             }
-                                            onClick={() => setOpen(false)}
+                                            onClick={handleNavigation}
                                             className="block aria-[current=location]:underline underline-offset-8 text-center display-type tracking-tight text-[clamp(16px,4.8vw,36px)] py-3"
                                             style={{ color: fg }}
                                         >

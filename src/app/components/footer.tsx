@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useGlobal } from "../../context-providers/global-provider";
 import FluidType from "./fluid-type";
-import { starPath } from "./monogram";
+const starPath = "M155 10C157 28 162 33 180 36C162 39 157 44 155 62C152 44 147 39 129 36C147 33 152 28 155 10Z";
 
 const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", timeStyle: "medium" });
 const year = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", year: "numeric" });
@@ -23,19 +23,25 @@ function FooterDetails() {
     );
 }
 
+export function StarDivider() {
+    return (
+        <div className="star-divider" aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+                <svg key={i} viewBox="129 10 51 52" fill="currentColor">
+                    <path d={starPath} />
+                </svg>
+            ))}
+        </div>
+    );
+}
+
 export default function Footer() {
     const { t, isLight } = useGlobal();
     return (
         <footer>
             <div className="footer-contact">
                 <span>{t("Have something in mind?")}</span>
-                <div className="footer-stars" aria-hidden="true">
-                    {[0, 1, 2].map((i) => (
-                        <svg key={i} viewBox="129 10 51 52" fill="currentColor">
-                            <path d={starPath} />
-                        </svg>
-                    ))}
-                </div>
+                <StarDivider />
                 <a href="mailto:rizqialqadrie@gmail.com">
                     {t("Let’s talk")} <span aria-hidden="true">&#8599;</span>
                 </a>

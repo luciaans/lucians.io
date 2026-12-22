@@ -3,6 +3,7 @@ import { InstagramLogoIcon } from "@phosphor-icons/react/dist/csr/InstagramLogo"
 import { DiscordLogoIcon } from "@phosphor-icons/react/dist/csr/DiscordLogo";
 import GithubActivity from "./github-activity";
 import { useGlobal } from "../../context-providers/global-provider";
+import { navigateSection } from "./sections";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { useReducedMotion } from "framer-motion";
@@ -139,7 +140,9 @@ export default function FrontPage() {
                 return (
                     <>
                         <div>{t("I build apps and interactive maps.")}</div>
-                        <a href="#about">{t("About me")} &rarr;</a>
+                        <a href="/About" onClick={navigateSection}>
+                            {t("About me")} &rarr;
+                        </a>
                     </>
                 );
             case "projects":
