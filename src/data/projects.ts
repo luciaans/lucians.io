@@ -8,6 +8,7 @@ export type Project = {
     year: string;
     /** Omit to show the project without sending anyone anywhere. */
     link?: string;
+    repo?: string;
     linkLabel?: string;
     /** Small raster preview, rendered from the original artwork or screenshot. */
     thumb: string;
@@ -54,6 +55,40 @@ export type Shot = {
 };
 
 export const projects: Project[] = [
+    {
+        index: "06",
+        slug: "orca-scribe",
+        name: "Orca Scribe",
+        description:
+            "AI agent skills to compare papers, draft manuscripts, check citations and export to DOCX, PDF or LaTeX.",
+        tech: ["Agent Skills", "Python", "Shell", "PowerShell"],
+        year: "2026",
+        link: "https://orca-scribe-web.vercel.app/",
+        repo: "https://github.com/Hytam-Tech/orca-scribe",
+        thumb: "/projects/orca-preview.webp",
+    },
+    {
+        index: "07",
+        slug: "posestrip",
+        name: "PoseStrip",
+        description: "Create photo strips and Instagram Stories in your browser. Photos stay on your device.",
+        tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS"],
+        year: "2026",
+        link: "https://posestrip.web.id/",
+        repo: "https://github.com/luciaans/PoseStrip",
+        thumb: "/projects/posestrip-preview.webp",
+    },
+    {
+        index: "08",
+        slug: "sidis",
+        name: "SIDIS",
+        description: "Staff at Pesantren Al-Jihad can log incidents, review student histories and export PDF reports.",
+        tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
+        year: "2026",
+        link: "https://sijaga-ponpes-al-jihad.web.id/",
+        repo: "https://github.com/luciaans/Sidis",
+        thumb: "/projects/sidis-dashboard.webp",
+    },
     {
         index: "01",
         slug: "masjid-nurrudin",
@@ -141,16 +176,17 @@ export const projects: Project[] = [
     {
         index: "02",
         slug: "poniva",
+        repo: "https://github.com/luciaans/Poniva",
         name: "PONIVA - Pontianak Interactive Visualization",
         description:
             "A public-facing population data platform for Pontianak, combining an interactive map with a demographic dashboard.",
-        tech: ["JavaScript", "Leaflet.js", "Chart.js", "Tailwind CSS", "GeoJSON"],
+        tech: ["JavaScript", "Leaflet.js", "Chart.js", "GeoJSON"],
         year: "2025",
         link: "https://poniva-diskominfo-ptk.vercel.app/",
         linkLabel: "Visit live PONIVA ↗",
-        thumb: "/projects/poniva-thumbnail.jpg",
+        thumb: "/projects/poniva-population-map.webp",
         page: {
-            tagline: "An interactive demographic dashboard for exploring Pontianak's population data.",
+            tagline: "Explore population data across Pontianak's 6 districts and 29 urban villages.",
             about: [
                 "Developed during my internship with the Pontianak City Department of Communication and Informatics, PONIVA brings population indicators and geographic data together in one public-facing web platform. It combines a demographic dashboard with an interactive map so visitors can explore population information across the city.",
             ],
@@ -202,16 +238,17 @@ export const projects: Project[] = [
     {
         index: "03",
         slug: "kalimas-gallery",
-        name: "Kalimas Digital Gallery",
+        repo: "https://github.com/luciaans/Kalimasite",
+        name: "Kalimasite",
         description:
             "A digital home for Desa Kalimas, bringing village stories, population data, local maps, and community galleries together in one accessible website.",
-        tech: ["HTML5", "CSS3", "Bootstrap", "JavaScript"],
+        tech: ["Astro", "HTML5", "CSS3", "Bootstrap 5"],
         year: "2025",
         link: "https://website-gallery-desa-kalimas.vercel.app/",
         linkLabel: "Visit live village website ↗",
-        thumb: "/projects/kalimas-thumbnail.jpg",
+        thumb: "/projects/kalimas-preview.webp",
         page: {
-            tagline: "Discover the stories, people, and places that make up Desa Kalimas.",
+            tagline: "Find village news, service schedules and annual budgets for Desa Kalimas.",
             about: [
                 "Kalimas Digital Gallery gives residents and visitors one place to learn about Desa Kalimas in Sungai Kakap, Kubu Raya. Explore the village's history and leadership, browse population statistics, discover the potential of each dusun, and view local maps and photo galleries.",
             ],
@@ -303,7 +340,7 @@ export const projects: Project[] = [
             "An offline-first Flutter app for tracking weight, calories, meals, and health goals, with a meme cat companion.",
         tech: ["Flutter", "Dart", "Riverpod", "SQLite (Drift)"],
         year: "2026",
-        link: "https://github.com/luciaans/ScaleUp",
+        repo: "https://github.com/luciaans/ScaleUp",
         linkLabel: "View source on GitHub",
         thumb: "/projects/scaleup-showcase.jpg",
         page: {
@@ -389,6 +426,7 @@ export const projects: Project[] = [
     {
         index: "05",
         slug: "mutabaah",
+        repo: "https://github.com/luciaans/Mutaba.ah",
         name: "MUTABA’AH",
         description:
             "A prayer attendance and student monitoring platform for pesantren, with class-based records and reports.",
@@ -396,9 +434,9 @@ export const projects: Project[] = [
         year: "2026",
         link: "https://www.mutaba-ah.web.id",
         linkLabel: "Visit MUTABA’AH ↗",
-        thumb: "/projects/mutabaah-thumbnail.jpg",
+        thumb: "/projects/mutabaah-summary.webp",
         page: {
-            tagline: "A daily worship monitoring workspace for pesantren administrators and student advisors.",
+            tagline: "Record prayer attendance by class and export reports for each student.",
             about: [
                 "MUTABA’AH helps pesantren record students’ daily prayers and follow attendance across classes. Administrators and advisors can manage student records, review progress, and prepare reports from one web application.",
             ],
@@ -495,11 +533,3 @@ const when = (p: Project) => {
 
 /** Newest first; projects from the same year keep their order above. */
 export const projectsByDate = [...projects].sort((a, b) => when(b) - when(a));
-
-/** sessionStorage key for the last project page viewed, so the strip can return to it. */
-export const LAST_PROJECT_KEY = "projects-last-viewed";
-
-/** Where a project's tile or button leads: its own page, its outside link, or nowhere. */
-export const projectHref = (p: Project) => (p.page ? `/projects/${p.slug}` : p.link);
-
-export const isExternal = (href: string) => /^https?:/.test(href);

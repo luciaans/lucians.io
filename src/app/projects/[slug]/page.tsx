@@ -1,6 +1,5 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { projects } from "../../../data/projects";
-import ProjectPage from "./project-page";
 
 export const dynamicParams = false;
 
@@ -27,5 +26,5 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
 export default function Page({ params }: { params: { slug: string } }) {
     const project = projects.find((p) => p.slug === params.slug && p.page);
     if (!project) notFound();
-    return <ProjectPage slug={project.slug} />;
+    redirect("/#" + project.slug);
 }

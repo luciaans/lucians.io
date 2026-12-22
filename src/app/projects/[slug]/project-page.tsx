@@ -9,15 +9,7 @@ import { useGlobal } from "../../../context-providers/global-provider";
 import MobileNav from "../../components/mobile-nav";
 import TopNav from "../../components/top-nav";
 import InlineLink from "../../components/inline-link";
-import {
-    LAST_PROJECT_KEY,
-    projects,
-    projectsByDate,
-    type Project,
-    type Prose,
-    type Shot,
-    type StoryBlock,
-} from "../../../data/projects";
+import { projects, projectsByDate, type Project, type Prose, type Shot, type StoryBlock } from "../../../data/projects";
 import { finishTransition, isTransitioning, pushWithTransition } from "../../../lib/view-transition";
 
 /** One centred frame holds everything, so text and media share both edges. */
@@ -31,7 +23,7 @@ const MEDIA =
     "block aspect-video h-auto w-full rounded-[6px] bg-black shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground-color)_8%,transparent)]";
 
 export default function ProjectPage({ slug }: { slug: string }) {
-    const { isLight, isMobile, toggleTheme } = useGlobal();
+    const { t, isLight, isMobile, toggleTheme } = useGlobal();
     const router = useRouter();
     const project = projects.find((p) => p.slug === slug);
     const [still, setStill] = useState(false);
@@ -99,9 +91,6 @@ export default function ProjectPage({ slug }: { slug: string }) {
     useEffect(() => {
         if (isMobile !== null) finishTransition();
     }, [isMobile]);
-    useEffect(() => {
-        sessionStorage.setItem(LAST_PROJECT_KEY, slug);
-    }, [slug]);
 
     // Previous and next follow the strip's order and wrap around, so there's always somewhere to go.
     const pages = projectsByDate.filter((p) => p.page);
@@ -144,28 +133,33 @@ export default function ProjectPage({ slug }: { slug: string }) {
                 transition={{ duration: 0.5, ease: "easeOut" }}
                 className={`${FRAME} px-6 pb-40 font-geistSans lg:box-content ${page.cover ? "pt-10 lg:pt-14" : "pt-28 lg:pt-40"}`}
             >
-                <header>
+                <header className="case-detail">
                     <Link
-                        href="/projects"
+                        href={"/#" + slug}
                         onClick={(e) => {
                             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                             e.preventDefault();
                             // The reverse of opening a project: this page slides off to the right, uncovering the strip.
-                            pushWithTransition(router, "/projects", "back");
+                            pushWithTransition(router, "/#" + slug, "back");
                         }}
                         className={`text-[14px] ${MUTED} outline-none transition-colors hover:text-foreground focus-visible:text-foreground`}
                     >
-                        ← Projects
+                        ← {t("Projects")}
                     </Link>
-                    <h1 className="mt-10 text-[28px] font-medium leading-[1.2] tracking-[-0.015em]">{project.name}</h1>
-                    <p className={`mt-1 text-[16px] ${MUTED}`}>{page.tagline}</p>
+                    <div className="small-type mt-8">
+                        {project.year} &nbsp; / &nbsp; {project.tech.join(" + ")}
+                    </div>
+                    <h1 className="mt-4 text-[28px] font-medium leading-[1.2] tracking-[-0.015em]">{project.name}</h1>
+                    <p className={`mt-1 text-[16px] ${MUTED}`}>{t(page.tagline)}</p>
                     <p className={`${BODY} mt-8`}>
                         <Parts parts={page.about} />
                     </p>
                     {project.link && (
                         <p className="mt-4 text-[14px]">
                             <InlineLink href={project.link}>
-                                {project.linkLabel ?? new URL(project.link).hostname.replace(/^www\./, "")}
+                                {project.linkLabel
+                                    ? t(project.linkLabel)
+                                    : new URL(project.link).hostname.replace(/^www\./, "")}
                             </InlineLink>
                         </p>
                     )}
@@ -189,7 +183,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
                     ) : (
                         <Image
                             src={page.poster}
-                            alt={`${project.name}, ${page.tagline}`}
+                            alt={`${project.name}, ${t(page.tagline)}`}
                             width={1920}
                             height={1080}
                             priority
@@ -204,7 +198,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
 
                 {pages.length > 1 && (
                     <nav
-                        aria-label="More projects"
+                        aria-label={t("More projects")}
                         className="mt-24 flex items-start justify-between gap-6 border-t border-[color-mix(in_srgb,var(--foreground-color)_10%,transparent)] pt-6"
                     >
                         <PagerLink project={prev} direction="back" />
@@ -224,6 +218,7 @@ const CARD_FOLLOW = 0.25; // share of the remaining distance the card covers eac
  * tagline that trails the cursor; clicking slides over to it the same way the strip does.
  */
 function PagerLink({ project, direction }: { project: Project; direction: "back" | "forward" }) {
+    const { t } = useGlobal();
     const router = useRouter();
     const cardRef = useRef<HTMLSpanElement>(null);
     const follow = useRef({ x: 0, y: 0, tx: 0, ty: 0, raf: 0 });
@@ -284,7 +279,7 @@ function PagerLink({ project, direction }: { project: Project; direction: "back"
             }}
             className={`group relative flex flex-col gap-1 outline-none ${back ? "items-start" : "items-end text-right"}`}
         >
-            <span className={`font-geistMono text-[12px] ${MUTED}`}>{back ? "previous" : "next"}</span>
+            <span className={`font-geistMono text-[12px] ${MUTED}`}>{t(back ? "previous" : "next")}</span>
             <span className="text-[16px] decoration-1 underline-offset-4 group-hover:underline group-focus-visible:underline">
                 {back ? `← ${project.name}` : `${project.name} →`}
             </span>
@@ -309,7 +304,7 @@ function PagerLink({ project, direction }: { project: Project; direction: "back"
                 </span>
                 {project.page?.tagline && (
                     <span className={`mt-0.5 block px-1 pb-1 text-[13px] leading-[1.45] ${MUTED}`}>
-                        {project.page.tagline}
+                        {t(project.page.tagline)}
                     </span>
                 )}
             </span>
@@ -319,6 +314,7 @@ function PagerLink({ project, direction }: { project: Project; direction: "back"
 
 /** The story as quiet sections of prose, with the clips set wider between them. */
 function Story({ blocks, still }: { blocks: StoryBlock[]; still: boolean }) {
+    const { t } = useGlobal();
     return (
         <div className="mt-24 flex flex-col">
             {blocks.map((block, i) => {
@@ -328,7 +324,7 @@ function Story({ blocks, still }: { blocks: StoryBlock[]; still: boolean }) {
                             key={i}
                             className={`mb-3 text-[16px] font-medium leading-[1.6] [&:not(:first-child)]:mt-16`}
                         >
-                            {block.text}
+                            {t(block.text)}
                         </h2>
                     );
                 }
@@ -340,7 +336,7 @@ function Story({ blocks, still }: { blocks: StoryBlock[]; still: boolean }) {
                         <Image
                             key={i}
                             src={block.src}
-                            alt={block.alt}
+                            alt={t(block.alt)}
                             width={block.width}
                             height={block.height}
                             sizes="(min-width: 1024px) 40rem, 100vw"
@@ -370,12 +366,13 @@ function Story({ blocks, still }: { blocks: StoryBlock[]; still: boolean }) {
 }
 
 function Parts({ parts }: { parts: Prose }) {
+    const { t } = useGlobal();
     return parts.map((part, i) =>
         typeof part === "string" ? (
-            part
+            t(part)
         ) : (
             <InlineLink key={i} href={part.href}>
-                {part.text}
+                {t(part.text)}
             </InlineLink>
         )
     );

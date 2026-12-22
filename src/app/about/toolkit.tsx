@@ -1,6 +1,10 @@
-import type { CSSProperties } from "react";
-import { TerminalIcon } from "@phosphor-icons/react/dist/csr/Terminal";
+import Mascot, { type Jelly } from "./mascot";
+import { motion, useReducedMotion, useSpring } from "framer-motion";
+import { useGlobal } from "../../context-providers/global-provider";
+import { ChartLineIcon } from "@phosphor-icons/react/dist/csr/ChartLine";
+import { FileXlsIcon } from "@phosphor-icons/react/dist/csr/FileXls";
 import {
+    siChartdotjs,
     siCss,
     siDocker,
     siExpress,
@@ -9,6 +13,7 @@ import {
     siGithub,
     siHtml5,
     siJavascript,
+    siJson,
     siLeaflet,
     siLinux,
     siLua,
@@ -30,125 +35,128 @@ import {
 
 const GROUPS: {
     label: string;
-    items: { name: string; icon?: SimpleIcon; symbol?: "orca"; learning?: boolean; neutralHover?: boolean }[];
+    mascot: Jelly;
+    items: { name: string; icon?: SimpleIcon | typeof ChartLineIcon }[];
 }[] = [
     {
+        mascot: "drop",
         label: "languages",
         items: [
-            { name: "Rust", icon: siRust, learning: true, neutralHover: true },
             { name: "TypeScript", icon: siTypescript },
             { name: "JavaScript", icon: siJavascript },
             { name: "Python", icon: siPython },
             { name: "Java", icon: siOpenjdk },
             { name: "Lua", icon: siLua },
             { name: "SQL", icon: siSqlite },
+            { name: "Rust", icon: siRust },
         ],
     },
     {
-        label: "web",
+        mascot: "orbit",
+        label: "Web & mobile",
         items: [
             { name: "HTML", icon: siHtml5 },
             { name: "CSS", icon: siCss },
-            { name: "Next.js", icon: siNextdotjs, neutralHover: true },
+            { name: "Next.js", icon: siNextdotjs },
             { name: "React", icon: siReact },
             { name: "Flutter", icon: siFlutter },
             { name: "Node.js", icon: siNodedotjs },
-            { name: "Express", icon: siExpress, neutralHover: true },
+            { name: "Express", icon: siExpress },
             { name: "Tailwind CSS", icon: siTailwindcss },
         ],
     },
     {
-        label: "data",
+        mascot: "sprout",
+        label: "Data & maps",
         items: [
             { name: "PostgreSQL", icon: siPostgresql },
             { name: "Supabase", icon: siSupabase },
             { name: "Leaflet", icon: siLeaflet },
+            { name: "GeoJSON", icon: siJson },
+            { name: "Chart.js", icon: siChartdotjs },
+            { name: "Recharts", icon: ChartLineIcon },
+            { name: "SQLite", icon: siSqlite },
+            { name: "ExcelJS", icon: FileXlsIcon },
         ],
     },
     {
+        mascot: "flame",
         label: "tools",
         items: [
             { name: "Git", icon: siGit },
-            { name: "GitHub", icon: siGithub, neutralHover: true },
-            { name: "Orca", symbol: "orca", neutralHover: true },
+            { name: "GitHub", icon: siGithub },
+            { name: "Orca" },
             { name: "Linux", icon: siLinux },
             { name: "Docker", icon: siDocker },
             { name: "Vite", icon: siVite },
-            { name: "Vercel", icon: siVercel, neutralHover: true },
+            { name: "Vercel", icon: siVercel },
         ],
     },
 ];
 
-export default function Toolkit() {
+function Skills({ items }: { items: (typeof GROUPS)[number]["items"] }) {
     return (
-        <section aria-label="Skills & Technologies" className="flex flex-col gap-7">
-            <div className="flex items-center gap-2 font-geistMono text-[13px] uppercase tracking-wider opacity-60">
-                <TerminalIcon size={16} weight="bold" />
-                <h2>Technical Toolkit</h2>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-                {GROUPS.map((group) => (
-                    <div
-                        key={group.label}
-                        className="border border-[color-mix(in_srgb,var(--foreground-color)_12%,transparent)] bg-[color-mix(in_srgb,var(--foreground-color)_3%,transparent)] p-3"
-                    >
-                        <p className="mb-3 font-geistMono text-[11px]">
-                            <span className="opacity-45">~/toolkit $ </span>ls {group.label}
-                        </p>
-                        <div className="grid grid-cols-[repeat(auto-fit,minmax(128px,1fr))] gap-x-2 gap-y-1 border-t border-[color-mix(in_srgb,var(--foreground-color)_8%,transparent)] pt-2">
-                            {group.items.map(({ name, icon, symbol, learning, neutralHover }) => (
-                                <span
-                                    key={name}
-                                    role="img"
-                                    tabIndex={0}
-                                    aria-label={learning ? `${name}, learning` : name}
-                                    className={`group inline-flex min-h-8 min-w-0 items-center gap-2 rounded-sm outline-none transition-colors focus-visible:ring-1 focus-visible:ring-foreground ${
-                                        neutralHover
-                                            ? "hover:text-foreground focus-visible:text-foreground"
-                                            : "hover:text-[var(--brand-color)] focus-visible:text-[var(--brand-color)]"
-                                    }`}
-                                    style={icon ? ({ "--brand-color": `#${icon.hex}` } as CSSProperties) : undefined}
-                                >
-                                    <span className="relative inline-flex shrink-0">
-                                        {icon ? (
-                                            <svg
-                                                aria-hidden="true"
-                                                viewBox="0 0 24 24"
-                                                className="h-5 w-5"
-                                                style={{ fill: "currentColor" }}
-                                            >
-                                                <path d={icon.path} />
-                                            </svg>
-                                        ) : symbol === "orca" ? (
-                                            <span
-                                                aria-hidden="true"
-                                                className="block h-5 w-5"
-                                                style={{
-                                                    backgroundColor: "currentColor",
-                                                    maskImage: "url('/toolkit/orca-mark.svg')",
-                                                    WebkitMaskImage: "url('/toolkit/orca-mark.svg')",
-                                                    maskPosition: "center",
-                                                    WebkitMaskPosition: "center",
-                                                    maskRepeat: "no-repeat",
-                                                    WebkitMaskRepeat: "no-repeat",
-                                                    maskSize: "contain",
-                                                    WebkitMaskSize: "contain",
-                                                }}
-                                            />
-                                        ) : null}
-                                        {learning && (
-                                            <span
-                                                aria-hidden="true"
-                                                title="Learning"
-                                                className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-current"
-                                            />
-                                        )}
-                                    </span>
-                                    <span className="font-geistMono text-[12px] leading-none opacity-75">{name}</span>
-                                </span>
-                            ))}
-                        </div>
-                    </div>
+        <ul>
+            {items.map(({ name, icon: Icon }) => (
+                <li key={name}>
+                    {!Icon ? (
+                        <span aria-hidden="true" className="orca-mark" />
+                    ) : "path" in Icon ? (
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                            <path d={Icon.path} />
+                        </svg>
+                    ) : (
+                        <Icon aria-hidden="true" />
+                    )}
+                    {name}
+                </li>
+            ))}
+        </ul>
+    );
+}
+
+function ToolkitCard({ index }: { index: number }) {
+    const { t } = useGlobal();
+    const reduced = useReducedMotion();
+    const rotateX = useSpring(0, { stiffness: 175, damping: 23 });
+    const rotateY = useSpring(0, { stiffness: 175, damping: 23 });
+    const group = GROUPS[index];
+
+    function resetTilt() {
+        rotateX.set(0);
+        rotateY.set(0);
+    }
+
+    return (
+        <div
+            className="kit-slot"
+            onPointerMove={(e) => {
+                if (reduced || e.pointerType === "touch" || e.buttons) return;
+                const rect = e.currentTarget.getBoundingClientRect();
+                rotateY.set(((e.clientX - rect.left) / rect.width - 0.5) * 13);
+                rotateX.set((0.5 - (e.clientY - rect.top) / rect.height) * 11);
+            }}
+            onPointerLeave={resetTilt}
+            onPointerCancel={resetTilt}
+        >
+            <motion.div className="kit-card" style={{ rotateX, rotateY }}>
+                <Mascot kind={group.mascot} />
+                <div>
+                    <h4>{t(group.label)}</h4>
+                    <Skills items={group.items} />
+                </div>
+            </motion.div>
+        </div>
+    );
+}
+export default function Toolkit() {
+    const { t } = useGlobal();
+    return (
+        <section className="about-kit" aria-labelledby="toolkit-title">
+            <h3 id="toolkit-title">{t("Technical Toolkit")}</h3>
+            <div className="kit-grid">
+                {GROUPS.map(({ label }, index) => (
+                    <ToolkitCard key={label} index={index} />
                 ))}
             </div>
         </section>

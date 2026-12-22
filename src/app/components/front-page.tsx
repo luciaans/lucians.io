@@ -1,194 +1,348 @@
-"use client";
-import type { ReactNode } from "react";
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { useGlobal } from "../../context-providers/global-provider";
-import { GithubLogoIcon } from "@phosphor-icons/react/dist/csr/GithubLogo";
 import { LinkedinLogoIcon } from "@phosphor-icons/react/dist/csr/LinkedinLogo";
-import { DiscordLogoIcon } from "@phosphor-icons/react/dist/csr/DiscordLogo";
 import { InstagramLogoIcon } from "@phosphor-icons/react/dist/csr/InstagramLogo";
-import Cited from "./citation";
-import Container from "./container";
-import type { PondStats } from "./koi-pond/koi-pond";
-import { SOURCES } from "../data/sources";
+import { DiscordLogoIcon } from "@phosphor-icons/react/dist/csr/DiscordLogo";
+import GithubActivity from "./github-activity";
+import { useGlobal } from "../../context-providers/global-provider";
+import Image from "next/image";
+import { useState, useEffect } from "react";
+import { useReducedMotion } from "framer-motion";
+import { showProject } from "./case-stack";
 
-const SOCIALS = [
-    { label: "GitHub", href: "https://github.com/luciaans", icon: GithubLogoIcon },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/kikialqadrie/", icon: LinkedinLogoIcon },
-    { label: "Discord", href: "https://discord.com/users/867236993683816458", icon: DiscordLogoIcon },
-    { label: "Instagram", href: "https://www.instagram.com/kikiinyaa/", icon: InstagramLogoIcon },
+const roles = ["Software Engineer", "Data Analyst", "AI Specialist"];
+
+function RoleLabel() {
+    const still = useReducedMotion();
+    const [text, setText] = useState({ fixed: roles[0], changing: "" });
+    useEffect(() => {
+        if (still) return;
+        const symbols = "01#%_@47X$";
+        let index = 0;
+        let frame = 0;
+        let timer: number;
+        function tick() {
+            const role = roles[index];
+            const split = Math.floor((role.length * frame) / 12);
+            const changing = role
+                .slice(split)
+                .replace(/\S/g, () => symbols[Math.floor(Math.random() * symbols.length)]);
+            setText({ fixed: role.slice(0, split), changing });
+            if (frame === 12) {
+                index = (index + 1) % roles.length;
+                frame = 0;
+                timer = window.setTimeout(tick, 3000);
+            } else {
+                frame++;
+                timer = window.setTimeout(tick, 50);
+            }
+        }
+        tick();
+        return () => window.clearTimeout(timer);
+    }, [still]);
+    return (
+        <small className="roles" lang="en">
+            <span className="sr-only">{roles.join(", ")}</span>
+            <span aria-hidden="true">
+                {still ? (
+                    roles.map((role) => (
+                        <span key={role} className="block">
+                            {role}
+                        </span>
+                    ))
+                ) : (
+                    <>
+                        {text.fixed}
+                        <span className="scramble">{text.changing}</span>
+                    </>
+                )}
+            </span>
+        </small>
+    );
+}
+
+const editions = [
+    ["orca-scribe", "Orca Scribe", "Compare papers, draft manuscripts and check citations with your AI agent."],
+    [
+        "posestrip",
+        "PoseStrip",
+        "Create photo strips and Instagram Stories in your browser. Photos stay on your device.",
+    ],
+    [
+        "sidis",
+        "SIDIS",
+        "Staff at Pesantren Al-Jihad can log incidents, review student histories and export PDF reports.",
+    ],
+    ["poniva", "PONIVA", "PONIVA maps population data for each district in Pontianak."],
+    ["scaleup", "ScaleUp", "ScaleUp tracks meals and weight, even when your phone is offline."],
+    ["kalimas-gallery", "Kalimasite", "A digital home for the people and stories of Desa Kalimas."],
+    ["mutabaah", "Mutaba'ah", "Student advisors can follow daily worship records in one place."],
+    ["masjid-nurrudin", "Nurrudin", "I rebuilt Masjid Nurrudin in Roblox so visitors can explore it together."],
 ];
 
-const UNDERLINE =
-    "underline decoration-[color-mix(in_srgb,var(--foreground-color)_35%,transparent)] decoration-1 underline-offset-[5px] outline-none transition-opacity duration-150 hover:decoration-foreground focus-visible:decoration-foreground";
-
-const QuoteLines = () => (
-    <>
-        building reliable systems,
-        <br />
-        exploring modern software &amp; tech
-        <span
-            aria-hidden="true"
-            className="ml-1 inline-block h-[1em] w-[0.55em] translate-y-[0.15em] animate-blink bg-foreground motion-reduce:animate-none"
-        />
-    </>
-);
-
-const Socials = ({ className }: { className?: string }) => (
-    <p className={`flex flex-wrap items-center gap-y-2 ${className ?? ""}`}>
-        {SOCIALS.map(({ label, href, icon: Icon }, i) => (
-            <span key={label} className="inline-flex items-center">
-                {i > 0 && <span className="mx-2.5 opacity-30 select-none">/</span>}
-                <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 opacity-60 transition-opacity duration-150 hover:opacity-100 focus-visible:opacity-100"
-                >
-                    <Icon size={15} weight="bold" aria-hidden />
-                    <span className={UNDERLINE}>{label}</span>
-                </a>
-            </span>
-        ))}
-    </p>
-);
-
-const FrontPage = ({ isLight, stats }: { isLight: boolean; stats: PondStats }) => {
-    const { isMobile } = useGlobal();
-
-    if (isMobile === null) return null;
-    return isMobile ? mobilePage() : desktopPage({ isLight, stats });
-};
-
-const desktopPage = ({ isLight, stats }: { isLight: boolean; stats: PondStats }) => {
+export function NameLines() {
     return (
-        <Container
-            as="header"
-            className="relative flex h-full flex-col justify-end gap-10 bg-transparent pb-32 pt-32 text-foreground [@media(max-height:720px)]:gap-6 [@media(max-height:720px)]:pb-12 [@media(max-height:720px)]:pt-20"
-        >
-            {stats.koi > 0 && (
-                <div
-                    data-koi-avoid
-                    aria-hidden="true"
-                    className="absolute right-6 top-8 font-geistMono text-[11px] leading-relaxed tabular-nums lg:right-[20vw]"
-                >
-                    <div className="opacity-[0.32]">{stats.koi}</div>
-                    {/* The pellet count flashes each time it changes, tying a click or a bite to the number. */}
-                    <motion.div
-                        key={stats.pellets}
-                        initial={{ opacity: 1 }}
-                        animate={{ opacity: 0.32 }}
-                        transition={{ duration: 0.6, ease: "easeOut" }}
-                    >
-                        {stats.pellets}
-                    </motion.div>
-                </div>
-            )}
-            <motion.blockquote
-                data-koi-avoid
-                className="font-geistMono text-[14px] lowercase leading-relaxed tracking-[0.02em]"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 0.6 }}
-                transition={{ duration: 0.4 }}
-            >
-                <QuoteLines />
-            </motion.blockquote>
-            <motion.div
-                data-koi-avoid
-                className="cited-prose max-w-[54rem] font-geistMono text-[15px] leading-[max(22px,3vh)]"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.3, delay: 0.2 }}
-            >
-                <h1>Hi, I&apos;m Lucians.</h1>
-                <p>
-                    An{" "}
-                    <Cited source="unmuhpnk" isLight={isLight}>
-                        Informatics Engineering
-                    </Cited>{" "}
-                    graduate focused on Data Analytics and Software Engineering.
-                </p>
-                <p>
-                    Previously interned at{" "}
-                    <Cited source="diskominfo" isLight={isLight}>
-                        Diskominfo Kota Pontianak
-                    </Cited>{" "}
-                    and worked on{" "}
-                    <Cited source="governmentProjects" isLight={isLight}>
-                        government projects
-                    </Cited>
-                    .
-                </p>
-                <p>
-                    Currently exploring AI, emerging technologies, and diving deep into{" "}
-                    <Cited source="rustDev" isLight={isLight}>
-                        Rust
-                    </Cited>{" "}
-                    and modern software development.
-                </p>
-                <Socials className="mt-[1.5vh]" />
-            </motion.div>
-        </Container>
+        <g className="name-lines">
+            <text className="given-name" x="-9" y="140" fontSize="192" textLength="735" lengthAdjust="spacingAndGlyphs">
+                LUCIANS
+            </text>
+            <g className="nickname">
+                <text className="alias" x="571" y="242" fontSize="112" textLength="144" lengthAdjust="spacingAndGlyphs">
+                    aka
+                </text>
+                <text x="723" y="254" fontSize="135" textLength="282" lengthAdjust="spacingAndGlyphs">
+                    KIKI
+                </text>
+            </g>
+        </g>
     );
-};
+}
 
-// Hover cards need a pointer, so on touch the mentions link straight to each site/route.
-const MobileLink = ({ source, children }: { source: string; children: ReactNode }) => {
-    const src = SOURCES[source];
-    if (src?.href?.startsWith("/")) {
-        return (
-            <Link href={src.href} className={UNDERLINE}>
-                {children}
-            </Link>
-        );
+export default function FrontPage() {
+    const { t, language } = useGlobal();
+    const [index, setIndex] = useState(0);
+    const still = useReducedMotion();
+    const [command, setCommand] = useState<string | null>(null);
+    const [focused, setFocused] = useState(false);
+    const [hovered, setHovered] = useState(false);
+    const manual = focused || command !== null;
+
+    function changeProject(step: number) {
+        setCommand(null);
+        setIndex((current) => (current + step + editions.length) % editions.length);
     }
-    return (
-        <a href={src?.href ?? "#"} target="_blank" rel="noopener noreferrer" className={UNDERLINE}>
-            {children}
-        </a>
-    );
-};
 
-const mobilePage = () => {
-    return (
-        // Top padding clears the floating nav pill.
-        <Container
-            as="header"
-            className="flex h-full flex-col justify-end gap-8 bg-transparent pb-12 pt-28 font-geistMono text-foreground [@media(max-height:640px)]:gap-5 [@media(max-height:640px)]:pb-8"
-        >
-            <motion.blockquote
-                data-koi-avoid
-                className="text-[13px] lowercase leading-relaxed tracking-[0.02em]"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 0.6 }}
-                transition={{ duration: 0.4 }}
-            >
-                <QuoteLines />
-            </motion.blockquote>
-            <motion.div
-                data-koi-avoid
-                className="flex flex-col gap-3 text-[14px] leading-[1.6]"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.3, delay: 0.2 }}
-            >
-                <h1>Hi, I&apos;m Lucians.</h1>
-                <p>
-                    An <MobileLink source="unmuhpnk">Informatics Engineering</MobileLink> graduate focused on Data
-                    Analytics and Software Engineering.
-                </p>
-                <p>
-                    Previously interned at <MobileLink source="diskominfo">Diskominfo Kota Pontianak</MobileLink> and
-                    worked on <MobileLink source="governmentProjects">government projects</MobileLink>.
-                </p>
-                <p>
-                    Currently exploring AI, emerging technologies, and diving deep into{" "}
-                    <MobileLink source="rustDev">Rust</MobileLink> and modern software development.
-                </p>
-                <Socials className="mt-2" />
-            </motion.div>
-        </Container>
-    );
-};
+    useEffect(() => {
+        if (still || manual || hovered) return;
+        const timer = setTimeout(() => changeProject(1), 9400);
+        return () => clearTimeout(timer);
+    }, [index, still, manual, hovered]);
 
-export default FrontPage;
+    const [slug, title, note] = editions[index];
+    const number = String(index + 1).padStart(2, "0");
+    const hint = language === "id" ? "Ketik help" : "Type help";
+    const output = () => {
+        switch (command) {
+            case "clear":
+                return null;
+            case "help":
+                return (
+                    <div className="cli-links">
+                        {["about", "projects", "github", "clear"].map((name) => (
+                            <button key={name} onClick={() => setCommand(name)}>
+                                {name}
+                            </button>
+                        ))}
+                    </div>
+                );
+            case "github":
+                return <a href="https://github.com/luciaans">github.com/luciaans &#8599;</a>;
+            case "about":
+                return (
+                    <>
+                        <div>{t("I build apps and interactive maps.")}</div>
+                        <a href="#about">{t("About me")} &rarr;</a>
+                    </>
+                );
+            case "projects":
+            case "ls":
+            case "ls projects/":
+                return (
+                    <div className="cli-links">
+                        {editions.map(([id, name], i) => (
+                            <button key={id} onClick={() => changeProject(i - index)}>
+                                {name}/
+                            </button>
+                        ))}
+                    </div>
+                );
+            default:
+                return (
+                    <span>
+                        {language === "id" ? "Perintah tidak dikenal." : "Unknown command."} {hint}.
+                    </span>
+                );
+        }
+    };
+    const artwork = (
+        <>
+            <svg className="type" viewBox="0 0 1000 265" aria-hidden>
+                <NameLines />
+            </svg>
+            <span className="author" aria-hidden>
+                <Image
+                    src="/elias-portrait.png"
+                    alt=""
+                    width={2048}
+                    height={2048}
+                    sizes="(max-width: 760px) 70vw, (max-width: 1680px) 52vw, 840px"
+                    priority
+                    quality={90}
+                />
+            </span>
+        </>
+    );
+    return (
+        <header className="hero">
+            <div
+                className="spread"
+                onPointerLeave={(e) => {
+                    e.currentTarget.style.removeProperty("--spot");
+                    e.currentTarget.style.removeProperty("--pan");
+                }}
+                onPointerMove={(e) => {
+                    if (still || e.pointerType !== "mouse") return;
+                    const box = e.currentTarget.getBoundingClientRect();
+                    const x = e.clientX - box.left;
+                    const y = e.clientY - box.top;
+                    e.currentTarget.style.setProperty("--spot", x + "px " + y + "px");
+                    e.currentTarget.style.setProperty("--pan", (x / box.width - 0.5) * 5 + "%");
+                }}
+            >
+                <svg width="0" height="0" className="absolute" aria-hidden>
+                    <defs>
+                        {/* Inset the filled glyphs so overlapping font contours never draw interior seams. */}
+                        <filter id="letter-inset" colorInterpolationFilters="sRGB">
+                            <feMorphology operator="erode" radius="1.9" />
+                        </filter>
+                        <filter id="violet-ink" colorInterpolationFilters="sRGB">
+                            <feColorMatrix type="saturate" values="0" />
+                            <feComponentTransfer>
+                                <feFuncR type="table" tableValues="0.06 0.19 0.37 0.52 0.65" />
+                                <feFuncG type="table" tableValues="0.08 0.20 0.36 0.50 0.64" />
+                                <feFuncB type="table" tableValues="0.15 0.34 0.56 0.74 0.88" />
+                            </feComponentTransfer>
+                        </filter>
+                    </defs>
+                </svg>
+                <h1 aria-label="Lucians, aka Kiki">{artwork}</h1>
+                <div aria-hidden className="ink-lens">
+                    {artwork}
+                </div>
+
+                <div className="bio">
+                    <RoleLabel />
+                    <h2>{t("I build software and make sense of data.")}</h2>
+                    <p>
+                        {language === "id"
+                            ? "Saya tinggal di Kalimantan Barat, Indonesia. Saya senang mencari pola dalam data dan memanfaatkan AI untuk membuat aplikasi yang berguna."
+                            : "I'm based in West Borneo, Indonesia. I enjoy finding patterns in data and turning them into useful tools with AI."}
+                    </p>
+                </div>
+                <div className="social">
+                    <a href="https://www.linkedin.com/in/kikialqadrie/">
+                        <LinkedinLogoIcon size="1.3em" weight="fill" aria-hidden="true" />
+                        LinkedIn
+                    </a>{" "}
+                    <b aria-hidden="true">/</b>
+                    <a href="https://www.instagram.com/kikiinyaa/">
+                        <InstagramLogoIcon size="1.3em" weight="bold" aria-hidden="true" />
+                        Instagram
+                    </a>
+                    <b aria-hidden="true">/</b>
+                    <a href="https://discord.com/users/867236993683816458">
+                        <DiscordLogoIcon size="1.3em" weight="fill" aria-hidden="true" />
+                        Discord
+                    </a>
+                </div>
+                <GithubActivity />
+                <article
+                    className="project-console"
+                    aria-label="Terminal"
+                    data-manual={manual}
+                    onPointerEnter={(e) => {
+                        if (e.pointerType === "mouse") setHovered(true);
+                    }}
+                    onPointerLeave={() => setHovered(false)}
+                    onFocus={() => setFocused(true)}
+                    onBlur={(e) => {
+                        if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
+                    }}
+                >
+                    <div className="terminal-bar">
+                        <span>
+                            lucians@arch<span>:~/projects</span>
+                        </span>
+                        <div className="pager">
+                            <button aria-label={t("Previous project")} onClick={() => changeProject(-1)}>
+                                &larr;
+                            </button>
+                            <span>
+                                {number}/{String(editions.length).padStart(2, "0")}
+                            </span>
+                            <button aria-label={t("Next project")} onClick={() => changeProject(1)}>
+                                &rarr;
+                            </button>
+                        </div>
+                    </div>
+                    <div className="terminal-body">
+                        {command === null ? (
+                            <div key={slug} className="demo">
+                                <div className="command">
+                                    <b>&#10095;</b> ./run {slug}
+                                </div>
+                                <div className="transfer" aria-hidden>
+                                    <span>[</span>
+                                    <i />
+                                    <span>]</span>
+                                </div>
+                                <div className="result">
+                                    <button aria-controls={slug} onClick={() => showProject(slug)}>
+                                        <b>&#10003;</b> {title} +
+                                    </button>
+                                    <div>{t(note)}</div>
+                                </div>
+                            </div>
+                        ) : (
+                            <div role="status">
+                                {command !== "clear" && (
+                                    <div className="command">
+                                        <b>&#10095;</b> {command}
+                                    </div>
+                                )}
+                                {output()}
+                            </div>
+                        )}
+                    </div>
+                    <form
+                        className="prompt"
+                        onSubmit={(e) => {
+                            e.preventDefault();
+                            const field = e.currentTarget.elements.namedItem("cmd") as HTMLInputElement;
+                            const value = field.value.trim().toLowerCase();
+                            if (!value) return;
+                            const target = editions.findIndex(([id]) => value === "./run " + id);
+                            if (target >= 0) changeProject(target - index);
+                            else setCommand(value);
+                            field.value = "";
+                        }}
+                    >
+                        <b aria-hidden>&#10095;</b>
+                        <input
+                            name="cmd"
+                            maxLength={32}
+                            autoComplete="off"
+                            spellCheck={false}
+                            autoCapitalize="none"
+                            placeholder={hint}
+                            aria-label={language === "id" ? "Perintah terminal" : "Terminal command"}
+                            onKeyDown={(e) => {
+                                if (e.key === "Escape") {
+                                    setCommand(null);
+                                    e.currentTarget.value = "";
+                                    e.currentTarget.blur();
+                                }
+                            }}
+                        />
+                        {command !== null && (
+                            <button type="button" onClick={() => setCommand(null)}>
+                                {language === "id" ? "Kembali" : "Back"}
+                            </button>
+                        )}
+                        <button type="submit" aria-label={language === "id" ? "Jalankan" : "Run"}>
+                            &#8629;
+                        </button>
+                    </form>
+                </article>
+            </div>
+        </header>
+    );
+}

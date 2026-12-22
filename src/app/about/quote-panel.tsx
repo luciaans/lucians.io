@@ -1,5 +1,6 @@
 "use client";
 
+import { useGlobal } from "../../context-providers/global-provider";
 import { useEffect, useState } from "react";
 import { ABOUT_QUOTES } from "../../data/about-quotes";
 
@@ -9,10 +10,12 @@ const nextQuote = (current: number) => {
 };
 
 export default function QuotePanel() {
+    const { t } = useGlobal();
     const [index, setIndex] = useState(() => Math.floor(Math.random() * ABOUT_QUOTES.length));
     const [visibleText, setVisibleText] = useState("");
     const [reducedMotion, setReducedMotion] = useState<boolean | null>(null);
     const quote = ABOUT_QUOTES[index];
+    const text = t(quote.text);
 
     useEffect(() => {
         const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -25,26 +28,26 @@ export default function QuotePanel() {
     useEffect(() => {
         if (reducedMotion === null) return;
         if (reducedMotion) {
-            setVisibleText(quote.text);
+            setVisibleText(text);
             return;
         }
 
         let position = 0;
         let timer: ReturnType<typeof setTimeout>;
         const erase = () => {
-            setVisibleText(quote.text.slice(0, --position));
+            setVisibleText(text.slice(0, --position));
             if (position) timer = setTimeout(erase, 16);
             else setIndex((current) => nextQuote(current));
         };
         const type = () => {
-            setVisibleText(quote.text.slice(0, ++position));
-            timer = setTimeout(position < quote.text.length ? type : erase, position < quote.text.length ? 32 : 4000);
+            setVisibleText(text.slice(0, ++position));
+            timer = setTimeout(position < text.length ? type : erase, position < text.length ? 32 : 4000);
         };
 
         setVisibleText("");
         timer = setTimeout(type, 200);
         return () => clearTimeout(timer);
-    }, [index, quote.text, reducedMotion]);
+    }, [index, text, reducedMotion]);
 
     return (
         <button
@@ -53,7 +56,7 @@ export default function QuotePanel() {
             className="flex h-32 w-full max-w-[22rem] flex-col justify-between border border-[color-mix(in_srgb,var(--foreground-color)_12%,transparent)] bg-[color-mix(in_srgb,var(--foreground-color)_3%,transparent)] p-3 text-left font-geistMono text-[12px] leading-[1.4] transition-colors hover:border-[color-mix(in_srgb,var(--foreground-color)_24%,transparent)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-foreground"
         >
             <span className="sr-only">
-                “{quote.text}” — {quote.author}
+                “{text}” — {quote.author}
             </span>
             <span aria-hidden="true" className="block">
                 <span className="block opacity-55">~/lucians $ fortune dev</span>

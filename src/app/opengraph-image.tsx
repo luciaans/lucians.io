@@ -1,11 +1,21 @@
 import { ImageResponse } from "next/og";
+import Monogram from "./components/monogram";
 
 export const runtime = "edge";
-export const alt = "Lucians | Data Analyst & Software Engineer";
+export const alt = "Lucians";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+    const [inter, mono] = await Promise.all(
+        [
+            new URL("../../node_modules/@fontsource/inter/files/inter-latin-900-normal.woff", import.meta.url),
+            new URL(
+                "../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff",
+                import.meta.url
+            ),
+        ].map((font) => fetch(font).then((res) => res.arrayBuffer()))
+    );
     return new ImageResponse(
         <div
             style={{
@@ -14,116 +24,56 @@ export default function OpenGraphImage() {
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
-                padding: "58px 68px 48px",
-                backgroundColor: "#f4f2eb",
-                color: "#20211e",
-                fontFamily: "Georgia, serif",
-                position: "relative",
-                overflow: "hidden",
+                padding: "60px 72px",
+                background: "#f6f4f0",
+                color: "#191923",
+                fontFamily: "Mono",
             }}
         >
             <div
                 style={{
-                    position: "absolute",
-                    right: "-94px",
-                    top: "72px",
-                    width: "440px",
-                    height: "440px",
-                    border: "1px solid #d9d4c7",
-                    borderRadius: "50%",
                     display: "flex",
                     alignItems: "center",
-                    justifyContent: "center",
+                    justifyContent: "space-between",
+                    fontSize: 24,
+                    letterSpacing: "0.1em",
                 }}
             >
-                <div
-                    style={{
-                        width: "290px",
-                        height: "290px",
-                        border: "1px solid #d9d4c7",
-                        borderRadius: "50%",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                    }}
-                >
-                    <div
-                        style={{
-                            width: "126px",
-                            height: "126px",
-                            border: "1px solid #d9d4c7",
-                            borderRadius: "50%",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                        }}
-                    >
-                        <div
-                            style={{
-                                width: "17px",
-                                height: "17px",
-                                borderRadius: "50%",
-                                background: "#c87852",
-                            }}
-                        />
-                    </div>
-                </div>
+                <Monogram width={108} height={79} fill="#7775ac" />
+                <span>LUCIANS.MY.ID</span>
             </div>
-
-            <div style={{ display: "flex", alignItems: "center", gap: "14px", fontSize: 18 }}>
-                <span
-                    style={{
-                        width: 10,
-                        height: 10,
-                        borderRadius: "50%",
-                        background: "#c87852",
-                    }}
-                />
-                <span
-                    style={{
-                        fontFamily: "monospace",
-                        fontSize: 15,
-                        letterSpacing: "0.12em",
-                        textTransform: "uppercase",
-                        color: "#6b6b63",
-                    }}
-                >
-                    Portfolio / 2026
-                </span>
-            </div>
-
-            <div style={{ display: "flex", flexDirection: "column", position: "relative" }}>
-                <div style={{ fontSize: 112, lineHeight: 1, letterSpacing: "-0.065em" }}>Lucians</div>
-                <div
-                    style={{
-                        display: "flex",
-                        marginTop: 24,
-                        fontFamily: "monospace",
-                        fontSize: 19,
-                        letterSpacing: "0.02em",
-                        color: "#56574f",
-                    }}
-                >
-                    DATA ANALYST <span style={{ color: "#c87852", margin: "0 14px" }}>·</span> SOFTWARE ENGINEER
-                </div>
-            </div>
-
             <div
                 style={{
                     display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "flex-end",
-                    borderTop: "1px solid #d9d4c7",
-                    paddingTop: 18,
-                    fontFamily: "monospace",
-                    fontSize: 15,
-                    color: "#6b6b63",
+                    flexDirection: "column",
+                    fontFamily: "Inter",
+                    fontWeight: 900,
+                    letterSpacing: "-0.025em",
+                    fontSize: 228,
+                    lineHeight: 1,
                 }}
             >
-                <span>Building reliable systems &amp; modern software.</span>
-                <span>LUCIANS.MY.ID ↗</span>
+                <span style={{ color: "#8987bf" }}>LUCIANS</span>
+            </div>
+            <div
+                style={{
+                    display: "flex",
+                    borderTop: "1px solid #c7c5d3",
+                    paddingTop: 24,
+                    fontSize: 25,
+                    letterSpacing: "0.06em",
+                    color: "#5e5b8e",
+                }}
+            >
+                Software Engineering, Data Analysis and AI
             </div>
         </div>,
-        { ...size }
+        {
+            ...size,
+            fonts: [
+                { name: "Mono", data: mono },
+                { name: "Inter", data: inter, weight: 900 },
+            ],
+        }
     );
 }

@@ -1,8 +1,14 @@
 "use client";
 
-import { createContext, useContext, useState, useLayoutEffect, useEffect, type ReactNode } from "react";
+import { createContext, useContext, useState, useLayoutEffect, type ReactNode } from "react";
 
+import { indonesian } from "../data/indonesian";
+
+type Language = "en" | "id";
 interface GlobalContextType {
+    language: Language;
+    selectLanguage: (next: Language) => void;
+    t: (text: string) => string;
     isMobile: boolean | null;
     isLight: boolean;
     toggleTheme: () => void;
@@ -20,12 +26,17 @@ const GlobalContext = createContext<GlobalContextType | undefined>(undefined);
 
 export const GlobalProvider = ({ children }: { children: ReactNode }) => {
     const [isMobile, setIsMobile] = useState<boolean | null>(null);
-    const [isLight, setIsLight] = useState<boolean>(false);
+    const [isLight, setIsLight] = useState<boolean>(true);
 
-    useEffect(() => {
-        const stored = localStorage.getItem("theme");
-        if (stored === "light") setIsLight(true);
-    }, []);
+    const [language, setLanguage] = useState<Language>("en");
+    const t = (text: string) => (language === "id" ? (indonesian[text] ?? text) : text);
+    const selectLanguage = (next: Language) => {
+        localStorage.setItem("language", next);
+        setLanguage(next);
+    };
+    useLayoutEffect(() => {
+        document.documentElement.lang = language;
+    }, [language]);
 
     const toggleTheme = () => {
         setIsLight((v) => {
@@ -36,6 +47,8 @@ export const GlobalProvider = ({ children }: { children: ReactNode }) => {
     };
 
     useLayoutEffect(() => {
+        setLanguage(localStorage.getItem("language") === "id" ? "id" : "en");
+        setIsLight(localStorage.getItem("theme") !== "dark");
         const query = window.matchMedia(MOBILE_QUERY);
         const update = () => setIsMobile(query.matches);
 
@@ -47,7 +60,11 @@ export const GlobalProvider = ({ children }: { children: ReactNode }) => {
         };
     }, []);
 
-    return <GlobalContext.Provider value={{ isMobile, isLight, toggleTheme }}>{children}</GlobalContext.Provider>;
+    return (
+        <GlobalContext.Provider value={{ language, selectLanguage, t, isMobile, isLight, toggleTheme }}>
+            {children}
+        </GlobalContext.Provider>
+    );
 };
 
 export const useGlobal = () => {

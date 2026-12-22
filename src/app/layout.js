@@ -1,20 +1,11 @@
-import { Inter, Playfair_Display } from "next/font/google";
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/inter/latin-900.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import { GlobalProvider } from "../context-providers/global-provider";
 import { PostHogInitializer } from "../context-providers/posthog-initializer";
-
-const inter = Inter({
-    subsets: ["latin"],
-    variable: "--font-inter",
-});
-
-const fontPlayfairDisplay = Playfair_Display({
-    subsets: ["latin"],
-    variable: "--font-playfair-display",
-    weight: "400",
-});
 
 const fontGeistSans = localFont({
     src: [
@@ -29,41 +20,38 @@ const fontGeistMono = localFont({
     variable: "--font-geist-mono",
 });
 
+const title = "Lucians";
+const description =
+    "Explore the portfolio of Lucians, a software engineer based in West Borneo, Indonesia. Discover his work in web and mobile apps, data analysis, and AI.";
+
 export const metadata = {
     metadataBase: new URL("https://lucians.my.id"),
     applicationName: "Lucians",
     authors: [{ name: "Lucians", url: "https://lucians.my.id" }],
     creator: "Lucians",
     publisher: "Lucians",
-    icons: {
-        icon: "/favicon-transparent.gif",
-    },
-    title: {
-        default: "Lucians | Data Analyst & Software Engineer",
-        template: "%s | Lucians",
-    },
-    description:
-        "Portofolio Lucians | Informatics Engineering graduate focused on data analytics, software engineering, and modern systems.",
+    title,
+    description,
     openGraph: {
         type: "website",
         url: "https://lucians.my.id/",
         siteName: "Lucians",
-        title: "Portfolio & Selected Work",
-        description: "Selected projects in data analytics, software engineering, and modern systems.",
+        title,
+        description,
         locale: "en_US",
         images: [
             {
                 url: "/opengraph-image",
                 width: 1200,
                 height: 630,
-                alt: "Lucians | Data Analyst & Software Engineer",
+                alt: title,
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Portfolio & Selected Work",
-        description: "Selected projects in data analytics, software engineering, and modern systems.",
+        title,
+        description,
         images: ["/opengraph-image"],
     },
 };
@@ -71,9 +59,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
     return (
         <html lang="en">
-            <body
-                className={`${inter.variable} ${fontPlayfairDisplay.variable} ${fontGeistMono.variable} ${fontGeistSans.variable} scroll-smooth overflow-x-clip`}
-            >
+            <body className={`${fontGeistMono.variable} ${fontGeistSans.variable} scroll-smooth overflow-x-clip`}>
                 <PostHogInitializer>
                     <GlobalProvider>{children}</GlobalProvider>
                 </PostHogInitializer>
