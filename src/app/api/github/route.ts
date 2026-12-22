@@ -5,7 +5,6 @@ export async function GET() {
         const response = await fetch("https://github.com/users/luciaans/contributions", {
             headers: { "Accept-Language": "en" },
             signal: AbortSignal.timeout(6000),
-            next: { revalidate: 3600 },
         });
         if (!response.ok) throw new Error("Calendar unavailable");
         const html = await response.text();
