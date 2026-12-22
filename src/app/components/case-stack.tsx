@@ -1,4 +1,5 @@
 ﻿import { useGlobal } from "../../context-providers/global-provider";
+import { scrollToTarget } from "./sections";
 import { useRef, type ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ArrowsOutSimpleIcon } from "@phosphor-icons/react/dist/csr/ArrowsOutSimple";
@@ -82,7 +83,7 @@ function StackLogo({ name }: { name: string }) {
 export function showProject(slug: string) {
     const card = document.getElementById(slug);
     card?.querySelector("button")?.focus({ preventScroll: true });
-    card?.scrollIntoView({ block: "center" });
+    if (card) scrollToTarget(card, "center");
 }
 
 const covers: Record<string, { title: string; images?: string[] }> = {

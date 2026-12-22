@@ -4,6 +4,7 @@ import { useGlobal } from "../../context-providers/global-provider";
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { lockPageScroll } from "../components/sections";
 import { credentials, type CredentialItem } from "../../data/credentials";
 
 const UNDERLINE =
@@ -84,11 +85,10 @@ function Lightbox({
             else if (e.key === "ArrowLeft") step(-1);
         };
         window.addEventListener("keydown", onKey);
-        const overflow = document.body.style.overflow;
-        document.body.style.overflow = "hidden";
+        const unlock = lockPageScroll();
         return () => {
             window.removeEventListener("keydown", onKey);
-            document.body.style.overflow = overflow;
+            unlock();
         };
     }, [index, onClose, step]);
 
@@ -99,6 +99,7 @@ function Lightbox({
             {item && index !== null && (
                 <motion.div
                     role="dialog"
+                    data-lenis-prevent
                     aria-modal="true"
                     aria-label={item.title}
                     initial={{ opacity: 0 }}

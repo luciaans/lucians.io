@@ -276,7 +276,7 @@ export default function FrontPage() {
                             </button>
                         </div>
                     </div>
-                    <div className="terminal-body">
+                    <div className="terminal-body" data-lenis-prevent>
                         {command === null ? (
                             <div key={slug} className="demo">
                                 <div className="command">

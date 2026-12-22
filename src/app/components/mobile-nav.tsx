@@ -4,7 +4,7 @@ import { EnvelopeSimpleIcon } from "@phosphor-icons/react/dist/csr/EnvelopeSimpl
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { navigateSection, sections, useActiveSection } from "./sections";
+import { lockPageScroll, navigateSection, sections, useActiveSection } from "./sections";
 import { GithubLogoIcon } from "@phosphor-icons/react/dist/csr/GithubLogo";
 import { LinkedinLogoIcon } from "@phosphor-icons/react/dist/csr/LinkedinLogo";
 import { DiscordLogoIcon } from "@phosphor-icons/react/dist/csr/DiscordLogo";
@@ -41,15 +41,14 @@ export default function MobileNav({ isLight, toggleTheme }: MobileNavProps) {
     useEffect(() => {
         if (!open) return;
 
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = "hidden";
+        const unlock = lockPageScroll();
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.key === "Escape") setOpen(false);
         };
         window.addEventListener("keydown", onKeyDown);
 
         return () => {
-            document.body.style.overflow = previousOverflow;
+            unlock();
             window.removeEventListener("keydown", onKeyDown);
         };
     }, [open]);
@@ -116,6 +115,7 @@ export default function MobileNav({ isLight, toggleTheme }: MobileNavProps) {
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
                         id="mobile-navigation"
+                        data-lenis-prevent
                         className="fixed inset-0 z-40 overflow-y-auto overscroll-contain"
                         style={{ backgroundColor: bg }}
                     >

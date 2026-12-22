@@ -4,7 +4,7 @@ import About from "./about/section";
 import CaseStack, { showProject } from "./components/case-stack";
 import Credentials from "./credentials/section";
 import Activities from "./activities/section";
-import { sections } from "./components/sections";
+import { sections, useSmoothScroll } from "./components/sections";
 import { finishTransition } from "../lib/view-transition";
 import { useLayoutEffect, useState } from "react";
 import { useGlobal } from "../context-providers/global-provider";
@@ -109,6 +109,7 @@ function Opening() {
 export default function Home() {
     const { t, isLight, isMobile, toggleTheme } = useGlobal();
     const ready = isMobile !== null;
+    useSmoothScroll(ready);
     useLayoutEffect(() => {
         if (!ready) return;
         const target = document.getElementById(location.hash.slice(1) || location.pathname.slice(1).toLowerCase());

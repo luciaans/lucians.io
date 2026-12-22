@@ -2,6 +2,7 @@ import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/inter/latin-900.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import localFont from "next/font/local";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import { GlobalProvider } from "../context-providers/global-provider";
