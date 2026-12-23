@@ -7,16 +7,16 @@ export type CredentialItem = {
     credentialId?: string;
     verifyLink?: string;
     image: string;
-    category: "Certificate" | "HKI" | "Internship";
+    category: "Certificate" | "Copyright" | "Internship";
     width: number;
     height: number;
-    details?: string[];
+    details?: [string, string][];
 };
 
 export const credentials: CredentialItem[] = [
     {
         id: "dicoding-ai",
-        title: "Belajar Dasar AI",
+        title: "AI Fundamentals",
         issuer: "Dicoding Indonesia (Google Cloud Partner)",
         date: "13 Oct 2024",
         validUntil: "13 Oct 2027",
@@ -26,12 +26,11 @@ export const credentials: CredentialItem[] = [
         category: "Certificate",
         width: 1683,
         height: 1190,
-        details: ["Issued: 13 Oct 2024 · Valid until 13 Oct 2027", "ID: QLZ96QM27Z5D"],
     },
     {
         id: "dicoding-javascript",
-        title: "Belajar Dasar Pemrograman JavaScript",
-        issuer: "Dicoding Indonesia",
+        title: "JavaScript Fundamentals",
+        issuer: "Dicoding Indonesia (AWS Partner)",
         date: "11 Oct 2024",
         validUntil: "11 Oct 2027",
         credentialId: "1OP841W41ZQK",
@@ -40,39 +39,39 @@ export const credentials: CredentialItem[] = [
         category: "Certificate",
         width: 1683,
         height: 1190,
-        details: ["Issued: 11 Oct 2024 · Valid until 11 Oct 2027", "ID: 1OP841W41ZQK"],
     },
     {
         id: "hki-masjid-nurrudin",
-        title: "Surat Pencatatan Ciptaan (HKI / Copyright Registration)",
-        issuer: "Kementerian Hukum RI, DJKI",
+        title: "Copyright Registration",
+        issuer: "Ministry of Law of Indonesia, DGIP",
         date: "7 Oct 2026",
         credentialId: "001529903",
+        verifyLink: "https://hakcipta.dgip.go.id/legal/c/MDAxNTI5OTA3",
         image: "/credentials/hki-page1.png",
-        category: "HKI",
+        category: "Copyright",
         width: 1191,
         height: 1685,
         details: [
-            "Karya: Masjid Nurrudin UM Islamic Dakwah Experience",
-            "Jenis: Program Komputer",
-            "No. Pencatatan: 001529903 · Permohonan: EC002026193482 (7 Oct 2026)",
-            "Pertama Diumumkan: 27 Jul 2026 · Perlindungan: 50 Tahun",
-            "Pemegang: LP3M Universitas Muhammadiyah Pontianak",
+            ["Work", "Masjid Nurrudin UM Islamic Dakwah Experience"],
+            ["Type", "Computer program"],
+            ["Application", "EC002026193482"],
+            ["First published", "27 Jul 2026"],
+            ["Protection period", "50 years"],
+            ["Rights holder", "LP3M, Muhammadiyah University of Pontianak"],
         ],
     },
     {
         id: "magang-diskominfo",
-        title: "Surat Keterangan Kerja Praktik (Magang)",
-        issuer: "Dinas Komunikasi dan Informatika Kota Pontianak",
+        title: "Internship Certificate",
+        issuer: "Pontianak City Department of Communication and Informatics",
         date: "9 Jan 2026",
         image: "/credentials/magang-diskominfo.png",
         category: "Internship",
         width: 1024,
         height: 728,
         details: [
-            "Instansi: Dinas Komunikasi dan Informatika Kota Pontianak",
-            "Periode: 10 Nov 2025 – 9 Jan 2026",
-            "Hasil: BAIK",
+            ["Internship period", "10 Nov 2025 – 9 Jan 2026"],
+            ["Assessment", "Good"],
         ],
     },
 ];

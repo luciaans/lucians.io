@@ -215,7 +215,7 @@ export const projects: Project[] = [
                     kind: "text",
                     parts: [
                         "The map shows Pontianak's six districts alongside their population data. Visitors can select an area to explore its figures, while the map highlights the selected region and displays its location data. ",
-                        { text: "Open live map ↗", href: "https://poniva-diskominfo-ptk.vercel.app/peta.html" },
+                        { text: "Open live map ↗", href: "https://poniva-diskominfo-ptk.vercel.app/peta" },
                     ],
                 },
                 {

@@ -1,196 +1,187 @@
 "use client";
 
-import { useGlobal } from "../../context-providers/global-provider";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { useGlobal } from "../../context-providers/global-provider";
 import { lockPageScroll } from "../components/sections";
 import { credentials, type CredentialItem } from "../../data/credentials";
 
-const UNDERLINE =
-    "underline decoration-[color-mix(in_srgb,var(--foreground-color)_35%,transparent)] decoration-1 underline-offset-[5px] outline-none transition-opacity duration-150 hover:decoration-foreground focus-visible:decoration-foreground";
-
-export default function Credentials() {
-    const { t, language } = useGlobal();
-    const [openIndex, setOpenIndex] = useState<number | null>(null);
-
+function Summary({ item }: { item: CredentialItem }) {
+    const { t } = useGlobal();
     return (
         <>
-            <section className="credential-grid" aria-label={t("Credentials list")}>
-                {credentials.map((item, idx) => (
-                    <figure key={item.id}>
-                        <button
-                            type="button"
-                            onClick={() => setOpenIndex(idx)}
-                            aria-label={language === "id" ? "Perbesar " + item.title : "View " + item.title + " larger"}
-                        >
-                            <Image
-                                src={item.image}
-                                alt={item.title}
-                                width={item.width}
-                                height={item.height}
-                                loading="lazy"
-                                sizes="(min-width: 1100px) 22vw, (min-width: 601px) 45vw, 92vw"
-                            />
-                        </button>
-                        <figcaption>
-                            <div className="credential-meta">
-                                <span>{t(item.category)}</span>
-                                <time>{t(item.date)}</time>
-                            </div>
-                            <h3>{item.title}</h3>
-                            <p>{item.issuer}</p>
-                            {item.credentialId && <small>ID: {item.credentialId}</small>}
-                            {item.verifyLink && (
-                                <a href={item.verifyLink} target="_blank" rel="noopener noreferrer">
-                                    {t("verify certificate")} &#8599;
-                                </a>
-                            )}
-                        </figcaption>
-                    </figure>
-                ))}
-            </section>
-            <Lightbox index={openIndex} items={credentials} onClose={() => setOpenIndex(null)} onStep={setOpenIndex} />
+            <div className="credential-meta">
+                <span>{t(item.category)}</span>
+                <time>{t(item.date)}</time>
+            </div>
+            <h3>{t(item.title)}</h3>
+            <div>
+                <p>{t(item.issuer)}</p>
+                <Verify item={item} />
+            </div>
         </>
     );
 }
 
-/** Full-screen lightbox view of one credential */
-function Lightbox({
-    index,
-    items,
-    onClose,
-    onStep,
-}: {
-    index: number | null;
-    items: CredentialItem[];
-    onClose: () => void;
-    onStep: (i: number) => void;
-}) {
+function Verify({ item }: { item: CredentialItem }) {
     const { t } = useGlobal();
-    const step = useCallback(
-        (by: number) => {
-            if (index === null) return;
-            const nextIndex = (index + by + items.length) % items.length;
-            onStep(nextIndex);
-        },
-        [index, items.length, onStep]
-    );
+    return item.verifyLink ? (
+        <a href={item.verifyLink} target="_blank" rel="noopener noreferrer">
+            {t(item.category === "Copyright" ? "Verify copyright" : "Verify certificate")} &#8599;
+        </a>
+    ) : null;
+}
+
+export default function Credentials() {
+    const { t, language } = useGlobal();
+    const [index, setIndex] = useState<number | null>(null);
+    const dialog = useRef<HTMLDialogElement>(null);
+    const grid = useRef<HTMLElement>(null);
+    const item = index === null ? null : credentials[index];
+    const open = item !== null;
 
     useEffect(() => {
-        if (index === null) return;
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === "Escape") onClose();
-            else if (e.key === "ArrowRight") step(1);
-            else if (e.key === "ArrowLeft") step(-1);
-        };
-        window.addEventListener("keydown", onKey);
+        if (!open) return;
+        const panel = dialog.current!;
+        panel.showModal();
+        panel.focus();
         const unlock = lockPageScroll();
         return () => {
-            window.removeEventListener("keydown", onKey);
+            panel.close();
+            delete panel.dataset.closing;
             unlock();
         };
-    }, [index, onClose, step]);
+    }, [open]);
 
-    const item = index === null ? null : items[index];
+    function dismiss() {
+        const panel = dialog.current!;
+        if (index === null || panel.dataset.closing) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setIndex(null);
+
+        const from = panel.getBoundingClientRect();
+        const to = grid.current!.querySelectorAll("button")[index].getBoundingClientRect();
+        const x = to.left + to.width / 2 - (from.left + from.width / 2);
+        const y = to.top + to.height / 2 - (from.top + from.height / 2);
+        const scale = Math.min(to.width / from.width, to.height / from.height);
+        panel.dataset.closing = "true";
+        const exit = panel.animate(
+            [
+                { transform: "none", opacity: 1 },
+                { transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: 0 },
+            ],
+            { duration: 230, easing: "cubic-bezier(.22,.8,.2,1)", fill: "forwards" }
+        );
+        exit.onfinish = () => {
+            panel.close();
+            exit.cancel();
+            setIndex(null);
+        };
+    }
+
+    function step(delta: number) {
+        const panel = dialog.current!;
+        if (panel.dataset.closing) return;
+        if (document.activeElement?.tagName === "A") panel.focus();
+        panel.scrollTop = 0;
+        setIndex((current) => (current === null ? null : (current + delta + credentials.length) % credentials.length));
+    }
 
     return (
-        <AnimatePresence>
-            {item && index !== null && (
-                <motion.div
-                    role="dialog"
-                    data-lenis-prevent
-                    aria-modal="true"
-                    aria-label={item.title}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    onClick={onClose}
-                    className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-[color-mix(in_srgb,var(--background-color)_94%,transparent)] p-4 sm:p-8 font-geistMono text-foreground backdrop-blur-sm"
-                >
-                    <motion.div
-                        key={item.id}
-                        initial={{ opacity: 0, scale: 0.98 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.2 }}
-                        onClick={(e) => e.stopPropagation()}
-                        className="flex max-h-[92vh] max-w-[94vw] flex-col items-center gap-4 overflow-y-auto"
-                    >
-                        <div className="relative max-h-[70vh] overflow-hidden rounded-[4px] border border-[color-mix(in_srgb,var(--foreground-color)_12%,transparent)] bg-[color-mix(in_srgb,var(--foreground-color)_3%,transparent)]">
+        <>
+            <section ref={grid} className="credential-grid" aria-label={t("Credentials list")}>
+                {credentials.map((entry, idx) => (
+                    <figure key={entry.id}>
+                        <button
+                            type="button"
+                            aria-haspopup="dialog"
+                            onClick={() => setIndex(idx)}
+                            aria-label={(language === "id" ? "Perbesar " : "View ") + t(entry.title)}
+                        >
                             <Image
+                                src={entry.image}
+                                alt={t(entry.title)}
+                                width={entry.width}
+                                height={entry.height}
+                                sizes="(min-width: 1100px) 22vw, (min-width: 601px) 45vw, 92vw"
+                            />
+                        </button>
+                        <figcaption>
+                            <Summary item={entry} />
+                        </figcaption>
+                    </figure>
+                ))}
+            </section>
+            <dialog
+                ref={dialog}
+                className="credential-view"
+                data-lenis-prevent
+                aria-label={item ? t(item.title) : undefined}
+                onCancel={(e) => {
+                    e.preventDefault();
+                    dismiss();
+                }}
+                onClick={(e) => {
+                    if (e.target === e.currentTarget) dismiss();
+                }}
+                onKeyDown={(e) => {
+                    if (e.key === "ArrowRight") step(1);
+                    if (e.key === "ArrowLeft") step(-1);
+                }}
+            >
+                {item && index !== null && (
+                    <div className="credential-panel">
+                        <div className="credential-document">
+                            <Image
+                                key={item.image}
                                 src={item.image}
-                                alt={item.title}
+                                alt={t(item.title)}
                                 width={item.width}
                                 height={item.height}
-                                sizes="90vw"
-                                className="h-auto max-h-[70vh] w-auto max-w-[90vw] object-contain"
+                                sizes="(max-width: 800px) 94vw, 65vw"
+                                loading="eager"
                             />
                         </div>
-
-                        <div className="flex w-full max-w-[800px] flex-col gap-2 rounded bg-[color-mix(in_srgb,var(--background-color)_90%,var(--foreground-color))] p-4 text-[13px] border border-[color-mix(in_srgb,var(--foreground-color)_10%,transparent)] shadow-lg">
-                            <div className="flex items-start justify-between gap-4">
-                                <span className="flex flex-col gap-1">
-                                    <span className="font-semibold text-[15px]">{item.title}</span>
-                                    <span className="opacity-70">
-                                        {item.issuer} · {t(item.date)}
-                                    </span>
-                                </span>
-                                <span className="flex items-center gap-3 tabular-nums shrink-0">
-                                    <button
-                                        type="button"
-                                        aria-label={t("Previous")}
-                                        onClick={() => step(-1)}
-                                        className="opacity-50 outline-none transition-opacity hover:opacity-100 focus-visible:opacity-100 p-1"
-                                    >
-                                        ←
-                                    </button>
-                                    <span className="opacity-45 text-[12px]">
-                                        {index + 1} / {items.length}
-                                    </span>
-                                    <button
-                                        type="button"
-                                        aria-label={t("Next")}
-                                        onClick={() => step(1)}
-                                        className="opacity-50 outline-none transition-opacity hover:opacity-100 focus-visible:opacity-100 p-1"
-                                    >
-                                        →
-                                    </button>
-                                    <button
-                                        type="button"
-                                        aria-label={t("Close")}
-                                        onClick={onClose}
-                                        className="ml-2 opacity-50 outline-none hover:opacity-100 p-1 text-[16px]"
-                                    >
-                                        ✕
-                                    </button>
-                                </span>
-                            </div>
-
-                            {item.details && item.details.length > 0 && (
-                                <ul className="mt-1 flex flex-col gap-1 border-t border-[color-mix(in_srgb,var(--foreground-color)_8%,transparent)] pt-2 text-[12px] opacity-75">
-                                    {item.details.map((d, i) => (
-                                        <li key={i}>{d}</li>
-                                    ))}
-                                </ul>
-                            )}
-
-                            {item.verifyLink && (
-                                <div className="mt-1 pt-1">
-                                    <a
-                                        href={item.verifyLink}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className={`${UNDERLINE} text-[12px] opacity-80 hover:opacity-100`}
-                                    >
-                                        {t("verify certificate at issuer")} ↗
-                                    </a>
-                                </div>
-                            )}
+                        <div className="credential-info" aria-live="polite">
+                            <Summary item={item} />
+                            <dl>
+                                {item.validUntil && (
+                                    <div>
+                                        <dt>{t("Valid until")}</dt>
+                                        <dd>{t(item.validUntil)}</dd>
+                                    </div>
+                                )}
+                                {item.credentialId && (
+                                    <div>
+                                        <dt>
+                                            {t(
+                                                item.category === "Copyright" ? "Registration number" : "Certificate ID"
+                                            )}
+                                        </dt>
+                                        <dd>{item.credentialId}</dd>
+                                    </div>
+                                )}
+                                {item.details?.map(([label, value]) => (
+                                    <div key={label}>
+                                        <dt>{t(label)}</dt>
+                                        <dd>{t(value)}</dd>
+                                    </div>
+                                ))}
+                            </dl>
                         </div>
-                    </motion.div>
-                </motion.div>
-            )}
-        </AnimatePresence>
+                        <div className="credential-controls">
+                            <button aria-label={t("Previous")} onClick={() => step(-1)}>
+                                &larr;
+                            </button>
+                            <span>
+                                {index + 1} / {credentials.length}
+                            </span>
+                            <button aria-label={t("Next")} onClick={() => step(1)}>
+                                &rarr;
+                            </button>
+                        </div>
+                    </div>
+                )}
+            </dialog>
+        </>
     );
 }

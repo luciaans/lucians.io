@@ -114,6 +114,12 @@ export default function Home() {
         if (!ready) return;
         const target = document.getElementById(location.hash.slice(1) || location.pathname.slice(1).toLowerCase());
         target?.scrollIntoView({ behavior: "instant" });
+        if (target?.matches(".chapter")) {
+            const initialY = window.scrollY;
+            void document.fonts.ready.then(() => {
+                if (Math.abs(window.scrollY - initialY) < 3) target.scrollIntoView({ behavior: "instant" });
+            });
+        }
         if (target?.matches(".cases article")) showProject(target.id);
         finishTransition();
     }, [ready]);

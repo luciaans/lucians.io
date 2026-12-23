@@ -4,6 +4,11 @@
 
 html {
     scroll-padding-top: 80px;
+    scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+.case-scroll::-webkit-scrollbar {
+    display: none;
 }
 
 @layer components {
@@ -1348,6 +1353,22 @@ text.alias {
 }
 button.case-frame {
     cursor: zoom-in;
+    border-radius: 8px;
+    --visor: var(--accent);
+    --phase: -1s;
+}
+.cases article:nth-child(even) .case-frame {
+    --phase: -3s;
+}
+.cases button.case-frame::after {
+    inset: -5px;
+    border-radius: 13px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    opacity: 0.78;
+}
+.cases button.case-frame:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    --visor: var(--accent-text);
 }
 button.case-frame:has(+ .case-zoom[open]) {
     opacity: 0;
@@ -1374,23 +1395,24 @@ html:has(.case-zoom[open]) {
     padding: 0;
 }
 .case-zoom::backdrop {
-    background: #080910b8;
+    background: #080910a8;
+    backdrop-filter: blur(8px);
 }
-.case-zoom > button {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    background: white;
-    color: #494953;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    font: 26px/1 Arial;
+.case-zoom .case-frame {
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--surface);
+    color: var(--foreground, #191927);
+    box-shadow: 0 18px 64px #08091045;
+}
+.dark .case-zoom .case-frame {
+    color: #faf9ff;
+}
+.case-zoom .case-frame > :last-child {
+    border-radius: 0;
+    max-height: calc(100dvh - 84px);
 }
 @media (prefers-reduced-motion: no-preference) {
-    .case-zoom[open] > button {
-        animation: case-fade 0.12s 0.28s both;
-    }
     .case-zoom[open]::backdrop {
         animation: case-fade 0.25s both;
     }
@@ -1456,7 +1478,7 @@ html:has(.case-zoom[open]) {
     align-items: center;
     gap: 4%;
     border-radius: 8px;
-    outline: 1px solid color-mix(in srgb, inherit 23%, transparent);
+    outline: 1px solid color-mix(in srgb, var(--accent-text) 28%, transparent);
     outline-offset: -1px;
 }
 .case-cover img {
@@ -1485,26 +1507,79 @@ html:has(.case-zoom[open]) {
 #scaleup .case-cover img:nth-child(2) {
     width: 27%;
 }
-.case-action {
-    position: absolute;
-    right: 14px;
-    bottom: 14px;
-    border-radius: 50%;
-    color: white;
-    background: #111222cc;
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
+.case-live,
+.case-scroll {
+    display: block;
+    width: 100%;
+    height: min(76dvh, 65vw);
+    background: white;
+    border-radius: 9px;
 }
-@media (hover: hover) {
-    button.case-frame:not(:hover, :focus-visible) .case-expand {
-        opacity: 0;
+.case-live {
+    container-type: inline-size;
+    overflow: hidden;
+}
+.case-live iframe {
+    width: 100%;
+    height: 100%;
+}
+#orca-scribe .case-live iframe {
+    width: calc(100% + var(--gutter, 0px));
+}
+/* Keep Orca's wide illustration in view at laptop widths. */
+@container (min-width: 820px) and (max-width: 1440px) {
+    #orca-scribe .case-live iframe {
+        --fit: tan(atan2(100cqw, 1440px));
+        width: calc(1440px + var(--gutter, 0px));
+        height: calc(100% / var(--fit));
+        transform-origin: top left;
+        transform: scale(var(--fit));
+    }
+}
+.case-scroll {
+    overflow: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+}
+.case-scroll img {
+    width: 100%;
+    height: auto;
+}
+.case-bar {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line);
+}
+.case-bar strong {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    letter-spacing: -0.04em;
+    font-weight: 600;
+}
+.case-bar strong svg {
+    color: var(--accent);
+}
+@media (max-width: 520px) {
+    .case-bar {
+        padding: 12px;
+    }
+    .case-bar strong {
+        font-size: 15px;
+    }
+    .case-bar strong svg {
+        display: none;
+    }
+}
+@media (max-width: 640px) {
+    .case-live,
+    .case-scroll {
+        height: 69dvh;
     }
 }
 @media (prefers-reduced-motion: no-preference) {
-    .case-action {
-        transition: opacity 0.2s;
+    button.case-frame::after {
+        transition: opacity 0.25s ease;
     }
     button.case-frame .case-cover {
         transition: outline-color 0.25s ease;
@@ -1560,10 +1635,18 @@ main.font-geistSans,
     min-height: 0;
     filter: drop-shadow(0 3px 5px #18162b20);
 }
+.credential-grid figure,
 .credential-grid figcaption {
     display: grid;
-    gap: 8px;
-    margin-top: 18px;
+    grid-template-rows: subgrid;
+    row-gap: 8px;
+}
+.credential-grid figure {
+    grid-row: span 4;
+}
+.credential-grid figcaption {
+    grid-row: span 3;
+    padding-top: 10px;
 }
 .credential-meta,
 .activity-list time,
@@ -1582,7 +1665,7 @@ main.font-geistSans,
 }
 .credential-meta time,
 .credential-grid p,
-.credential-grid small,
+.credential-info p,
 .activity-list p {
     color: var(--muted-color);
 }
@@ -1594,27 +1677,132 @@ main.font-geistSans,
     font-weight: 650;
     text-wrap: balance;
 }
-.credential-grid p {
+.credential-grid p,
+.credential-info p {
     font-size: 15px;
     line-height: 1.5;
 }
-.credential-grid small {
-    font:
-        12px/1.5 "JetBrains Mono",
-        monospace;
-}
-.credential-grid a {
-    justify-self: start;
+.credentials :is(figcaption, .credential-info) a {
+    display: inline-block;
+    margin-top: 6px;
     color: var(--accent-text);
     font-size: 14px;
-    margin-top: 4px;
+    font-weight: 600;
 }
-.credential-grid a::first-letter {
-    text-transform: uppercase;
-}
-.credential-grid a:hover {
+.credentials :is(figcaption, .credential-info) a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
+}
+.credential-view {
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 14px;
+    background: var(--surface);
+    color: inherit;
+    width: min(94vw, 1220px);
+    max-height: 92dvh;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+.credential-view::backdrop {
+    background: #080910a8;
+    backdrop-filter: blur(8px);
+}
+.credential-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(320px, 28vw, 380px);
+    grid-template-rows: 1fr auto;
+}
+.credential-document {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--wordmark) 13%, transparent);
+    padding: clamp(14px, 2vw, 32px);
+}
+.credential-document img {
+    max-height: 78dvh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    box-shadow: var(--shadow);
+}
+.credential-info {
+    padding: clamp(20px, 2vw, 32px);
+}
+.credential-info h3 {
+    font-size: clamp(24px, 2vw, 31px);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+    font-weight: 650;
+    margin: 18px 0 8px;
+}
+.credential-info dl {
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+.credential-info dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 12px;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding: 9px 0;
+}
+.credential-info dt,
+.credential-controls span {
+    color: var(--muted-color);
+}
+.credential-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font:
+        13px "JetBrains Mono",
+        monospace;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    padding: 10px;
+    position: sticky;
+    bottom: 0;
+}
+.credential-controls button {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    border-radius: 50%;
+    color: var(--accent-text);
+}
+.credential-controls button:is(:hover, :focus-visible) {
+    background: var(--paper);
+}
+@media (max-width: 800px) {
+    .credential-panel {
+        display: block;
+    }
+    .credential-document img {
+        max-height: 48dvh;
+    }
+    .credential-info dl {
+        margin: 12px 0;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .credential-view[open],
+    .credential-view[open]::backdrop {
+        animation: case-fade 0.2s ease;
+    }
+    .credential-view[data-closing]::backdrop {
+        animation: credential-dismiss 230ms ease forwards;
+    }
+    @keyframes credential-dismiss {
+        to {
+            opacity: 0;
+        }
+    }
 }
 .activity-list article {
     display: grid;
@@ -1837,6 +2025,7 @@ main.font-geistSans,
         inset 0 0 0 1px #ffffff22,
         0 8px 18px #12112d18;
 }
+button.case-frame::after,
 .kit-card::before {
     content: "";
     position: absolute;
@@ -1957,6 +2146,7 @@ main.font-geistSans,
     }
 }
 @media (prefers-reduced-motion: no-preference) {
+    button.case-frame::after,
     .kit-card::before {
         animation: kit-edge 9s linear var(--phase) infinite;
     }

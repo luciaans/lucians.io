@@ -1,8 +1,8 @@
 ﻿import { useGlobal } from "../../context-providers/global-provider";
-import { scrollToTarget } from "./sections";
-import { useRef, type ReactNode } from "react";
+import { lockPageScroll, scrollToTarget } from "./sections";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
-import { ArrowsOutSimpleIcon } from "@phosphor-icons/react/dist/csr/ArrowsOutSimple";
+import { StarFourIcon } from "@phosphor-icons/react/dist/csr/StarFour";
 import Image from "next/image";
 import {
     siAgentskills,
@@ -86,14 +86,41 @@ export function showProject(slug: string) {
     if (card) scrollToTarget(card, "center");
 }
 
-const covers: Record<string, { title: string; images?: string[] }> = {
-    poniva: { title: "PONIVA" },
+const covers: Record<string, { title: string; images?: string[]; path?: string; capture?: string }> = {
+    poniva: { title: "PONIVA", path: "/peta" },
+    "orca-scribe": { title: "Orca Scribe", path: "/" },
+    posestrip: { title: "PoseStrip", capture: "/projects/posestrip-scroll" },
+    "kalimas-gallery": { title: "Kalimasite", capture: "/projects/kalimas-gallery-scroll" },
     "masjid-nurrudin": { title: "Masjid Nurrudin", images: ["masjid-nurrudin-manual-interior-hall.webp"] },
     scaleup: { title: "ScaleUp", images: ["scaleup-meals.webp", "scaleup-today.webp", "scaleup-trend.webp"] },
     mutabaah: { title: "Mutaba’ah" },
 };
 
-function ProjectPreview({ title, children, video }: { title: string; children: ReactNode; video?: string }) {
+type Preview = { live: string } | { capture: string };
+
+// Cross-origin frames own their scrollbars. Reserve just the browser's native gutter.
+function measureGutter(frame: HTMLDivElement | null) {
+    if (!frame) return;
+    frame.style.overflowY = "scroll";
+    frame.style.setProperty("--gutter", frame.offsetWidth - frame.clientWidth + "px");
+    frame.style.overflowY = "";
+}
+
+function ProjectPreview({
+    title,
+    children,
+    video,
+    preview,
+}: {
+    title: string;
+    children: ReactNode;
+    video?: string;
+    preview?: Preview;
+}) {
+    const [open, setOpen] = useState(false);
+    useEffect(() => {
+        if (open) return lockPageScroll();
+    }, [open]);
     const trigger = useRef<HTMLButtonElement>(null);
     const modal = useRef<HTMLDialogElement>(null);
     const still = useReducedMotion();
@@ -102,7 +129,10 @@ function ProjectPreview({ title, children, video }: { title: string; children: R
     function zoom(open: boolean) {
         const dialog = modal.current!;
         const button = trigger.current!;
-        if (open) dialog.showModal();
+        if (open) {
+            setOpen(true);
+            dialog.showModal();
+        }
         const frame = dialog.querySelector(".case-frame")!;
         const from = button.getBoundingClientRect();
         const to = frame.getBoundingClientRect();
@@ -114,9 +144,6 @@ function ProjectPreview({ title, children, video }: { title: string; children: R
             "px) scale(" +
             from.width / to.width +
             ")";
-        const player = dialog.querySelector("video");
-        if (open && !still) void player?.play().catch(() => {});
-        if (!open) player?.pause();
         const animation = frame.animate(
             { transform: open ? [small, "none"] : ["none", small] },
             {
@@ -137,13 +164,12 @@ function ProjectPreview({ title, children, video }: { title: string; children: R
                 onClick={() => zoom(true)}
             >
                 {children}
-                <span aria-hidden="true" className={video ? "case-action" : "case-action case-expand"}>
-                    {video ? <>&#9654;</> : <ArrowsOutSimpleIcon size={19} />}
-                </span>
             </button>
             <dialog
                 ref={modal}
                 className="case-zoom"
+                data-lenis-prevent
+                onClose={() => setOpen(false)}
                 aria-label={title}
                 onCancel={(e) => {
                     e.preventDefault();
@@ -154,11 +180,42 @@ function ProjectPreview({ title, children, video }: { title: string; children: R
                 }}
             >
                 <div className="case-frame">
-                    {video ? <video src={video} preload="metadata" muted loop playsInline controls /> : children}
+                    <div className="case-bar">
+                        <strong>
+                            <StarFourIcon weight="fill" size={18} />
+                            {title}
+                        </strong>
+                    </div>
+                    {open && video && !preview ? (
+                        <video src={video} autoPlay={!still} muted loop playsInline controls />
+                    ) : open && preview ? (
+                        "live" in preview ? (
+                            <div className="case-live" ref={measureGutter}>
+                                <iframe
+                                    title={title}
+                                    src={preview.live}
+                                    referrerPolicy="no-referrer"
+                                    sandbox="allow-scripts allow-same-origin allow-popups"
+                                />
+                            </div>
+                        ) : (
+                            <div className="case-scroll" tabIndex={0} role="region" aria-label={title}>
+                                <picture>
+                                    <source media="(max-width: 640px)" srcSet={preview.capture + "-mobile.webp"} />
+                                    <Image
+                                        src={preview.capture + ".webp"}
+                                        alt={title}
+                                        width={1440}
+                                        height={900}
+                                        unoptimized
+                                    />
+                                </picture>
+                            </div>
+                        )
+                    ) : (
+                        children
+                    )}
                 </div>
-                <button aria-label={t("Close")} onClick={() => zoom(false)}>
-                    &times;
-                </button>
             </dialog>
         </>
     );
@@ -176,7 +233,14 @@ export default function CaseStack() {
                     <article id={project.slug} key={project.slug}>
                         <ProjectPreview
                             title={title}
-                            video={project.slug === "orca-scribe" ? "/projects/orca-scribe.mp4" : project.page?.video}
+                            preview={
+                                cover?.path !== undefined && project.link
+                                    ? { live: new URL(cover.path, project.link).href }
+                                    : cover?.capture
+                                      ? { capture: cover.capture }
+                                      : undefined
+                            }
+                            video={project.page?.video}
                         >
                             <span className="case-cover">
                                 {images.map((src) => (
