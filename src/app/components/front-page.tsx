@@ -2,12 +2,11 @@ import { LinkedinLogoIcon } from "@phosphor-icons/react/dist/csr/LinkedinLogo";
 import { InstagramLogoIcon } from "@phosphor-icons/react/dist/csr/InstagramLogo";
 import { DiscordLogoIcon } from "@phosphor-icons/react/dist/csr/DiscordLogo";
 import GithubActivity from "./github-activity";
+import HeroTerminal from "./hero-terminal";
 import { useGlobal } from "../../context-providers/global-provider";
-import { navigateSection } from "./sections";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
-import { showProject } from "./case-stack";
 
 const roles = ["Software Engineer", "Data Analyst", "AI Specialist"];
 
@@ -60,25 +59,6 @@ function RoleLabel() {
     );
 }
 
-const editions = [
-    ["orca-scribe", "Orca Scribe", "Compare papers, draft manuscripts and check citations with your AI agent."],
-    [
-        "posestrip",
-        "PoseStrip",
-        "Create photo strips and Instagram Stories in your browser. Photos stay on your device.",
-    ],
-    [
-        "sidis",
-        "SIDIS",
-        "Staff at Pesantren Al-Jihad can log incidents, review student histories and export PDF reports.",
-    ],
-    ["poniva", "PONIVA", "PONIVA maps population data for each district in Pontianak."],
-    ["scaleup", "ScaleUp", "ScaleUp tracks meals and weight, even when your phone is offline."],
-    ["kalimas-gallery", "Kalimasite", "A digital home for the people and stories of Desa Kalimas."],
-    ["mutabaah", "Mutaba'ah", "Student advisors can follow daily worship records in one place."],
-    ["masjid-nurrudin", "Nurrudin", "I rebuilt Masjid Nurrudin in Roblox so visitors can explore it together."],
-];
-
 export function NameLines() {
     return (
         <g className="name-lines">
@@ -99,93 +79,117 @@ export function NameLines() {
 
 export default function FrontPage() {
     const { t, language } = useGlobal();
-    const [index, setIndex] = useState(0);
     const still = useReducedMotion();
-    const [command, setCommand] = useState<string | null>(null);
-    const [focused, setFocused] = useState(false);
-    const [hovered, setHovered] = useState(false);
-    const manual = focused || command !== null;
-
-    function changeProject(step: number) {
-        setCommand(null);
-        setIndex((current) => (current + step + editions.length) % editions.length);
-    }
+    const spreadRef = useRef<HTMLDivElement>(null);
+    const eyeHostRef = useRef<HTMLSpanElement>(null);
 
     useEffect(() => {
-        if (still || manual || hovered) return;
-        const timer = setTimeout(() => changeProject(1), 9400);
-        return () => clearTimeout(timer);
-    }, [index, still, manual, hovered]);
+        if (still) return;
 
-    const [slug, title, note] = editions[index];
-    const number = String(index + 1).padStart(2, "0");
-    const hint = language === "id" ? "Ketik help" : "Type help";
-    const output = () => {
-        switch (command) {
-            case "clear":
-                return null;
-            case "help":
-                return (
-                    <div className="cli-links">
-                        {["about", "projects", "github", "clear"].map((name) => (
-                            <button key={name} onClick={() => setCommand(name)}>
-                                {name}
-                            </button>
-                        ))}
-                    </div>
-                );
-            case "github":
-                return <a href="https://github.com/luciaans">github.com/luciaans &#8599;</a>;
-            case "about":
-                return (
-                    <>
-                        <div>{t("I build apps and interactive maps.")}</div>
-                        <a href="/About" onClick={navigateSection}>
-                            {t("About me")} &rarr;
-                        </a>
-                    </>
-                );
-            case "projects":
-            case "ls":
-            case "ls projects/":
-                return (
-                    <div className="cli-links">
-                        {editions.map(([id, name], i) => (
-                            <button key={id} onClick={() => changeProject(i - index)}>
-                                {name}/
-                            </button>
-                        ))}
-                    </div>
-                );
-            default:
-                return (
-                    <span>
-                        {language === "id" ? "Perintah tidak dikenal." : "Unknown command."} {hint}.
-                    </span>
-                );
+        function resetLook() {
+            const spread = spreadRef.current;
+            if (!spread) return;
+            spread.style.setProperty("--look-x", "0");
+            spread.style.setProperty("--look-y", "0");
+            spread.style.setProperty("--prox", "0");
         }
-    };
-    const artwork = (
-        <>
-            <svg className="type" viewBox="0 0 1000 265" aria-hidden>
-                <NameLines />
-            </svg>
-            <span className="author" aria-hidden>
-                <Image
-                    src="/elias-portrait.png"
-                    alt=""
-                    width={2048}
-                    height={2048}
-                    sizes="(max-width: 760px) 70vw, (max-width: 1680px) 52vw, 840px"
-                    priority
-                    quality={90}
-                />
-            </span>
-        </>
-    );
+
+        function onPointerMove(e: PointerEvent) {
+            if (e.pointerType !== "mouse") return;
+            const spread = spreadRef.current;
+            const host = eyeHostRef.current;
+            if (!spread || !host) return;
+            const r = host.getBoundingClientRect();
+            if (r.width <= 0 || r.height <= 0) return;
+
+            const eyeX = r.left + r.width * 0.525;
+            const eyeY = r.top + r.height * 0.46;
+            const dx = e.clientX - eyeX;
+            const dy = e.clientY - eyeY;
+            const dist = Math.hypot(dx, dy) || 1;
+            const mag = Math.min(1, dist / 260);
+            const lx = (dx / dist) * mag;
+            const ly = (dy / dist) * mag;
+            const prox = Math.max(0, 1 - dist / 340);
+            spread.style.setProperty("--look-x", lx.toFixed(3));
+            spread.style.setProperty("--look-y", ly.toFixed(3));
+            spread.style.setProperty("--prox", prox.toFixed(3));
+        }
+
+        window.addEventListener("pointermove", onPointerMove, { passive: true });
+        document.documentElement.addEventListener("pointerleave", resetLook);
+        window.addEventListener("blur", resetLook);
+        return () => {
+            window.removeEventListener("pointermove", onPointerMove);
+            document.documentElement.removeEventListener("pointerleave", resetLook);
+            window.removeEventListener("blur", resetLook);
+        };
+    }, [still]);
+
+    function renderArtwork(suffix: "base" | "lens") {
+        const clipId = `hero-eye-clip-${suffix}`;
+        const blurId = `hero-eye-soft-${suffix}`;
+        return (
+            <>
+                <svg className="type" viewBox="0 0 1000 265" aria-hidden>
+                    <NameLines />
+                </svg>
+                <span ref={suffix === "base" ? eyeHostRef : undefined} className="hero-illusion" aria-hidden>
+                    <span className="hero-glitch-wrap hero-glitch-wrap-a" aria-hidden="true">
+                        <span className="hero-glitch hero-glitch-a" />
+                    </span>
+                    <span className="hero-glitch-wrap hero-glitch-wrap-b" aria-hidden="true">
+                        <span className="hero-glitch hero-glitch-b" />
+                    </span>
+                    <span className="hero-illusion-ink">
+                        <svg className="hero-eye-rig" viewBox="0 0 992 1000" fill="none" aria-hidden="true">
+                            <defs>
+                                <clipPath id={clipId}>
+                                    <path d="M 446 452 Q 524 426 602 448 Q 544 485 500 483 Q 468 479 446 452 Z" />
+                                </clipPath>
+                                <filter id={blurId} x="-25%" y="-25%" width="150%" height="150%">
+                                    <feGaussianBlur stdDeviation="1.4" />
+                                </filter>
+                            </defs>
+                            <g clipPath={`url(#${clipId})`}>
+                                <g className="hero-eye-pupil" filter={`url(#${blurId})`}>
+                                    <ellipse cx="528" cy="450" rx="29" ry="22" fill="#351e30" />
+                                    <ellipse cx="528" cy="451" rx="17" ry="14" fill="#1b0e19" />
+                                    <ellipse cx="519" cy="447" rx="3.2" ry="2.2" fill="#efe9ff" opacity="0.45" />
+                                </g>
+                                <g className="hero-eye-lid">
+                                    <rect className="hero-eye-lid-fill" x="440" y="424" width="170" height="72" />
+                                    <path
+                                        d="M 442 490 Q 524 500 606 490"
+                                        stroke="#321c2d"
+                                        strokeWidth="9"
+                                        strokeLinecap="round"
+                                    />
+                                </g>
+                            </g>
+                        </svg>
+                        <span className="hero-glitch-scan" aria-hidden="true" />
+                    </span>
+                </span>
+                <span className="author" aria-hidden>
+                    <Image
+                        src="/elias-portrait.png"
+                        alt=""
+                        width={2048}
+                        height={2048}
+                        sizes="(max-width: 760px) 70vw, (max-width: 1680px) 52vw, 840px"
+                        priority
+                        quality={90}
+                    />
+                </span>
+            </>
+        );
+    }
+
     return (
         <header className="hero">
             <div
+                ref={spreadRef}
                 className="spread"
                 onPointerLeave={(e) => {
                     e.currentTarget.style.removeProperty("--spot");
@@ -216,9 +220,9 @@ export default function FrontPage() {
                         </filter>
                     </defs>
                 </svg>
-                <h1 aria-label="Lucians, aka Kiki">{artwork}</h1>
+                <h1 aria-label="Lucians, aka Kiki">{renderArtwork("base")}</h1>
                 <div aria-hidden className="ink-lens">
-                    {artwork}
+                    {renderArtwork("lens")}
                 </div>
 
                 <div className="bio">
@@ -247,104 +251,7 @@ export default function FrontPage() {
                     </a>
                 </div>
                 <GithubActivity />
-                <article
-                    className="project-console"
-                    aria-label="Terminal"
-                    data-manual={manual}
-                    onPointerEnter={(e) => {
-                        if (e.pointerType === "mouse") setHovered(true);
-                    }}
-                    onPointerLeave={() => setHovered(false)}
-                    onFocus={() => setFocused(true)}
-                    onBlur={(e) => {
-                        if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
-                    }}
-                >
-                    <div className="terminal-bar">
-                        <span>
-                            lucians@arch<span>:~/projects</span>
-                        </span>
-                        <div className="pager">
-                            <button aria-label={t("Previous project")} onClick={() => changeProject(-1)}>
-                                &larr;
-                            </button>
-                            <span>
-                                {number}/{String(editions.length).padStart(2, "0")}
-                            </span>
-                            <button aria-label={t("Next project")} onClick={() => changeProject(1)}>
-                                &rarr;
-                            </button>
-                        </div>
-                    </div>
-                    <div className="terminal-body" data-lenis-prevent>
-                        {command === null ? (
-                            <div key={slug} className="demo">
-                                <div className="command">
-                                    <b>&#10095;</b> ./run {slug}
-                                </div>
-                                <div className="transfer" aria-hidden>
-                                    <span>[</span>
-                                    <i />
-                                    <span>]</span>
-                                </div>
-                                <div className="result">
-                                    <button aria-controls={slug} onClick={() => showProject(slug)}>
-                                        <b>&#10003;</b> {title} +
-                                    </button>
-                                    <div>{t(note)}</div>
-                                </div>
-                            </div>
-                        ) : (
-                            <div role="status">
-                                {command !== "clear" && (
-                                    <div className="command">
-                                        <b>&#10095;</b> {command}
-                                    </div>
-                                )}
-                                {output()}
-                            </div>
-                        )}
-                    </div>
-                    <form
-                        className="prompt"
-                        onSubmit={(e) => {
-                            e.preventDefault();
-                            const field = e.currentTarget.elements.namedItem("cmd") as HTMLInputElement;
-                            const value = field.value.trim().toLowerCase();
-                            if (!value) return;
-                            const target = editions.findIndex(([id]) => value === "./run " + id);
-                            if (target >= 0) changeProject(target - index);
-                            else setCommand(value);
-                            field.value = "";
-                        }}
-                    >
-                        <b aria-hidden>&#10095;</b>
-                        <input
-                            name="cmd"
-                            maxLength={32}
-                            autoComplete="off"
-                            spellCheck={false}
-                            autoCapitalize="none"
-                            placeholder={hint}
-                            aria-label={language === "id" ? "Perintah terminal" : "Terminal command"}
-                            onKeyDown={(e) => {
-                                if (e.key === "Escape") {
-                                    setCommand(null);
-                                    e.currentTarget.value = "";
-                                    e.currentTarget.blur();
-                                }
-                            }}
-                        />
-                        {command !== null && (
-                            <button type="button" onClick={() => setCommand(null)}>
-                                {language === "id" ? "Kembali" : "Back"}
-                            </button>
-                        )}
-                        <button type="submit" aria-label={language === "id" ? "Jalankan" : "Run"}>
-                            &#8629;
-                        </button>
-                    </form>
-                </article>
+                <HeroTerminal />
             </div>
         </header>
     );

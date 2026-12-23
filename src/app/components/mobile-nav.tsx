@@ -1,28 +1,68 @@
 "use client";
 
-import { EnvelopeSimpleIcon } from "@phosphor-icons/react/dist/csr/EnvelopeSimple";
-
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { lockPageScroll, navigateSection, sections, useActiveSection } from "./sections";
-import { GithubLogoIcon } from "@phosphor-icons/react/dist/csr/GithubLogo";
-import { LinkedinLogoIcon } from "@phosphor-icons/react/dist/csr/LinkedinLogo";
-import { DiscordLogoIcon } from "@phosphor-icons/react/dist/csr/DiscordLogo";
-import { InstagramLogoIcon } from "@phosphor-icons/react/dist/csr/InstagramLogo";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { navigateSection, scrollToTarget, useActiveSection } from "./sections";
 import { useGlobal } from "../../context-providers/global-provider";
 import LanguageSwitch from "./language-switch";
 import LuciansMark from "./lucians-mark";
-import ThemeIcon from "./theme-icon";
+import MeniscusTabBar, { type MeniscusItem } from "./meniscus-tab-bar";
+import VenomThemeToggle from "./venom-theme-toggle";
 
-const navLinks = ["Home", ...sections];
+const TABS = [
+    {
+        id: "projects",
+        label: "Projects",
+        href: "/Projects",
+        accent: "#aaa7db",
+        icon: (
+            <>
+                <rect x="3.5" y="3.5" width="7" height="7" rx="1.6" />
+                <rect x="13.5" y="3.5" width="7" height="7" rx="1.6" />
+                <rect x="3.5" y="13.5" width="7" height="7" rx="1.6" />
+                <rect x="13.5" y="13.5" width="7" height="7" rx="1.6" />
+            </>
+        ),
+    },
+    {
+        id: "about",
+        label: "About",
+        href: "/About",
+        accent: "#aaa7db",
+        icon: (
+            <>
+                <circle cx="12" cy="8.5" r="3.7" />
+                <path d="M4.9 20.1a7.35 7.35 0 0 1 14.2 0" />
+            </>
+        ),
+    },
+    {
+        id: "credentials",
+        label: "Credentials",
+        href: "/Credentials",
+        accent: "#aaa7db",
+        icon: (
+            <>
+                <circle cx="12" cy="9" r="5" />
+                <path d="M8.8 13.2 7.5 20.5 12 18.2 16.5 20.5 15.2 13.2" />
+            </>
+        ),
+    },
+    {
+        id: "activities",
+        label: "Activities",
+        href: "/Activities",
+        accent: "#aaa7db",
+        icon: (
+            <>
+                <path d="M12 3.5c1 4.2 2.3 5.5 6.5 6.5-4.2 1-5.5 2.3-6.5 6.5-1-4.2-2.3-5.5-6.5-6.5 4.2-1 5.5-2.3 6.5-6.5Z" />
+                <path d="M18.5 16v3.5M16.75 17.75h3.5" />
+            </>
+        ),
+    },
+] as const;
 
-const secondaryLinks = [
-    { label: "Email", href: "mailto:rizqialqadrie@gmail.com", icon: EnvelopeSimpleIcon },
-    { label: "GitHub", href: "https://github.com/luciaans", icon: GithubLogoIcon },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/kikialqadrie/", icon: LinkedinLogoIcon },
-    { label: "Discord", href: "https://discord.com/users/867236993683816458", icon: DiscordLogoIcon },
-    { label: "Instagram", href: "https://www.instagram.com/kikiinyaa/", icon: InstagramLogoIcon },
-];
+const TAP_LOCK_MS = 1100;
 
 interface MobileNavProps {
     isLight?: boolean;
@@ -30,146 +70,127 @@ interface MobileNavProps {
 }
 
 export default function MobileNav({ isLight, toggleTheme }: MobileNavProps) {
-    const [open, setOpen] = useState(false);
-    function handleNavigation(event: React.MouseEvent<HTMLAnchorElement>) {
-        setOpen(false);
-        navigateSection(event);
-    }
     const { t } = useGlobal();
-    const active = useActiveSection();
+    const router = useRouter();
+    const activeSection = useActiveSection();
+    const activeIndex = Math.max(
+        0,
+        TABS.findIndex((tab) => tab.id === activeSection)
+    );
+
+    const [pendingIndex, setPendingIndex] = useState<number | null>(null);
+    const tapLockUntilRef = useRef(0);
+    const lockTimerRef = useRef<number>(0);
+
+    const currentIndex = pendingIndex ?? activeIndex;
+    const light = Boolean(isLight);
+
+    const clearPending = useCallback(() => {
+        window.clearTimeout(lockTimerRef.current);
+        tapLockUntilRef.current = 0;
+        setPendingIndex(null);
+    }, []);
 
     useEffect(() => {
-        if (!open) return;
+        if (pendingIndex === null) return;
+        if (activeIndex === pendingIndex && performance.now() >= tapLockUntilRef.current - 150) {
+            clearPending();
+        }
+    }, [activeIndex, pendingIndex, clearPending]);
 
-        const unlock = lockPageScroll();
-        const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") setOpen(false);
+    useEffect(() => {
+        if (pendingIndex === null) return;
+        const onUserScroll = () => {
+            if (performance.now() > tapLockUntilRef.current - TAP_LOCK_MS + 120) {
+                clearPending();
+            }
         };
-        window.addEventListener("keydown", onKeyDown);
-
+        window.addEventListener("wheel", onUserScroll, { passive: true });
+        window.addEventListener("touchstart", onUserScroll, { passive: true });
         return () => {
-            unlock();
-            window.removeEventListener("keydown", onKeyDown);
+            window.removeEventListener("wheel", onUserScroll);
+            window.removeEventListener("touchstart", onUserScroll);
         };
-    }, [open]);
+    }, [pendingIndex, clearPending]);
 
-    const fg = "var(--foreground-color)";
-    const fgDim = "var(--muted-color)";
+    useEffect(() => () => window.clearTimeout(lockTimerRef.current), []);
+
+    const items = useMemo<MeniscusItem[]>(
+        () =>
+            TABS.map((tab) => ({
+                label: t(tab.label),
+                accent: tab.accent,
+                icon: tab.icon,
+            })),
+        [t]
+    );
+
+    const handleSelect = useCallback(
+        (index: number) => {
+            const tab = TABS[index];
+            if (!tab) return;
+            const target = document.getElementById(tab.id);
+            if (!target) {
+                clearPending();
+                router.push(tab.href);
+                return;
+            }
+            if (index !== activeIndex) {
+                setPendingIndex(index);
+                tapLockUntilRef.current = performance.now() + TAP_LOCK_MS;
+                window.clearTimeout(lockTimerRef.current);
+                lockTimerRef.current = window.setTimeout(() => {
+                    tapLockUntilRef.current = 0;
+                    setPendingIndex(null);
+                }, TAP_LOCK_MS);
+            } else {
+                clearPending();
+            }
+            scrollToTarget(target);
+        },
+        [activeIndex, clearPending, router]
+    );
 
     const bg = "var(--background-color)";
 
     return (
         <>
             <div
-                className="fixed inset-x-0 top-[env(safe-area-inset-top)] z-50 flex h-14 items-center pr-3"
+                className="fixed inset-x-0 top-0 z-50 flex h-[calc(3.5rem+env(safe-area-inset-top))] items-center pt-[env(safe-area-inset-top)] pr-[max(4%,18px)]"
                 style={{ backgroundColor: bg }}
             >
                 <a
                     href="/Home"
-                    onClick={handleNavigation}
+                    onClick={(e) => {
+                        clearPending();
+                        navigateSection(e);
+                    }}
                     aria-label={`Lucians · ${t("Home")}`}
-                    className="brand mr-auto pl-5"
+                    className="brand mr-auto pl-[max(4%,18px)]"
                 >
-                    <LuciansMark isLight={Boolean(isLight)} />
+                    <LuciansMark isLight={light} />
                 </a>
                 <LanguageSwitch />
                 {toggleTheme && (
-                    <button
-                        onClick={toggleTheme}
-                        aria-label={t(isLight ? "Switch to dark mode" : "Switch to light mode")}
-                        className="flex h-11 w-11 cursor-pointer items-center justify-center"
-                        style={{ color: fgDim }}
-                    >
-                        <ThemeIcon isLight={Boolean(isLight)} size={18} />
-                    </button>
+                    <div className="ml-2 flex items-center">
+                        <VenomThemeToggle isLight={light} toggleTheme={toggleTheme} compact />
+                    </div>
                 )}
-                <button
-                    type="button"
-                    onClick={() => setOpen(!open)}
-                    aria-label={t(open ? "Close navigation" : "Open navigation")}
-                    aria-expanded={open}
-                    aria-controls="mobile-navigation"
-                    className="grid h-11 w-11 place-items-center"
-                    style={{ color: fg }}
-                >
-                    <svg
-                        width="22"
-                        height="22"
-                        viewBox="0 0 22 22"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        aria-hidden="true"
-                    >
-                        <path d={open ? "M4 4L18 18M4 18L18 4" : "M1 8H21M1 14H21"} />
-                    </svg>
-                </button>
             </div>
 
-            {/* Full screen overlay */}
-            <AnimatePresence>
-                {open && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        id="mobile-navigation"
-                        data-lenis-prevent
-                        className="fixed inset-0 z-40 overflow-y-auto overscroll-contain"
-                        style={{ backgroundColor: bg }}
-                    >
-                        <div className="flex min-h-[100dvh] flex-col">
-                            <nav
-                                aria-label={t("Main")}
-                                className="flex flex-1 flex-col items-center justify-center gap-1 px-5 pb-6 pt-[max(88px,calc(env(safe-area-inset-top)+72px))]"
-                            >
-                                {navLinks.map((label, i) => (
-                                    <motion.div
-                                        key={label}
-                                        initial={{ opacity: 0, y: 16 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: i * 0.07 + 0.08, duration: 0.28, ease: "easeOut" }}
-                                    >
-                                        <a
-                                            href={"/" + label}
-                                            aria-current={
-                                                (i === 0 ? !active : active === label.toLowerCase())
-                                                    ? "location"
-                                                    : undefined
-                                            }
-                                            onClick={handleNavigation}
-                                            className="block aria-[current=location]:underline underline-offset-8 text-center display-type tracking-tight text-[clamp(16px,4.8vw,36px)] py-3"
-                                            style={{ color: fg }}
-                                        >
-                                            {t(label)}
-                                        </a>
-                                    </motion.div>
-                                ))}
-                            </nav>
-
-                            <div className="flex flex-wrap justify-center gap-x-8 gap-y-5 px-5 pb-[max(28px,env(safe-area-inset-bottom))] pt-2">
-                                {secondaryLinks.map((link) => {
-                                    const Icon = link.icon;
-                                    return (
-                                        <a
-                                            key={link.href}
-                                            href={link.href}
-                                            target={link.href.startsWith("mailto:") ? undefined : "_blank"}
-                                            rel="noopener noreferrer"
-                                            className="flex items-center gap-2 font-outfit text-[13px] tracking-wide"
-                                            style={{ color: fgDim }}
-                                        >
-                                            {link.label}
-                                            <Icon size={15} weight="bold" />
-                                        </a>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            <nav aria-label={t("Main")} className="meniscus-nav">
+                <MeniscusTabBar
+                    items={items}
+                    value={currentIndex}
+                    onChange={handleSelect}
+                    theme={light ? "light" : "dark"}
+                    stiffness={140}
+                    liquid={1}
+                    height={72}
+                    ariaLabel={t("Main")}
+                    className="mx-auto max-w-[420px]"
+                />
+            </nav>
         </>
     );
 }

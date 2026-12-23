@@ -53,11 +53,11 @@ export const indonesian: Record<string, string> = {
         "Saya membuat Masjid Nurrudin di Roblox untuk dijelajahi bersama.",
     Connect: "Hubungi saya",
     Biography: "Biografi",
-    "Web & mobile": "Web & seluler",
-    "Data & maps": "Data & peta",
+    "Web & Apps": "Web & Aplikasi",
+    "Data & GIS": "Data & GIS",
+    "DevOps & Tools": "DevOps & Alat",
     "Technical Toolkit": "Keahlian teknis",
     languages: "bahasa",
-    tools: "alat",
     "Visit site": "Buka situs",
     "View project": "Lihat proyek",
     All: "Semua",
@@ -113,8 +113,11 @@ export const indonesian: Record<string, string> = {
     "13 Oct 2024": "13 Okt 2024",
     "11 Oct 2024": "11 Okt 2024",
     "7 Oct 2026": "7 Okt 2026",
-    "Jul 2026 – Oct 2026": "Jul 2026 – Okt 2026",
-    "Aug 2025 - Sep 2025": "Agu 2025 - Sep 2025",
+    "Oct 2026 - Jan 2027": "Okt 2026 - Jan 2027",
+    "Oct - Nov 2026": "Okt - Nov 2026",
+    "Jul - Oct 2026": "Jul - Okt 2026",
+    "Nov 2025 - Jan 2026": "Nov 2025 - Jan 2026",
+    "Aug - Sep 2025": "Agu - Sep 2025",
     "An interactive Roblox experience for Islamic learning and dakwah at Masjid Nurrudin.":
         "Jelajahi Masjid Nurrudin dan pelajari Islam lewat Roblox.",
     "Developed as an undergraduate thesis for the mosque of Universitas Muhammadiyah Pontianak, this project turns Masjid Nurrudin into an explorable 3D experience on Roblox. Visitors can explore the mosque, listen to Qur'an recitations, check prayer times, and access Islamic learning content. Built with Roblox Studio and Lua, the project is registered as a computer program with Indonesia's Directorate General of Intellectual Property (DJKI).":
@@ -253,30 +256,37 @@ export const indonesian: Record<string, string> = {
     "The application supports administrator and advisor workflows. Built with Next.js, TypeScript, Tailwind CSS, and Supabase. ":
         "Aplikasi mendukung tugas pengurus dan pembimbing menggunakan Next.js, TypeScript, Tailwind CSS, dan Supabase. ",
     "View source on GitHub ↗": "Lihat kode di GitHub ↗",
-    "Registered copyright (HKI): Masjid Nurrudin UM Islamic Dakwah Experience":
-        "Pencatatan hak cipta Masjid Nurrudin UM Islamic Dakwah Experience",
-    "Published the interactive Islamic da'wah media experience on Roblox for the mosque of Universitas Muhammadiyah Pontianak (first published 27 Jul 2026) and officially registered copyright under Program Komputer with DJKI Kementerian Hukum RI (7 Oct 2026).":
-        "Saya menerbitkan media dakwah interaktif Masjid Universitas Muhammadiyah Pontianak di Roblox pada 27 Juli 2026. Karya ini tercatat di DJKI Kementerian Hukum RI sebagai program komputer pada 7 Oktober 2026.",
-    "Bachelor of Informatics Engineering – Universitas Muhammadiyah Pontianak":
-        "Sarjana Teknik Informatika, Universitas Muhammadiyah Pontianak",
-    "Graduated with a Bachelor's degree (S.Kom) in Informatics Engineering from Universitas Muhammadiyah Pontianak, Faculty of Engineering and Computer Science. Focused on Software Engineering and Game Development. GPA: 3.83/4.00.":
-        "Saya lulus sebagai Sarjana Komputer (S.Kom.) dari Fakultas Teknik dan Ilmu Komputer dengan IPK 3,83/4,00. Fokus saya rekayasa perangkat lunak dan pengembangan gim.",
-    "Internship at Diskominfo Kota Pontianak": "Magang di Diskominfo Kota Pontianak",
-    "Completed an internship with the Sectoral Statistics Division of the Pontianak City Department of Communication and Informatics, developing interactive demographic data visualizations and public information web systems. Received a Good performance rating.":
-        "Di Bidang Statistik Sektoral, saya mengembangkan visualisasi data demografi interaktif dan sistem informasi publik berbasis web. Saya memperoleh penilaian Baik.",
-    "Geographic Mapping of Desa Kalimas on Google Maps": "Pemetaan Desa Kalimas di Google Maps",
-    "Conducted geographic mapping of Desa Kalimas, Sungai Kakap, Kubu Raya, documenting the spatial boundaries of each dusun (sub-village) along with photo documentation that is publicly accessible online. Contributed to improving the village's digital geographic presence on Google Maps.":
-        "Saya memetakan batas tiap dusun di Desa Kalimas, Sungai Kakap, Kubu Raya, serta melengkapi informasi wilayah dengan dokumentasi foto yang dapat diakses publik.",
-    "Kalimas Digital Gallery – Village Heritage Web Platform": "Galeri Digital Kalimas, dokumentasi warisan desa",
-    "Designed and developed the Kalimas Digital Gallery, a web platform showcasing the cultural heritage, landscapes, and community life of Desa Kalimas. The site serves as a digital documentation hub for the village's history and visual identity.":
-        "Saya merancang dan mengembangkan situs untuk mendokumentasikan sejarah, budaya, bentang alam, dan kehidupan masyarakat Desa Kalimas.",
-    "Completed Dicoding Courses: AI Fundamentals and JavaScript Programming Fundamentals":
-        "Kursus dasar AI dan pemrograman JavaScript di Dicoding",
-    "Completed the AI Fundamentals and JavaScript Programming Fundamentals courses offered by Dicoding Indonesia. The AI course was delivered in partnership with Google Cloud.":
-        "Saya menyelesaikan dua kelas dasar di Dicoding Indonesia. Kelas AI diselenggarakan bersama Google Cloud.",
-    "Web Development for UMKM in Pontianak City": "Pengembangan situs untuk UMKM di Kota Pontianak",
-    "Contributed to a web development project aimed at supporting micro, small, and medium enterprises (UMKM) in Pontianak City, helping local businesses establish a digital presence through a purpose-built web platform.":
-        "Saya ikut mengembangkan situs yang membantu pelaku UMKM di Pontianak memperkenalkan usaha mereka secara daring.",
+    "Statistical Partner at Statistics Indonesia in Kubu Raya Regency": "Mitra Statistik BPS Kabupaten Kubu Raya",
+    "Worked as a statistical partner for Statistics Indonesia in Kubu Raya Regency, supporting field data collection, respondent interviews, and data verification for official regional statistical surveys.":
+        "Bertugas sebagai mitra statistik BPS Kabupaten Kubu Raya yang membantu pendataan lapangan, wawancara responden, serta pemeriksaan kelengkapan dan validasi data untuk kegiatan survei statistik daerah.",
+    "Monitoring Web Platform for Al Jihad Islamic Boarding School in Kapuas Hulu":
+        "Pengembangan Web Monitoring Pondok Pesantren Al-Jihad Kapuas Hulu",
+    "Built a web platform for Al Jihad Islamic Boarding School in Kapuas Hulu to help staff monitor student activities and teacher records in one place.":
+        "Membangun aplikasi web untuk Pondok Pesantren Al-Jihad di Kapuas Hulu guna membantu pengurus memantau aktivitas santri dan catatan ustadz dalam satu tempat.",
+    "Copyright Registration for Masjid Nurrudin Roblox Experience":
+        "Pencatatan Hak Cipta Pengalaman Roblox Masjid Nurrudin",
+    "Built and published an interactive Islamic learning world on Roblox for the mosque at Muhammadiyah University of Pontianak on July 27, 2026. Officially registered as a computer program with Indonesia's Directorate General of Intellectual Property on October 7, 2026.":
+        "Membuat dan merilis dunia pembelajaran Islam interaktif di Roblox untuk Masjid Universitas Muhammadiyah Pontianak pada 27 Juli 2026. Resmi tercatat sebagai program komputer di DJKI Kementerian Hukum RI pada 7 Oktober 2026.",
+    "Bachelor of Informatics Engineering at Muhammadiyah University of Pontianak":
+        "Sarjana Teknik Informatika Universitas Muhammadiyah Pontianak",
+    "Graduated from the Faculty of Engineering and Computer Science with a 3.83/4.00 GPA, focusing on software engineering and game development.":
+        "Lulus sebagai Sarjana Komputer (S.Kom.) dari Fakultas Teknik dan Ilmu Komputer dengan IPK 3,83/4,00, dengan fokus rekayasa perangkat lunak dan pengembangan gim.",
+    "Software Engineering Intern at Pontianak City Communication and Informatics Office":
+        "Magang di Diskominfo Kota Pontianak",
+    "Worked with the Sectoral Statistics Division to build interactive population visualizations and public web portals, finishing with a Good evaluation.":
+        "Bergabung di Bidang Statistik Sektoral untuk membangun visualisasi data kependudukan interaktif dan portal web informasi publik, selesai dengan penilaian Baik.",
+    "Mapping Kalimas Village on Google Maps": "Pemetaan Desa Kalimas di Google Maps",
+    "Mapped hamlet boundaries across Kalimas Village in Sungai Kakap, Kubu Raya, and added public location photos to make local areas easier to find on Google Maps.":
+        "Memetakan batas tiap dusun di Desa Kalimas, Sungai Kakap, Kubu Raya, sekaligus melengkapi dokumentasi foto lokasi agar wilayah desa lebih mudah ditemukan di Google Maps.",
+    "Kalimas Digital Gallery Web Platform": "Situs Galeri Digital Desa Kalimas",
+    "Designed and built a community website documenting the history, landscapes, and daily life of Kalimas Village.":
+        "Merancang dan membangun situs desa untuk mendokumentasikan sejarah, bentang alam, serta kehidupan warga Desa Kalimas.",
+    "AI and JavaScript Fundamentals at Dicoding": "Kelas Dasar AI dan JavaScript di Dicoding",
+    "Completed Dicoding Indonesia's AI Fundamentals (in partnership with Google Cloud) and JavaScript Programming Fundamentals courses.":
+        "Menyelesaikan kelas Belajar Dasar AI (bersama Google Cloud) dan Belajar Dasar Pemrograman JavaScript di Dicoding Indonesia.",
+    "Websites for Local Small Businesses in Pontianak": "Pengembangan Situs UMKM Kota Pontianak",
+    "Helped build web pages for local small businesses in Pontianak so owners could showcase their products and reach customers online.":
+        "Ikut membangun situs web bagi pelaku UMKM di Kota Pontianak agar usaha mereka lebih mudah ditemukan dan dikenal secara daring.",
     "Make it work, make it right, make it fast.": "Buat dulu sampai berjalan, benahi, lalu percepat.",
     "Premature optimization is the root of all evil.": "Optimasi yang terlalu dini adalah akar segala keburukan.",
     "Simplicity is prerequisite for reliability.": "Kesederhanaan adalah syarat keandalan.",

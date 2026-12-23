@@ -11,62 +11,76 @@ export type ActivityItem = {
 
 export const activities: ActivityItem[] = [
     {
-        id: "hki-masjid-nurrudin",
-        date: "Jul 2026 – Oct 2026",
-        title: "Registered copyright (HKI): Masjid Nurrudin UM Islamic Dakwah Experience",
+        id: "bps-kubu-raya",
+        date: "Oct 2026 - Jan 2027",
+        title: "Statistical Partner at Statistics Indonesia in Kubu Raya Regency",
         description:
-            "Published the interactive Islamic da'wah media experience on Roblox for the mosque of Universitas Muhammadiyah Pontianak (first published 27 Jul 2026) and officially registered copyright under Program Komputer with DJKI Kementerian Hukum RI (7 Oct 2026).",
+            "Worked as a statistical partner for Statistics Indonesia in Kubu Raya Regency, supporting field data collection, respondent interviews, and data verification for official regional statistical surveys.",
+    },
+    {
+        id: "al-jihad-monitoring-web",
+        date: "Oct - Nov 2026",
+        title: "Monitoring Web Platform for Al Jihad Islamic Boarding School in Kapuas Hulu",
+        description:
+            "Built a web platform for Al Jihad Islamic Boarding School in Kapuas Hulu to help staff monitor student activities and teacher records in one place.",
+    },
+    {
+        id: "hki-masjid-nurrudin",
+        date: "Jul - Oct 2026",
+        title: "Copyright Registration for Masjid Nurrudin Roblox Experience",
+        description:
+            "Built and published an interactive Islamic learning world on Roblox for the mosque at Muhammadiyah University of Pontianak on July 27, 2026. Officially registered as a computer program with Indonesia's Directorate General of Intellectual Property on October 7, 2026.",
         // TODO: Add activity photo to public/activities/ (e.g. photo: "/activities/hki-announcement.jpg")
         tags: ["HKI", "Thesis", "Roblox"],
     },
     {
         id: "graduation-ump",
         date: "2026",
-        title: "Bachelor of Informatics Engineering – Universitas Muhammadiyah Pontianak",
+        title: "Bachelor of Informatics Engineering at Muhammadiyah University of Pontianak",
         description:
-            "Graduated with a Bachelor's degree (S.Kom) in Informatics Engineering from Universitas Muhammadiyah Pontianak, Faculty of Engineering and Computer Science. Focused on Software Engineering and Game Development. GPA: 3.83/4.00.",
+            "Graduated from the Faculty of Engineering and Computer Science with a 3.83/4.00 GPA, focusing on software engineering and game development.",
         tags: ["Graduation", "S1", "UMP"],
     },
     {
         id: "magang-diskominfo",
-        date: "10 Nov 2025 – 9 Jan 2026",
-        title: "Internship at Diskominfo Kota Pontianak",
+        date: "Nov 2025 - Jan 2026",
+        title: "Software Engineering Intern at Pontianak City Communication and Informatics Office",
         description:
-            "Completed an internship with the Sectoral Statistics Division of the Pontianak City Department of Communication and Informatics, developing interactive demographic data visualizations and public information web systems. Received a Good performance rating.",
+            "Worked with the Sectoral Statistics Division to build interactive population visualizations and public web portals, finishing with a Good evaluation.",
         // TODO: Add activity photo to public/activities/ (e.g. photo: "/activities/diskominfo-team.jpg")
         tags: ["Internship", "Demographics", "Government"],
     },
     {
         id: "kalimas-google-maps-mapping",
-        date: "Aug 2025 - Sep 2025",
-        title: "Geographic Mapping of Desa Kalimas on Google Maps",
+        date: "Aug - Sep 2025",
+        title: "Mapping Kalimas Village on Google Maps",
         description:
-            "Conducted geographic mapping of Desa Kalimas, Sungai Kakap, Kubu Raya, documenting the spatial boundaries of each dusun (sub-village) along with photo documentation that is publicly accessible online. Contributed to improving the village's digital geographic presence on Google Maps.",
+            "Mapped hamlet boundaries across Kalimas Village in Sungai Kakap, Kubu Raya, and added public location photos to make local areas easier to find on Google Maps.",
         tags: ["Mapping", "Google Maps", "Community"],
     },
     {
         id: "kalimas-digital-gallery",
-        date: "Aug 2025 - Sep 2025",
-        title: "Kalimas Digital Gallery – Village Heritage Web Platform",
+        date: "Aug - Sep 2025",
+        title: "Kalimas Digital Gallery Web Platform",
         description:
-            "Designed and developed the Kalimas Digital Gallery, a web platform showcasing the cultural heritage, landscapes, and community life of Desa Kalimas. The site serves as a digital documentation hub for the village's history and visual identity.",
+            "Designed and built a community website documenting the history, landscapes, and daily life of Kalimas Village.",
         tags: ["Web Development", "Digital Gallery", "Community"],
     },
     {
         id: "dicoding-courses",
         date: "Oct 2024",
-        title: "Completed Dicoding Courses: AI Fundamentals and JavaScript Programming Fundamentals",
+        title: "AI and JavaScript Fundamentals at Dicoding",
         description:
-            "Completed the AI Fundamentals and JavaScript Programming Fundamentals courses offered by Dicoding Indonesia. The AI course was delivered in partnership with Google Cloud.",
+            "Completed Dicoding Indonesia's AI Fundamentals (in partnership with Google Cloud) and JavaScript Programming Fundamentals courses.",
         // TODO: Add activity photo to public/activities/ (e.g. photo: "/activities/dicoding-study.jpg")
         tags: ["Certification", "AI", "JavaScript"],
     },
     {
         id: "web-umkm-pontianak",
         date: "2023",
-        title: "Web Development for UMKM in Pontianak City",
+        title: "Websites for Local Small Businesses in Pontianak",
         description:
-            "Contributed to a web development project aimed at supporting micro, small, and medium enterprises (UMKM) in Pontianak City, helping local businesses establish a digital presence through a purpose-built web platform.",
+            "Helped build web pages for local small businesses in Pontianak so owners could showcase their products and reach customers online.",
         tags: ["Web Development", "UMKM", "Community"],
     },
 ];

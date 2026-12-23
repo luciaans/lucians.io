@@ -1,84 +1,9 @@
 ﻿import { useGlobal } from "../../context-providers/global-provider";
 import { lockPageScroll, scrollToTarget } from "./sections";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useReducedMotion } from "framer-motion";
-import { StarFourIcon } from "@phosphor-icons/react/dist/csr/StarFour";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import {
-    siAgentskills,
-    siPython,
-    siGnubash,
-    siNextdotjs,
-    siReact,
-    siTypescript,
-    siTailwindcss,
-    siSupabase,
-    siRobloxstudio,
-    siLua,
-    siJavascript,
-    siLeaflet,
-    siChartdotjs,
-    siJson,
-    siAstro,
-    siHtml5,
-    siCss,
-    siBootstrap,
-    siFlutter,
-    siDart,
-    siSqlite,
-    type SimpleIcon,
-} from "simple-icons";
-import { TerminalWindowIcon } from "@phosphor-icons/react/dist/csr/TerminalWindow";
-import { CubeIcon } from "@phosphor-icons/react/dist/csr/Cube";
-import { TreeStructureIcon } from "@phosphor-icons/react/dist/csr/TreeStructure";
-import { ChartLineIcon } from "@phosphor-icons/react/dist/csr/ChartLine";
-import { FileXlsIcon } from "@phosphor-icons/react/dist/csr/FileXls";
-import { projectsByDate } from "../../data/projects";
-
-const logos: Record<string, SimpleIcon | typeof CubeIcon> = {
-    "Agent Skills": siAgentskills,
-    Python: siPython,
-    Shell: siGnubash,
-    PowerShell: TerminalWindowIcon,
-    "Next.js": siNextdotjs,
-    React: siReact,
-    TypeScript: siTypescript,
-    "Tailwind CSS": siTailwindcss,
-    Supabase: siSupabase,
-    "Roblox Studio": siRobloxstudio,
-    Lua: siLua,
-    "3D Interactive Simulation": CubeIcon,
-    JavaScript: siJavascript,
-    "Leaflet.js": siLeaflet,
-    "Chart.js": siChartdotjs,
-    GeoJSON: siJson,
-    Astro: siAstro,
-    HTML5: siHtml5,
-    CSS3: siCss,
-    Bootstrap: siBootstrap,
-    Flutter: siFlutter,
-    Dart: siDart,
-    Riverpod: TreeStructureIcon,
-    "SQLite (Drift)": siSqlite,
-    Recharts: ChartLineIcon,
-    ExcelJS: FileXlsIcon,
-};
-
-function StackLogo({ name }: { name: string }) {
-    const Icon = logos[name.replace(/ [0-9]+$/, "")];
-    if (!Icon) return null;
-    return (
-        <span title={name} role="img" aria-label={name}>
-            {"path" in Icon ? (
-                <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
-                    <path d={Icon.path} />
-                </svg>
-            ) : (
-                <Icon size={22} aria-hidden="true" />
-            )}
-        </span>
-    );
-}
+import { projectsByDate, type Project } from "../../data/projects";
 
 export function showProject(slug: string) {
     const card = document.getElementById(slug);
@@ -132,6 +57,7 @@ function ProjectPreview({
         if (open) {
             setOpen(true);
             dialog.showModal();
+            dialog.focus({ preventScroll: true });
         }
         const frame = dialog.querySelector(".case-frame")!;
         const from = button.getBoundingClientRect();
@@ -167,6 +93,7 @@ function ProjectPreview({
             </button>
             <dialog
                 ref={modal}
+                tabIndex={-1}
                 className="case-zoom"
                 data-lenis-prevent
                 onClose={() => setOpen(false)}
@@ -181,10 +108,21 @@ function ProjectPreview({
             >
                 <div className="case-frame">
                     <div className="case-bar">
-                        <strong>
-                            <StarFourIcon weight="fill" size={18} />
-                            {title}
-                        </strong>
+                        <div className="case-dots">
+                            <button
+                                type="button"
+                                className="case-dot case-dot-close"
+                                onClick={() => zoom(false)}
+                                aria-label={t("Close")}
+                            />
+                            <span className="case-dot case-dot-min" aria-hidden="true" />
+                            <span className="case-dot case-dot-max" aria-hidden="true" />
+                        </div>
+                        <div className="case-term" aria-hidden="true">
+                            <span className="case-term-prompt">&gt;_</span>
+                            <span className="case-term-path">~/preview</span>
+                            <span className="case-term-cursor" />
+                        </div>
                     </div>
                     {open && video && !preview ? (
                         <video src={video} autoPlay={!still} muted loop playsInline controls />
@@ -221,67 +159,79 @@ function ProjectPreview({
     );
 }
 
-export default function CaseStack() {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
     const { t } = useGlobal();
+    const cardRef = useRef<HTMLElement>(null);
+    const inView = useInView(cardRef, { once: true, amount: 0.12 });
+    const reduced = Boolean(useReducedMotion());
+    const cover = covers[project.slug];
+    const images = cover?.images?.map((file) => "/projects/" + file) ?? [project.thumb];
+    const title = cover?.title ?? project.name;
+
+    return (
+        <motion.article
+            ref={cardRef}
+            id={project.slug}
+            initial={reduced ? false : { opacity: 0, y: 20 }}
+            animate={reduced || inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={
+                reduced ? { duration: 0.01 } : { duration: 0.48, delay: (index % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }
+            }
+        >
+            <ProjectPreview
+                title={title}
+                preview={
+                    cover?.path !== undefined && project.link
+                        ? { live: new URL(cover.path, project.link).href }
+                        : cover?.capture
+                          ? { capture: cover.capture }
+                          : undefined
+                }
+                video={project.page?.video}
+            >
+                <span className="case-cover">
+                    {images.map((src) => (
+                        <Image
+                            key={src}
+                            src={src}
+                            alt=""
+                            width={images.length > 1 ? 390 : 1280}
+                            height={images.length > 1 ? 844 : 800}
+                            unoptimized
+                        />
+                    ))}
+                </span>
+            </ProjectPreview>
+            <div className="case-caption">
+                <h3>{title}</h3>
+                {project.link && !["sidis", "mutabaah"].includes(project.slug) && (
+                    <a href={project.link} target="_blank" rel="noopener noreferrer">
+                        {t(project.slug === "masjid-nurrudin" ? "Roblox Map" : "Website")}{" "}
+                        <span className="case-arrow" aria-hidden="true">
+                            &#8599;
+                        </span>
+                    </a>
+                )}
+                {project.repo && (
+                    <a href={project.repo} target="_blank" rel="noopener noreferrer" aria-label={title + " GitHub"}>
+                        GitHub{" "}
+                        <span className="case-arrow" aria-hidden="true">
+                            &#8599;
+                        </span>
+                    </a>
+                )}
+            </div>
+            <p>{t(project.page?.tagline ?? project.description)}</p>
+        </motion.article>
+    );
+}
+
+export default function CaseStack() {
     return (
         <div className="cases">
-            {projectsByDate.map((project) => {
-                const cover = covers[project.slug];
-                const images = cover?.images?.map((file) => "/projects/" + file) ?? [project.thumb];
-                const title = cover?.title ?? project.name;
-                return (
-                    <article id={project.slug} key={project.slug}>
-                        <ProjectPreview
-                            title={title}
-                            preview={
-                                cover?.path !== undefined && project.link
-                                    ? { live: new URL(cover.path, project.link).href }
-                                    : cover?.capture
-                                      ? { capture: cover.capture }
-                                      : undefined
-                            }
-                            video={project.page?.video}
-                        >
-                            <span className="case-cover">
-                                {images.map((src) => (
-                                    <Image
-                                        key={src}
-                                        src={src}
-                                        alt=""
-                                        width={images.length > 1 ? 390 : 1280}
-                                        height={images.length > 1 ? 844 : 800}
-                                        unoptimized
-                                    />
-                                ))}
-                            </span>
-                        </ProjectPreview>
-                        <div className="case-caption">
-                            <h3>{title}</h3>
-                            {project.link && !["sidis", "mutabaah"].includes(project.slug) && (
-                                <a href={project.link} target="_blank" rel="noopener noreferrer">
-                                    {t(project.slug === "masjid-nurrudin" ? "Roblox Map" : "Website")} &#8599;
-                                </a>
-                            )}
-                            {project.repo && (
-                                <a
-                                    href={project.repo}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label={title + " GitHub"}
-                                >
-                                    GitHub &#8599;
-                                </a>
-                            )}
-                        </div>
-                        <p>{t(project.page?.tagline ?? project.description)}</p>
-                        <div className="project-stack">
-                            {project.tech.map((name) => (
-                                <StackLogo key={name} name={name} />
-                            ))}
-                        </div>
-                    </article>
-                );
-            })}
+            {projectsByDate.map((project, index) => (
+                <ProjectCard key={project.slug} project={project} index={index} />
+            ))}
         </div>
     );
 }

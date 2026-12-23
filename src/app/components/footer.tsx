@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useGlobal } from "../../context-providers/global-provider";
 import FluidType from "./fluid-type";
 const starPath = "M155 10C157 28 162 33 180 36C162 39 157 44 155 62C152 44 147 39 129 36C147 33 152 28 155 10Z";
+const fluidColors = ["#4f46e5", "#93c5fd", "#7e22ce", "#e879f9"];
 
 const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", timeStyle: "medium" });
 const year = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", year: "numeric" });
@@ -47,7 +48,17 @@ export default function Footer() {
                 </a>
             </div>
             <div className="footer-art">
-                <FluidType isLight={isLight} />
+                <FluidType
+                    lines={["LUCIANS"]}
+                    colors={fluidColors}
+                    outline={isLight ? "rgba(94, 91, 142, 0.92)" : "rgba(185, 182, 230, 0.48)"}
+                    lightMode={isLight}
+                    spill={0.16}
+                    linger={1}
+                    swirl={1}
+                    aberration={50}
+                    className="fluid-type-host"
+                />
             </div>
             <FooterDetails />
         </footer>

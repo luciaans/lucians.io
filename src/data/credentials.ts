@@ -70,7 +70,7 @@ export const credentials: CredentialItem[] = [
         width: 1024,
         height: 728,
         details: [
-            ["Internship period", "10 Nov 2025 – 9 Jan 2026"],
+            ["Internship period", "10 Nov 2025 - 9 Jan 2026"],
             ["Assessment", "Good"],
         ],
     },
