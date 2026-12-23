@@ -151,7 +151,7 @@ html::-webkit-scrollbar,
     letter-spacing: 0.05em;
 }
 .menu-links,
-.nav-end,
+.nav-start,
 .contact,
 .pager,
 .location,
@@ -160,10 +160,11 @@ html::-webkit-scrollbar,
     align-items: center;
 }
 .location,
-.nav-end {
+.nav-start {
     flex: 1;
 }
 .location {
+    justify-content: end;
     gap: 5px;
 }
 .location button {
@@ -258,9 +259,6 @@ html::-webkit-scrollbar,
 }
 .brand:is(:hover, :focus-visible) {
     color: var(--accent-text);
-}
-.nav-end {
-    justify-content: end;
 }
 .menu-links a:not(.brand) {
     position: relative;

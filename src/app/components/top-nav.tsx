@@ -31,30 +31,7 @@ export default function TopNav({ isLight, toggleTheme, overCover = false }: TopN
     );
     return (
         <nav aria-label={t("Main")} className={`site-nav ${overCover ? "cover-nav" : ""}`}>
-            <div className="location">
-                <LanguageSwitch />
-                <button
-                    type="button"
-                    onClick={toggleTheme}
-                    aria-label={t(isLight ? "Switch to dark mode" : "Switch to light mode")}
-                >
-                    <ThemeIcon isLight={isLight} size={16} />
-                </button>
-            </div>
-            <div className="menu-links">
-                {sections.slice(0, 2).map(link)}
-                <a
-                    className="brand"
-                    href="/Home"
-                    onClick={navigateSection}
-                    aria-label={`Lucians · ${t("Home")}`}
-                    aria-current={!active ? "location" : undefined}
-                >
-                    <LuciansMark isLight={isLight && !overCover} />
-                </a>
-                {sections.slice(2).map(link)}
-            </div>
-            <div className="nav-end">
+            <div className="nav-start">
                 <a className="contact" href="mailto:rizqialqadrie@gmail.com">
                     <svg
                         width="1.4em"
@@ -70,6 +47,29 @@ export default function TopNav({ isLight, toggleTheme, overCover = false }: TopN
                     </svg>{" "}
                     {t("Contact")}
                 </a>
+            </div>
+            <div className="menu-links">
+                {sections.slice(0, 2).map(link)}
+                <a
+                    className="brand"
+                    href="/Home"
+                    onClick={navigateSection}
+                    aria-label={`Lucians · ${t("Home")}`}
+                    aria-current={!active ? "location" : undefined}
+                >
+                    <LuciansMark isLight={isLight && !overCover} />
+                </a>
+                {sections.slice(2).map(link)}
+            </div>
+            <div className="location">
+                <LanguageSwitch />
+                <button
+                    type="button"
+                    onClick={toggleTheme}
+                    aria-label={t(isLight ? "Switch to dark mode" : "Switch to light mode")}
+                >
+                    <ThemeIcon isLight={isLight} size={16} />
+                </button>
             </div>
         </nav>
     );
