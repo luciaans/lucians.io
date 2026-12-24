@@ -93,8 +93,8 @@ const PALETTE = {
         rim: "#ffffff",
         rimHi: 0.45,
         rimLo: 0.06,
-        iconOff: "#aeafbf",
-        iconOn: "#14141d",
+        iconOff: "#e2e1f0",
+        iconOn: "#ffffff",
         shadow: "rgba(0,0,0,.5)",
         cast: "rgba(0,0,0,.72)",
     },
@@ -318,7 +318,7 @@ export default function MeniscusTabBar({
         g.span = g.slots.length > 1 ? g.slots[1] - g.slots[0] : W;
         g.W = W;
         g.H = H;
-        g.R = clamp(H * 0.2, 13, 20);
+        g.R = clamp(H * 0.22, 12, 18);
         let D = Math.min(H * 0.68, g.span * 0.78);
         const room = g.slots[0] - g.R - 6;
         for (let i = 0; i < 3; i++) {
@@ -372,6 +372,10 @@ export default function MeniscusTabBar({
         const slot = geo.current.slots[current];
         if (slot !== undefined) jumpTo(slot, true);
     }, [current, jumpTo]);
+
+    useEffect(() => {
+        paint();
+    }, [theme, items, paint]);
 
     const select = (i: number, focus = false) => {
         const n = (i + items.length) % items.length;
@@ -509,7 +513,7 @@ export default function MeniscusTabBar({
                 aria-label={ariaLabel}
                 onKeyDown={onKeyDown}
                 className="absolute inset-0 flex"
-                style={{ paddingInline: "clamp(26px, 10.5%, 54px)" }}
+                style={{ paddingInline: "clamp(18px, 8%, 36px)" }}
             >
                 {items.map((it, i) => (
                     <button
@@ -530,7 +534,7 @@ export default function MeniscusTabBar({
                         <svg
                             aria-hidden
                             viewBox="0 0 24 24"
-                            className="mn-icon absolute left-1/2 top-1/2 h-6 w-6"
+                            className="mn-icon absolute left-1/2 top-1/2 h-[19px] w-[19px]"
                             fill="none"
                             stroke="currentColor"
                             strokeWidth={1.8}
@@ -543,8 +547,8 @@ export default function MeniscusTabBar({
                             {it.icon}
                         </svg>
                         <span
-                            className="mn-label pointer-events-none absolute inset-x-0 bottom-[14%] whitespace-nowrap text-[11px] font-semibold tracking-[.06em]"
-                            style={{ color: theme === "dark" ? "#b9b6e6" : "#5e5b8e" }}
+                            className="mn-label pointer-events-none absolute inset-x-0 bottom-[11%] whitespace-nowrap text-[10px] font-semibold tracking-[.05em]"
+                            style={{ color: theme === "dark" ? "#ffffff" : "#181921" }}
                         >
                             {it.label}
                         </span>

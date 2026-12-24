@@ -1382,6 +1382,7 @@ text.alias {
     }
     .hero {
         container-type: inline-size;
+        overflow-x: clip;
     }
     .spread h1 .type {
         transform: scaleY(1.12);
@@ -1389,11 +1390,11 @@ text.alias {
         height: auto;
     }
     .author {
-        width: 47%;
-        left: 53%;
-        top: 30.5cqw;
+        width: 54%;
+        left: 49%;
+        top: 32cqw;
         bottom: auto;
-        mask-image: linear-gradient(black 87%, transparent);
+        mask-image: linear-gradient(black 86%, transparent);
     }
     .bio,
     .social,
@@ -1408,7 +1409,7 @@ text.alias {
         grid-column: 1/-1;
         width: 51%;
         margin-top: 22cqw;
-        min-height: 67cqw;
+        min-height: 0;
     }
     .bio h2 {
         font-size: clamp(17px, 4.9cqw, 28px);
@@ -1468,12 +1469,23 @@ text.alias {
     }
     .gh-activity {
         grid-column: 1/-1;
-        gap: 10px;
-        font-size: clamp(13px, 3.5cqw, 17px);
-        padding: 4px 0;
+        width: 51%;
+        justify-self: start;
+        margin-top: -10px;
+        gap: 6px;
+        font-size: clamp(9.5px, 2.6cqw, 12px);
+        padding: 0;
+    }
+    .gh-heading {
+        font-size: 1.08em;
+        gap: 0.35em;
+    }
+    .gh-summary {
+        font-size: 0.84em;
+        white-space: nowrap;
     }
     .gh-calendar {
-        gap: 0.8cqw;
+        gap: 0.45cqw;
     }
 
     .case-detail h1 {
@@ -3735,7 +3747,7 @@ main.font-geistSans,
     right: 0;
     bottom: 0;
     z-index: 50;
-    padding: 28px 14px max(14px, env(safe-area-inset-bottom));
+    padding: 20px 16px max(10px, env(safe-area-inset-bottom));
     pointer-events: none;
     transition: opacity 0.35s ease;
 }

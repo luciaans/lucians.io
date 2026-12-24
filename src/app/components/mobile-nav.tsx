@@ -119,10 +119,10 @@ export default function MobileNav({ isLight, toggleTheme }: MobileNavProps) {
         () =>
             TABS.map((tab) => ({
                 label: t(tab.label),
-                accent: tab.accent,
+                accent: light ? tab.accent : "#6b68a6",
                 icon: tab.icon,
             })),
-        [t]
+        [t, light]
     );
 
     const handleSelect = useCallback(
@@ -186,9 +186,9 @@ export default function MobileNav({ isLight, toggleTheme }: MobileNavProps) {
                     theme={light ? "light" : "dark"}
                     stiffness={140}
                     liquid={1}
-                    height={72}
+                    height={56}
                     ariaLabel={t("Main")}
-                    className="mx-auto max-w-[420px]"
+                    className="mx-auto max-w-[356px]"
                 />
             </nav>
         </>
