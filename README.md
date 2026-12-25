@@ -19,11 +19,7 @@
 
 <div align="center">
   <a href="https://lucians.my.id">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="public/readme-preview-dark.png" />
-      <source media="(prefers-color-scheme: light)" srcset="public/readme-preview-light.png" />
-      <img src="public/readme-preview-dark.png" alt="Lucians Portfolio Preview" width="100%" />
-    </picture>
+    <img src="public/readme-preview.jpg" alt="Lucians Portfolio Preview" width="100%" />
   </a>
 </div>
 
