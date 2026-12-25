@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/orbit.png" alt="Lucians Logo" width="84" />
+  <img src="public/orbit.png" alt="Lucians Logo" width="160" />
   <h1>Lucians</h1>
   <p>
     <img src="https://img.shields.io/badge/FRAMEWORK-NEXT.JS%2014-8683be?style=for-the-badge&logo=nextdotjs&logoColor=faf9f6&labelColor=191e2d" alt="Next.js 14" />
