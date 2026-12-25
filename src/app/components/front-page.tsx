@@ -173,7 +173,7 @@ export default function FrontPage() {
                 </span>
                 <span className="author" aria-hidden>
                     <Image
-                        src="/elias-portrait.png"
+                        src="/lucians-portrait.png"
                         alt=""
                         width={2048}
                         height={2048}
