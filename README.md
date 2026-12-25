@@ -13,32 +13,19 @@
       <img src="https://img.shields.io/badge/LIVE-LUCIANS.MY.ID-6b68a6?style=for-the-badge&logo=vercel&logoColor=faf9f6&labelColor=191e2d" alt="Live Site" />
     </a>
   </p>
-  <p>
-    <a href="https://lucians.my.id">Website</a> ·
-    <a href="https://github.com/luciaans">GitHub</a> ·
-    <a href="https://www.linkedin.com/in/kikialqadrie/">LinkedIn</a> ·
-    <a href="https://www.instagram.com/kikiinyaa/">Instagram</a> ·
-    <a href="mailto:rizqialqadrie@gmail.com">Email</a>
-  </p>
 </div>
 
 ---
 
-### Highlights
-
-- **Projects Showcase** — Interactive previews and case studies for web, mobile, GIS, and Roblox builds.
-- **Interactive Hero Terminal** — Command-line showcase (`help`, `whoami`, `skills`, `projects`, `credentials`, `activities`, `contact`).
-- **Technical Toolkit** — Interactive glassmorphism folder cards organized by domain.
-- **Bilingual & Themeable** — Instant EN/ID switch with cipher text-scramble decode and circular View Transition Light/Dark mode.
-
-### Local Development
-
-```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+<div align="center">
+  <a href="https://lucians.my.id">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="public/readme-preview-dark.png" />
+      <source media="(prefers-color-scheme: light)" srcset="public/readme-preview-light.png" />
+      <img src="public/readme-preview-dark.png" alt="Lucians Portfolio Preview" width="100%" />
+    </picture>
+  </a>
+</div>
 
 ---
 
