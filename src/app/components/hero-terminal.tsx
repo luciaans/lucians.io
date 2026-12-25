@@ -22,7 +22,7 @@ const editions: [slug: string, title: string, note: string][] = [
     ["scaleup", "ScaleUp", "ScaleUp tracks meals and weight, even when your phone is offline."],
     ["kalimas-gallery", "Kalimasite", "A digital home for the people and stories of Desa Kalimas."],
     ["mutabaah", "Mutaba'ah", "Student advisors can follow daily worship records in one place."],
-    ["masjid-nurrudin", "Nurrudin", "I rebuilt Masjid Nurrudin in Roblox so visitors can explore it together."],
+    ["masjid-nurrudin", "Nurrudin Mosque", "I rebuilt Nurrudin Mosque in Roblox so visitors can explore it together."],
 ];
 
 const COMMAND_NAMES = [
@@ -270,7 +270,7 @@ export default function HeroTerminal() {
                         </div>
                         <div>
                             <span>2026</span>
-                            <span>{isId ? "Pencatatan HKI Nurrudin" : "HKI Masjid Nurrudin"}</span>
+                            <span>{isId ? "Pencatatan HKI Masjid Nurrudin" : "HKI Nurrudin Mosque"}</span>
                         </div>
                         <a href="/Activities" onClick={navigateSection}>
                             {t("Activities")}{" "}

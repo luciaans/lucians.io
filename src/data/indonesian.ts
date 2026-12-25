@@ -50,7 +50,8 @@ export const indonesian: Record<string, string> = {
         "Galeri digital ini menyimpan kisah warga Desa Kalimas.",
     "Student advisors can follow daily worship records in one place.":
         "Pembimbing bisa memantau catatan ibadah harian santri dalam satu tempat.",
-    "I rebuilt Masjid Nurrudin in Roblox so visitors can explore it together.":
+    "Nurrudin Mosque": "Masjid Nurrudin",
+    "I rebuilt Nurrudin Mosque in Roblox so visitors can explore it together.":
         "Saya membuat replika Masjid Nurrudin di Roblox supaya bisa dijelajahi bersama.",
     Connect: "Hubungi saya",
     Biography: "Biografi",
@@ -119,27 +120,27 @@ export const indonesian: Record<string, string> = {
     "Jul - Oct 2026": "Jul - Okt 2026",
     "Nov 2025 - Jan 2026": "Nov 2025 - Jan 2026",
     "Aug - Sep 2025": "Agu - Sep 2025",
-    "An interactive Roblox experience for Islamic learning and dakwah at Masjid Nurrudin.":
+    "An interactive Roblox experience for Islamic learning and outreach at Nurrudin Mosque.":
         "Jelajahi Masjid Nurrudin dan belajar Islam lewat Roblox.",
-    "Developed as an undergraduate thesis for the mosque of Universitas Muhammadiyah Pontianak, this project turns Masjid Nurrudin into an explorable 3D experience on Roblox. Visitors can explore the mosque, listen to Qur'an recitations, check prayer times, and access Islamic learning content. Built with Roblox Studio and Lua, the project is registered as a computer program with Indonesia's Directorate General of Intellectual Property (DJKI).":
+    "Developed as an undergraduate thesis for the mosque of Universitas Muhammadiyah Pontianak, this project turns Nurrudin Mosque into an explorable 3D experience on Roblox. Visitors can explore the mosque, listen to Qur'an recitations, check prayer times, and access Islamic learning content. Built with Roblox Studio and Lua, the project is registered as a computer program with Indonesia's Directorate General of Intellectual Property (DJKI).":
         "Saya membuat replika 3D Masjid Nurrudin Universitas Muhammadiyah Pontianak di Roblox sebagai project skripsi. Pengunjung bisa keliling masjid, dengar tilawah Al-Qur’an, cek jadwal salat, dan belajar Islam. Dibangun pakai Roblox Studio dan Lua, dan tercatat resmi sebagai program komputer di DJKI.",
     "Open experience on Roblox ↗": "Buka di Roblox ↗",
     "Explore and learn": "Jelajahi sambil belajar",
-    "The environment recreates Masjid Nurrudin as a space visitors can move through and explore. Interactive audio players provide Qur'an recitations, while prayer schedules and Islamic learning modules make key resources available inside the experience.":
+    "The environment recreates Nurrudin Mosque as a space visitors can move through and explore. Interactive audio players provide Qur'an recitations, while prayer schedules and Islamic learning modules make key resources available inside the experience.":
         "Pengunjung bisa berkeliling area masjid, putar audio tilawah Al-Qur’an, cek jadwal salat, dan buka modul pembelajaran Islam.",
-    "Interior view of the Masjid Nurrudin Roblox experience, showing the prayer hall and digital prayer-time display.":
+    "Interior view of the Nurrudin Mosque Roblox experience, showing the prayer hall and digital prayer-time display.":
         "Masjid Nurrudin UM Islamic Dakwah Experience — Jelajahi sambil belajar",
     "A detailed mosque interior": "Detail interior masjid",
     "The 3D environment recreates the mosque's prayer space, including its mihrab, prayer rugs, architectural details, and areas for visitors to explore.":
         "Ruang salat dibuat dalam bentuk 3D lengkap dengan mihrab, sajadah, dan detail arsitektur masjid.",
-    "Wide interior view of the Masjid Nurrudin 3D environment, with prayer rugs and mosque architecture.":
+    "Wide interior view of the Nurrudin Mosque 3D environment, with prayer rugs and mosque architecture.":
         "Masjid Nurrudin UM Islamic Dakwah Experience — Detail interior masjid",
     "Interactive play area": "Area bermain interaktif",
     "The experience also includes a recreational area with a racing circuit and go-karts, giving visitors another interactive space to explore.":
         "Pengunjung juga bisa mencoba go-kart di lintasan balap dalam area rekreasi.",
-    "Aerial view of the interactive racing circuit in the Masjid Nurrudin Roblox experience.":
+    "Aerial view of the interactive racing circuit in the Nurrudin Mosque Roblox experience.":
         "Masjid Nurrudin UM Islamic Dakwah Experience — Area bermain interaktif",
-    "Go-kart within the interactive recreational area of the Masjid Nurrudin Roblox experience.":
+    "Go-kart within the interactive recreational area of the Nurrudin Mosque Roblox experience.":
         "Masjid Nurrudin UM Islamic Dakwah Experience — Area bermain interaktif",
     "Built for Roblox": "Dibangun untuk Roblox",
     "Created in Roblox Studio with Lua, combining a 3D mosque environment with interactive media and navigation. The project was developed as an undergraduate thesis at Universitas Muhammadiyah Pontianak.":
@@ -264,7 +265,7 @@ export const indonesian: Record<string, string> = {
         "Web Monitoring Pondok Pesantren Al-Jihad Kapuas Hulu",
     "Built a web platform for Al Jihad Islamic Boarding School in Kapuas Hulu to help staff monitor student activities and teacher records in one place.":
         "Membangun web platform untuk Pondok Pesantren Al-Jihad di Kapuas Hulu agar pengurus bisa memantau aktivitas santri dan catatan ustadz dalam satu tempat.",
-    "Copyright Registration for Masjid Nurrudin Roblox Experience":
+    "Copyright Registration for Nurrudin Mosque Roblox Experience":
         "Pencatatan Hak Cipta Pengalaman Roblox Masjid Nurrudin",
     "Built and published an interactive Islamic learning world on Roblox for the mosque at Muhammadiyah University of Pontianak on July 27, 2026. Officially registered as a computer program with Indonesia's Directorate General of Intellectual Property on October 7, 2026.":
         "Membuat dan merilis dunia belajar Islam interaktif di Roblox untuk Masjid Universitas Muhammadiyah Pontianak pada 27 Juli 2026. Resmi tercatat sebagai program komputer di DJKI Kementerian Hukum RI pada 7 Oktober 2026.",

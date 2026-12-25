@@ -94,16 +94,16 @@ export const projects: Project[] = [
         slug: "masjid-nurrudin",
         name: "Masjid Nurrudin UM Islamic Dakwah Experience",
         description:
-            "An interactive 3D dakwah experience on Roblox, bringing Islamic learning and the Masjid Nurrudin community to life.",
+            "An interactive 3D experience on Roblox, bringing Islamic learning and the Nurrudin Mosque community to life.",
         tech: ["Roblox Studio", "Lua", "3D Interactive Simulation"],
         year: "2026",
         link: "https://www.roblox.com/share?code=d596bc36ffe6314dbf9f02b90601ffef&type=ExperienceDetails&stamp=1793219240007",
         linkLabel: "Open experience on Roblox ↗",
         thumb: "/projects/masjid-nurrudin-manual-exterior.webp",
         page: {
-            tagline: "An interactive Roblox experience for Islamic learning and dakwah at Masjid Nurrudin.",
+            tagline: "An interactive Roblox experience for Islamic learning and outreach at Nurrudin Mosque.",
             about: [
-                "Developed as an undergraduate thesis for the mosque of Universitas Muhammadiyah Pontianak, this project turns Masjid Nurrudin into an explorable 3D experience on Roblox. Visitors can explore the mosque, listen to Qur'an recitations, check prayer times, and access Islamic learning content. Built with Roblox Studio and Lua, the project is registered as a computer program with Indonesia's Directorate General of Intellectual Property (DJKI).",
+                "Developed as an undergraduate thesis for the mosque of Universitas Muhammadiyah Pontianak, this project turns Nurrudin Mosque into an explorable 3D experience on Roblox. Visitors can explore the mosque, listen to Qur'an recitations, check prayer times, and access Islamic learning content. Built with Roblox Studio and Lua, the project is registered as a computer program with Indonesia's Directorate General of Intellectual Property (DJKI).",
             ],
             poster: "/projects/masjid-nurrudin-manual-exterior.webp",
             story: [
@@ -111,13 +111,13 @@ export const projects: Project[] = [
                 {
                     kind: "text",
                     parts: [
-                        "The environment recreates Masjid Nurrudin as a space visitors can move through and explore. Interactive audio players provide Qur'an recitations, while prayer schedules and Islamic learning modules make key resources available inside the experience.",
+                        "The environment recreates Nurrudin Mosque as a space visitors can move through and explore. Interactive audio players provide Qur'an recitations, while prayer schedules and Islamic learning modules make key resources available inside the experience.",
                     ],
                 },
                 {
                     kind: "image",
                     src: "/projects/masjid-nurrudin-manual-interior-prayer.webp",
-                    alt: "Interior view of the Masjid Nurrudin Roblox experience, showing the prayer hall and digital prayer-time display.",
+                    alt: "Interior view of the Nurrudin Mosque Roblox experience, showing the prayer hall and digital prayer-time display.",
                     width: 1600,
                     height: 900,
                 },
@@ -131,7 +131,7 @@ export const projects: Project[] = [
                 {
                     kind: "image",
                     src: "/projects/masjid-nurrudin-manual-interior-hall.webp",
-                    alt: "Wide interior view of the Masjid Nurrudin 3D environment, with prayer rugs and mosque architecture.",
+                    alt: "Wide interior view of the Nurrudin Mosque 3D environment, with prayer rugs and mosque architecture.",
                     width: 1600,
                     height: 900,
                 },
@@ -145,14 +145,14 @@ export const projects: Project[] = [
                 {
                     kind: "image",
                     src: "/projects/masjid-nurrudin-play-area-track.webp",
-                    alt: "Aerial view of the interactive racing circuit in the Masjid Nurrudin Roblox experience.",
+                    alt: "Aerial view of the interactive racing circuit in the Nurrudin Mosque Roblox experience.",
                     width: 1600,
                     height: 900,
                 },
                 {
                     kind: "image",
                     src: "/projects/masjid-nurrudin-play-area-kart.webp",
-                    alt: "Go-kart within the interactive recreational area of the Masjid Nurrudin Roblox experience.",
+                    alt: "Go-kart within the interactive recreational area of the Nurrudin Mosque Roblox experience.",
                     width: 1600,
                     height: 900,
                 },
@@ -246,7 +246,7 @@ export const projects: Project[] = [
         year: "2025",
         link: "https://website-gallery-desa-kalimas.vercel.app/",
         linkLabel: "Visit live village website ↗",
-        thumb: "/projects/kalimas-preview.webp",
+        thumb: "/projects/kalimas-cover.jpg",
         page: {
             tagline: "Find village news, service schedules and annual budgets for Desa Kalimas.",
             about: [
@@ -525,11 +525,28 @@ export const projects: Project[] = [
     },
 ];
 
+const DISPLAY_ORDER = [
+    "orca-scribe",
+    "posestrip",
+    "poniva",
+    "kalimas-gallery",
+    "scaleup",
+    "masjid-nurrudin",
+    "sidis",
+    "mutabaah",
+];
+
 const SEASONS = ["Winter", "Spring", "Summer", "Fall"];
 const when = (p: Project) => {
     const [season, year] = p.year.includes(" ") ? p.year.split(" ") : ["", p.year];
     return Number(year) * 4 + Math.max(0, SEASONS.indexOf(season));
 };
 
-/** Newest first; projects from the same year keep their order above. */
-export const projectsByDate = [...projects].sort((a, b) => when(b) - when(a));
+export const projectsByDate = [...projects].sort((a, b) => {
+    const ia = DISPLAY_ORDER.indexOf(a.slug);
+    const ib = DISPLAY_ORDER.indexOf(b.slug);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return when(b) - when(a);
+});

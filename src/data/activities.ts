@@ -27,7 +27,7 @@ export const activities: ActivityItem[] = [
     {
         id: "hki-masjid-nurrudin",
         date: "Jul - Oct 2026",
-        title: "Copyright Registration for Masjid Nurrudin Roblox Experience",
+        title: "Copyright Registration for Nurrudin Mosque Roblox Experience",
         description:
             "Built and published an interactive Islamic learning world on Roblox for the mosque at Muhammadiyah University of Pontianak on July 27, 2026. Officially registered as a computer program with Indonesia's Directorate General of Intellectual Property on October 7, 2026.",
         // TODO: Add activity photo to public/activities/ (e.g. photo: "/activities/hki-announcement.jpg")

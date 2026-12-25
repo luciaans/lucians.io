@@ -73,44 +73,46 @@ export default function AboutPage() {
                         <>
                             <p>
                                 Nama lengkap saya Sayyid M. Rizqi R. Al Qadrie. Teman dan rekan kerja biasa manggil
-                                Kiki, dan di internet saya pakai nama Lucians. Saya tinggal di Kalimantan Barat dan
-                                fokus di bidang software engineering.
+                                Kiki, dan di internet saya pakai nama Lucians. Saya tinggal di Kalimantan Barat,
+                                Indonesia, dan bekerja di bidang software engineering.
                             </p>
                             <p>
                                 Mulai tertarik sama data analysis sejak kuliah di Teknik Informatika. Waktu magang di
-                                Diskominfo Kota Pontianak, saya banyak belajar cara mengolah dan memvisualisasikan data
-                                kependudukan biar lebih mudah dipahami warga.
+                                Diskominfo Kota Pontianak, saya banyak belajar cara menyajikan data kependudukan biar
+                                warga lebih mudah memahami kondisi wilayah sekitar mereka.
                             </p>
                             <p>
-                                Saya senang nyari pola di balik data lalu mengubahnya jadi aplikasi yang benar-benar
-                                kepakai. Saya juga suka eksplorasi AI, khususnya buat bantu orang nemuin informasi lebih
-                                cepat dan praktis.
+                                Saya senang nemuin pola di balik data dan mengubah insight itu jadi solusi software yang
+                                benar-benar kepakai. Saya juga suka eksplorasi bagaimana artificial intelligence bisa
+                                bantu orang mengakses dan menemukan informasi yang mereka butuhkan.
                             </p>
                             <p>
-                                Di luar ngoding, saya suka eksplor berbagai genre musik dan mengikuti karya musisi dari
-                                satu album ke album lain. Pas lagi nulis code, musik selalu jadi teman biar tetap fokus.
+                                Di luar teknologi, saya suka eksplor berbagai genre musik, mengenal musisi lewat
+                                album-albumnya, dan menghabiskan waktu bareng kucing. Musik juga bantu saya tetap fokus
+                                saat lagi coding.
                             </p>
                         </>
                     ) : (
                         <>
                             <p>
                                 My full name is Sayyid M. Rizqi R. Al Qadrie. Friends and colleagues call me Kiki, and I
-                                go by Lucians online. I live in West Borneo, Indonesia, where I work as a software
+                                go by Lucians online. I’m based in West Borneo, Indonesia, where I work as a software
                                 engineer.
                             </p>
                             <p>
                                 I became interested in data analysis while studying Informatics Engineering. During my
                                 internship at Diskominfo Kota Pontianak, I learned how to present population data in
-                                ways that helped residents understand their own neighborhoods.
+                                ways that helped residents better understand their neighborhoods.
                             </p>
                             <p>
-                                I enjoy spotting patterns in data and figuring out how to put them to use in software.
-                                I’m also curious about how artificial intelligence can help people find the information
-                                they need.
+                                I enjoy spotting patterns in data and finding ways to turn those insights into practical
+                                software solutions. I’m also curious about how artificial intelligence can help people
+                                access and discover the information they need.
                             </p>
                             <p>
-                                I love exploring different genres of music and getting to know an artist through their
-                                albums. When I’m writing code, music helps me stay focused.
+                                Outside of technology, I enjoy exploring different music genres, getting to know artists
+                                through their albums, and spending time with cats. Music also helps me stay focused
+                                while coding.
                             </p>
                         </>
                     )}

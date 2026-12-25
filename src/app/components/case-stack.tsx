@@ -16,7 +16,7 @@ const covers: Record<string, { title: string; images?: string[]; path?: string; 
     "orca-scribe": { title: "Orca Scribe", path: "/" },
     posestrip: { title: "PoseStrip", capture: "/projects/posestrip-scroll" },
     "kalimas-gallery": { title: "Kalimasite", capture: "/projects/kalimas-gallery-scroll" },
-    "masjid-nurrudin": { title: "Masjid Nurrudin", images: ["masjid-nurrudin-manual-interior-hall.webp"] },
+    "masjid-nurrudin": { title: "Nurrudin Mosque", images: ["masjid-nurrudin-manual-interior-hall.webp"] },
     scaleup: { title: "ScaleUp", images: ["scaleup-meals.webp", "scaleup-today.webp", "scaleup-trend.webp"] },
     mutabaah: { title: "Mutaba’ah" },
 };
@@ -166,7 +166,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     const reduced = Boolean(useReducedMotion());
     const cover = covers[project.slug];
     const images = cover?.images?.map((file) => "/projects/" + file) ?? [project.thumb];
-    const title = cover?.title ?? project.name;
+    const title = t(cover?.title ?? project.name);
 
     return (
         <motion.article
