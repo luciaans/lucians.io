@@ -72,23 +72,23 @@ export default function AboutPage() {
                     {id ? (
                         <>
                             <p>
-                                Nama lengkap saya Sayyid M. Rizqi R. Al Qadrie. Teman dan rekan kerja memanggil saya
-                                Kiki. Di internet, saya dikenal sebagai Lucians. Saya tinggal di Kalimantan Barat dan
-                                bekerja di bidang pengembangan perangkat lunak.
+                                Nama lengkap saya Sayyid M. Rizqi R. Al Qadrie. Teman dan rekan kerja biasa manggil
+                                Kiki, dan di internet saya pakai nama Lucians. Saya tinggal di Kalimantan Barat dan
+                                fokus di bidang software engineering.
                             </p>
                             <p>
-                                Selama kuliah di jurusan Teknik Informatika, saya mulai tertarik pada analisis data.
-                                Saat magang di Diskominfo Kota Pontianak, saya belajar menyajikan data kependudukan agar
-                                warga lebih mudah memahami kondisi wilayah mereka.
+                                Mulai tertarik sama data analysis sejak kuliah di Teknik Informatika. Waktu magang di
+                                Diskominfo Kota Pontianak, saya banyak belajar cara mengolah dan memvisualisasikan data
+                                kependudukan biar lebih mudah dipahami warga.
                             </p>
                             <p>
-                                Saya senang mencari pola dalam data dan memikirkan cara memanfaatkannya dalam sebuah
-                                aplikasi. Saya juga tertarik pada kecerdasan buatan, terutama untuk membantu orang
-                                menemukan informasi yang mereka butuhkan.
+                                Saya senang nyari pola di balik data lalu mengubahnya jadi aplikasi yang benar-benar
+                                kepakai. Saya juga suka eksplorasi AI, khususnya buat bantu orang nemuin informasi lebih
+                                cepat dan praktis.
                             </p>
                             <p>
-                                Saya suka menjelajahi berbagai genre musik dan mengenal karya seorang musisi dari satu
-                                album ke album berikutnya. Saat menulis kode, musik membantu saya tetap fokus.
+                                Di luar ngoding, saya suka eksplor berbagai genre musik dan mengikuti karya musisi dari
+                                satu album ke album lain. Pas lagi nulis code, musik selalu jadi teman biar tetap fokus.
                             </p>
                         </>
                     ) : (

@@ -163,29 +163,75 @@ html::-webkit-scrollbar,
 .nav-start {
     flex: 1;
 }
+.nav-start {
+    gap: 10px;
+}
 .location {
     justify-content: end;
     gap: 10px;
 }
-.venom-theme-btn {
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+    z-index: 1;
+}
+::view-transition-new(root) {
+    z-index: 9999;
+}
+.theme-toggler {
     flex: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    cursor: pointer;
+    outline: none;
+    color: var(--foreground-color);
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 80%),
+        0 1px 2px rgb(27 33 54 / 6%);
+    transition:
+        background 0.22s ease,
+        border-color 0.22s ease,
+        color 0.2s ease,
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.venom-theme-icon {
+.theme-toggler[data-compact="true"] {
+    width: 30px;
+    height: 30px;
+}
+.theme-toggler:hover {
+    background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+    border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+    transform: translateY(-1px);
+}
+.theme-toggler:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+:is(.dark, .cover-nav) .theme-toggler {
+    color: #faf9f6;
+    background: rgb(170 167 219 / 11%);
+    border-color: rgb(185 182 230 / 24%);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 12%),
+        0 2px 6px rgb(0 0 0 / 22%);
+}
+:is(.dark, .cover-nav) .theme-toggler:hover {
+    background: rgb(170 167 219 / 20%);
+    border-color: rgb(185 182 230 / 40%);
+}
+.theme-toggler-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition:
-        color 0.2s ease,
-        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.venom-theme-icon[data-mode="dark"] {
-    color: #f5f4ff;
-}
-.venom-theme-icon[data-mode="light"] {
-    color: #191e2d;
 }
 .menu-links {
     gap: clamp(10px, 2.2vw, 34px);
@@ -332,7 +378,7 @@ html::-webkit-scrollbar,
 .contact {
     position: relative;
     height: 32px;
-    padding: 0 13px 0 11px;
+    padding: 0 13px 0 12px;
     gap: 7px;
     border-radius: 999px;
     font-size: clamp(11px, 0.85vw, 13px);
@@ -1130,22 +1176,34 @@ text.alias {
     inherits: false;
     initial-value: 0px;
 }
+.light .opening {
+    --opening-bg: #f6f4ef;
+    --opening-curtain: radial-gradient(circle at 50% 45%, #faf9f6 0%, #eceaf2 100%);
+    --opening-accent: var(--wordmark);
+    --opening-ink: #181921;
+}
+.dark .opening {
+    --opening-bg: #111119;
+    --opening-curtain: radial-gradient(circle at 50% 45%, #181926 0%, #0f1018 100%);
+    --opening-accent: #b9b6e6;
+    --opening-ink: #f6f4f0;
+}
 .opening {
-    --travel: 0.78s 1s cubic-bezier(0.65, 0, 0.16, 1) both;
+    --travel: 0.64s 0.8s cubic-bezier(0.65, 0, 0.16, 1) both;
     --intro-size: 0.78;
     position: fixed;
     inset: 0;
     z-index: 100;
     touch-action: none;
-    animation: opening-handoff 0.1s 1.78s forwards;
+    animation: opening-handoff 0.1s 1.44s forwards;
 }
 .opening::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: #111119;
+    background: var(--opening-curtain, #111119);
     mask-image: radial-gradient(circle, transparent var(--iris-radius), black calc(var(--iris-radius) + 5vmin));
-    animation: opening-iris 0.86s 1.12s cubic-bezier(0.55, 0, 0.27, 1) both;
+    animation: opening-iris 0.72s 0.9s cubic-bezier(0.55, 0, 0.27, 1) both;
 }
 .opening svg.type {
     position: relative;
@@ -1162,28 +1220,29 @@ text.alias {
     animation: opening-second var(--travel);
 }
 .opening-outline {
-    stroke: #aaa7db;
+    stroke: var(--opening-accent, #aaa7db);
     stroke-width: 3px;
     paint-order: stroke fill;
-    fill: #111119;
+    fill: var(--opening-bg, #111119);
     animation:
-        opening-draw 0.47s ease-out both,
-        opening-handoff 0.12s 0.88s forwards;
+        opening-draw 0.38s ease-out both,
+        opening-handoff 0.1s 0.72s forwards;
 }
 .opening-outline .nickname {
-    stroke: #f6f4f0;
+    stroke: var(--opening-ink, #f6f4f0);
 }
 .opening-fill {
-    animation: opening-draw 0.49s 0.42s ease-in-out both;
+    animation: opening-draw 0.4s 0.34s ease-in-out both;
 }
 .opening-fill .given-name {
     fill: var(--wordmark);
     animation-name: opening-first, opening-color;
+    --start-color: var(--opening-accent, #aaa7db);
 }
 .opening-fill .nickname {
     fill: inherit;
     animation-name: opening-second, opening-color;
-    --start-color: #f6f4f0;
+    --start-color: var(--opening-ink, #f6f4f0);
 }
 @keyframes opening-color {
     from {
@@ -1239,15 +1298,20 @@ text.alias {
     html:has(.opening) {
         overflow: hidden;
         scrollbar-gutter: stable;
+    }
+    html:has(.light .opening) {
+        background: #f6f4ef;
+    }
+    html:has(.dark .opening) {
         background: #111119;
     }
     .opening + * {
         z-index: 101;
-        animation: opening-nav 0.35s 1.55s backwards;
+        animation: opening-nav 0.3s 1.26s backwards;
     }
     .opening + * > :not(.brand, .menu-links),
     .opening + .site-nav .menu-links > :not(.brand) {
-        animation: opening-controls 0.38s 1.6s ease-out backwards;
+        animation: opening-controls 0.34s 1.3s ease-out backwards;
     }
     @keyframes opening-nav {
         from {
@@ -1265,7 +1329,7 @@ text.alias {
         }
     }
     .opening ~ main .name-lines {
-        animation: opening-show 1.78s step-end backwards;
+        animation: opening-show 1.44s step-end backwards;
     }
     .opening ~ .meniscus-nav {
         opacity: 0;
@@ -1275,13 +1339,13 @@ text.alias {
         visibility: hidden;
     }
     .opening ~ main .author {
-        animation: opening-rise 0.5s 1.78s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        animation: opening-rise 0.46s 1.44s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
     .opening ~ main .hero-illusion {
-        animation: opening-rise 0.65s 1.88s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        animation: opening-rise 0.56s 1.52s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
     .opening ~ main :is(.bio, .social, .gh-activity, .project-console) {
-        animation: opening-rise 0.56s 1.66s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        animation: opening-rise 0.48s 1.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
     @keyframes opening-show {
         from {
@@ -3672,7 +3736,7 @@ main.font-geistSans,
 .language-switch button {
     position: relative;
     z-index: 1;
-    width: 32px;
+    width: 30px;
     height: 100%;
     display: inline-flex;
     align-items: center;
@@ -3681,6 +3745,31 @@ main.font-geistSans,
     color: var(--muted-color);
     cursor: pointer;
     outline: none;
+}
+.lang-flag {
+    width: 20px;
+    height: 14px;
+    border-radius: 3px;
+    display: block;
+    flex: none;
+}
+.language-switch button[aria-pressed="false"] .lang-flag {
+    opacity: 0.48;
+    filter: saturate(0.45);
+    transform: scale(0.9);
+}
+.language-switch button[aria-pressed="false"]:hover .lang-flag {
+    opacity: 0.85;
+    filter: saturate(0.85);
+    transform: scale(0.96);
+}
+.language-switch button[aria-pressed="true"] .lang-flag {
+    opacity: 1;
+    filter: none;
+    transform: scale(1);
+}
+.language-switch button:active .lang-flag {
+    transform: scale(0.86);
 }
 .language-switch button[aria-pressed="true"] {
     color: var(--foreground-color);
@@ -3703,7 +3792,7 @@ main.font-geistSans,
     top: 3px;
     bottom: 3px;
     left: 3px;
-    width: 32px;
+    width: 30px;
     border-radius: 999px;
     background: #ffffff;
     box-shadow:
@@ -3717,7 +3806,7 @@ main.font-geistSans,
         0 1px 4px rgb(0 0 0 / 32%);
 }
 .language-switch[data-language="en"]::after {
-    transform: translateX(32px);
+    transform: translateX(30px);
 }
 @media (max-width: 1023px) {
     .language-switch {
@@ -3726,15 +3815,26 @@ main.font-geistSans,
     }
     .language-switch button,
     .language-switch::after {
-        width: 30px;
+        width: 28px;
+    }
+    .lang-flag {
+        width: 18px;
+        height: 12px;
+        border-radius: 2.5px;
     }
     .language-switch[data-language="en"]::after {
-        transform: translateX(30px);
+        transform: translateX(28px);
     }
 }
 @media (prefers-reduced-motion: no-preference) {
     .language-switch::after {
-        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.38s cubic-bezier(0.22, 1.15, 0.36, 1);
+    }
+    .language-switch .lang-flag {
+        transition:
+            opacity 0.22s ease,
+            filter 0.22s ease,
+            transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .language-switch button {
         transition: color 0.2s ease;

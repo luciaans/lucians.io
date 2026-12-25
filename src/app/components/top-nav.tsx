@@ -4,7 +4,7 @@ import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { useGlobal } from "../../context-providers/global-provider";
 import LanguageSwitch from "./language-switch";
 import LuciansMark from "./lucians-mark";
-import VenomThemeToggle from "./venom-theme-toggle";
+import AnimatedThemeToggler from "./animated-theme-toggler";
 import { navigateSection, sections, useActiveSection } from "./sections";
 
 type TopNavProps = {
@@ -70,20 +70,6 @@ export default function TopNav({ isLight, toggleTheme, overCover = false }: TopN
                         <path className="flap" d="M3.5 7.2 12 13.2 20.5 7.2" />
                     </svg>
                     <span>{t("Contact")}</span>
-                    <svg
-                        className="contact-arrow"
-                        width="12"
-                        height="12"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                    >
-                        <path d="M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75" />
-                    </svg>
                 </a>
             </div>
             <LayoutGroup id="site-nav-pills">
@@ -103,7 +89,7 @@ export default function TopNav({ isLight, toggleTheme, overCover = false }: TopN
             </LayoutGroup>
             <div className="location">
                 <LanguageSwitch />
-                <VenomThemeToggle isLight={isLight} toggleTheme={toggleTheme} />
+                <AnimatedThemeToggler isLight={isLight} toggleTheme={toggleTheme} />
             </div>
         </nav>
     );

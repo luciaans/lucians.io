@@ -7,7 +7,7 @@ import { useGlobal } from "../../context-providers/global-provider";
 import LanguageSwitch from "./language-switch";
 import LuciansMark from "./lucians-mark";
 import MeniscusTabBar, { type MeniscusItem } from "./meniscus-tab-bar";
-import VenomThemeToggle from "./venom-theme-toggle";
+import AnimatedThemeToggler from "./animated-theme-toggler";
 
 const TABS = [
     {
@@ -173,7 +173,7 @@ export default function MobileNav({ isLight, toggleTheme }: MobileNavProps) {
                 <LanguageSwitch />
                 {toggleTheme && (
                     <div className="ml-2 flex items-center">
-                        <VenomThemeToggle isLight={light} toggleTheme={toggleTheme} compact />
+                        <AnimatedThemeToggler isLight={light} toggleTheme={toggleTheme} compact />
                     </div>
                 )}
             </div>

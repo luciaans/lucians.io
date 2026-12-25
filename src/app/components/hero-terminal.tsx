@@ -39,11 +39,11 @@ const COMMAND_NAMES = [
 
 const HELP_ITEMS: [cmd: string, en: string, id: string][] = [
     ["whoami", "profile & bio", "profil & bio"],
-    ["skills", "tech stack", "daftar keahlian"],
-    ["projects", "all 8 builds", "semua 8 proyek"],
+    ["skills", "tech stack", "tech stack"],
+    ["projects", "all 8 builds", "semua 8 project"],
     ["credentials", "certs & HKI", "sertifikat & HKI"],
     ["activities", "recent timeline", "aktivitas terbaru"],
-    ["contact", "socials & links", "sosial & tautan"],
+    ["contact", "socials & links", "sosial & link"],
     ["clear", "live showcase", "kembali ke demo"],
 ];
 

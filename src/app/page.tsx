@@ -43,7 +43,7 @@ function Opening() {
         // Measure the navbar destinations first. The live canvas keeps blinking in flight.
         function flyIn(element: Element, isLogo: boolean) {
             const box = element.getBoundingClientRect();
-            const scale = Math.min(1.55, Math.max(1, (cy - width * 0.166 - 20) / box.height));
+            const scale = Math.min(isLogo ? 1.85 : 1.5, Math.max(1, (cy - width * 0.166 - 20) / box.height));
             const direction = isLogo ? 1 : -1;
             const left = box.left + box.width / 2;
             const top = box.top + box.height / 2;
@@ -78,12 +78,12 @@ function Opening() {
                     ...path,
                     { translate: "0px 0px", scale: "1" },
                 ],
-                { duration: isLogo ? 1750 : 1830, fill: "backwards" }
+                { duration: isLogo ? 1420 : 1480, fill: "backwards" }
             );
         }
         const logo = flyIn(brand.querySelector(".orbit-logo")!, true);
         const orb = flyIn(brand.querySelector("[data-slot='live-orb']")!, false);
-        const timer = window.setTimeout(() => setVisible(false), 2300);
+        const timer = window.setTimeout(() => setVisible(false), 1860);
         return () => {
             logo.cancel();
             orb.cancel();

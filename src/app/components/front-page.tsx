@@ -230,7 +230,7 @@ export default function FrontPage() {
                     <h2>{t("I build software and make sense of data.")}</h2>
                     <p>
                         {language === "id"
-                            ? "Saya tinggal di Kalimantan Barat, Indonesia. Saya senang mencari pola dalam data dan memanfaatkan AI untuk membuat aplikasi yang berguna."
+                            ? "Tinggal di Kalimantan Barat, Indonesia. Suka membaca pola dari data dan mengubahnya jadi aplikasi bermanfaat dengan AI."
                             : "I'm based in West Borneo, Indonesia. I enjoy finding patterns in data and turning them into useful tools with AI."}
                     </p>
                 </div>
