@@ -1,6 +1,7 @@
 import { LinkedinLogoIcon } from "@phosphor-icons/react/dist/csr/LinkedinLogo";
 import { InstagramLogoIcon } from "@phosphor-icons/react/dist/csr/InstagramLogo";
 import { DiscordLogoIcon } from "@phosphor-icons/react/dist/csr/DiscordLogo";
+import DiscordActivity from "./discord-activity";
 import GithubActivity from "./github-activity";
 import HeroTerminal from "./hero-terminal";
 import { useGlobal } from "../../context-providers/global-provider";
@@ -234,6 +235,7 @@ export default function FrontPage() {
                             : "I'm based in West Borneo, Indonesia. I enjoy finding patterns in data and turning them into useful tools with AI."}
                     </p>
                 </div>
+                <DiscordActivity />
                 <div className="social">
                     <a href="https://www.linkedin.com/in/kikialqadrie/">
                         <LinkedinLogoIcon size="1.3em" weight="fill" aria-hidden="true" />

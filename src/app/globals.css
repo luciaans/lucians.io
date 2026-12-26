@@ -652,13 +652,14 @@ text.alias {
 }
 .bio,
 .social,
+.discord-activity,
 .project-console,
 .gh-activity {
     position: absolute;
 }
 .bio {
-    width: 16.7%;
-    top: 18cqw;
+    width: 18.6%;
+    top: 17.8cqw;
 }
 .roles {
     display: block;
@@ -675,26 +676,27 @@ text.alias {
 }
 .bio h2 {
     font-size: 1.75cqw;
-    max-width: 9em;
+    max-width: 11em;
     font-weight: 500;
     letter-spacing: -0.045em;
     line-height: 1.07;
-    margin: 1.2cqw 0 1.8cqw;
+    margin: 1cqw 0 1.35cqw;
 }
 .bio p {
     font-size: clamp(12px, 1.16cqw, 16px);
-    line-height: 1.55;
-    width: 95%;
+    line-height: 1.5;
+    width: 100%;
     text-wrap: pretty;
     color: var(--muted-color);
 }
 .bio p:before {
     content: "";
     display: block;
-    width: 4cqw;
+    width: 48px;
     height: 2px;
+    border-radius: 999px;
     background: var(--accent);
-    margin-bottom: 2cqw;
+    margin-bottom: 1.35cqw;
 }
 .social {
     bottom: 1.6cqw;
@@ -706,6 +708,236 @@ text.alias {
     align-items: center;
     gap: 0.35em;
     padding-block: 0.4em;
+}
+.discord-activity {
+    left: 0;
+    bottom: 6.2cqw;
+    width: 20.1%;
+    max-width: 272px;
+    display: block;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 78%),
+        0 4px 14px -8px rgb(27 33 54 / 16%);
+    text-decoration: none;
+    color: var(--foreground-color);
+    transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.22s ease,
+        background 0.22s ease;
+}
+.dc-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+.discord-activity:is(:hover, :focus-visible) {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+    background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+    outline: none;
+}
+.dark .discord-activity {
+    background: rgb(170 167 219 / 9%);
+    border-color: rgb(185 182 230 / 20%);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 10%),
+        0 6px 18px -8px rgb(0 0 0 / 48%);
+}
+.dark .discord-activity:is(:hover, :focus-visible) {
+    border-color: rgb(185 182 230 / 38%);
+    background: rgb(170 167 219 / 14%);
+}
+.dc-thumb {
+    position: relative;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.dc-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.dc-thumb[data-mode="idle"] img {
+    border-radius: 999px;
+}
+.dc-thumb[data-mode="idle"][data-status="offline"] img {
+    filter: grayscale(0.35) brightness(0.95);
+    opacity: 0.86;
+}
+.dc-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-text);
+}
+.dc-status {
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    border: 2px solid var(--surface);
+    background: #71717a;
+}
+.dc-status[data-status="online"] {
+    background: #22c55e;
+}
+.dc-status[data-status="idle"] {
+    background: #eab308;
+}
+.dc-status[data-status="dnd"] {
+    background: #ef4444;
+}
+.dc-meta {
+    min-width: 0;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    line-height: 1.25;
+    overflow: hidden;
+}
+.dc-title {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: clamp(11px, 0.92cqw, 13px);
+    font-weight: 600;
+    color: var(--foreground-color);
+    overflow: hidden;
+}
+.dc-title-text {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+}
+.dc-badge,
+.dc-badge.orbit-logo {
+    flex: none;
+    width: 28px;
+    height: 18px;
+    display: block;
+    overflow: visible;
+    opacity: 1;
+    filter: contrast(1.18) saturate(1.25);
+}
+.dark .dc-badge,
+.dark .dc-badge.orbit-logo {
+    filter: brightness(1.15) saturate(1.2);
+}
+.dc-elapsed {
+    flex: none;
+    font-size: clamp(9.5px, 0.74cqw, 10.5px);
+    font-weight: 500;
+    color: var(--muted-color);
+    font-variant-numeric: tabular-nums;
+    opacity: 0.9;
+}
+.dc-tabular {
+    font-variant-numeric: tabular-nums;
+}
+.dc-details,
+.dc-state {
+    min-width: 0;
+    font-size: clamp(10px, 0.8cqw, 11.5px);
+    color: var(--muted-color);
+    overflow: hidden;
+}
+.dc-marquee {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.dc-marquee[data-overflow="true"] {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 6px, #000 calc(100% - 14px), transparent 100%);
+}
+.dc-marquee-measure {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: nowrap;
+    height: 0;
+    overflow: hidden;
+}
+.dc-marquee-static {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+}
+.dc-marquee-track {
+    display: inline-flex;
+    width: max-content;
+    will-change: transform;
+    animation: dc-marquee var(--dc-marquee-dur, 12s) linear infinite;
+}
+.dc-marquee-item {
+    display: inline-block;
+    padding-right: 28px;
+}
+.discord-activity:hover .dc-marquee-track {
+    animation-play-state: paused;
+}
+@keyframes dc-marquee {
+    0%,
+    12% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .dc-marquee-track {
+        animation: none;
+    }
+}
+.dc-progress {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: clamp(9.5px, 0.76cqw, 11px);
+    color: var(--muted-color);
+    font-variant-numeric: tabular-nums;
+    margin-top: 1px;
+}
+.dc-progress-track {
+    flex: 1;
+    min-width: 0;
+    height: 3px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    overflow: hidden;
+}
+.dc-progress-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width 0.45s linear;
+}
+.dark .dc-progress-track {
+    background: rgb(185 182 230 / 22%);
 }
 .gh-activity {
     right: 0;
@@ -1344,7 +1576,7 @@ text.alias {
     .opening ~ main .hero-illusion {
         animation: opening-rise 0.56s 1.52s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
-    .opening ~ main :is(.bio, .social, .gh-activity, .project-console) {
+    .opening ~ main :is(.bio, .discord-activity, .social, .gh-activity, .project-console) {
         animation: opening-rise 0.48s 1.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
     @keyframes opening-show {
@@ -1431,6 +1663,12 @@ text.alias {
         font-size: 11px;
         bottom: 1.8cqw;
     }
+    .discord-activity {
+        width: 25%;
+        bottom: 5.2cqw;
+        padding: 7px 9px;
+        gap: 8px;
+    }
 }
 @media (max-width: 760px) {
     .home {
@@ -1439,10 +1677,10 @@ text.alias {
     .spread {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 14px;
         aspect-ratio: auto;
         padding-top: 0;
-        padding-bottom: 28px;
+        padding-bottom: 24px;
     }
     .hero {
         container-type: inline-size;
@@ -1454,13 +1692,26 @@ text.alias {
         height: auto;
     }
     .author {
-        width: 54%;
+        position: absolute;
+        width: 53%;
         left: 49%;
-        top: 32cqw;
+        top: 31cqw;
         bottom: auto;
-        mask-image: linear-gradient(black 86%, transparent);
+        z-index: 0;
+        pointer-events: none;
+        mask-image: linear-gradient(black 82%, transparent);
+    }
+    .hero-illusion {
+        display: block;
+        left: 78.5%;
+        top: -0.5cqw;
+        bottom: auto;
+        width: 16.5%;
+        opacity: 0.94;
+        z-index: 1;
     }
     .bio,
+    .discord-activity,
     .social,
     .project-console,
     .gh-activity {
@@ -1468,6 +1719,26 @@ text.alias {
         inset: auto;
         width: auto;
         height: auto;
+    }
+    .discord-activity {
+        grid-row: 3;
+        grid-column: 1/-1;
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: none;
+        padding: 9px 12px;
+        border-radius: 14px;
+    }
+    .dark .discord-activity {
+        background: color-mix(in srgb, rgb(170 167 219) 10%, var(--surface));
+    }
+    .dc-title {
+        font-size: 13px;
+    }
+    .dc-details,
+    .dc-state {
+        font-size: 11.5px;
     }
     .bio {
         grid-column: 1/-1;
@@ -1490,17 +1761,19 @@ text.alias {
         display: none;
     }
     .social {
-        grid-row: 4;
+        grid-row: 5;
         grid-column: 1/-1;
+        justify-content: center;
         font-size: 13px;
-        margin-top: 0;
-        gap: 0.6em;
+        margin-top: 2px;
+        gap: 0.7em;
         flex-wrap: wrap;
     }
     .social a {
         min-height: 40px;
     }
     .project-console {
+        grid-row: 4;
         grid-column: 1/-1;
         width: 100%;
         height: 14.5em;
@@ -1536,6 +1809,7 @@ text.alias {
         width: 51%;
         justify-self: start;
         margin-top: -10px;
+        margin-bottom: 2px;
         gap: 6px;
         font-size: clamp(9.5px, 2.6cqw, 12px);
         padding: 0;

@@ -28,7 +28,7 @@ export default function GithubActivity() {
         <a className="gh-activity" href="https://github.com/luciaans">
             <span className="gh-heading">
                 <GithubLogoIcon weight="fill" size="1.45em" />
-                @luciaans<span aria-hidden="true">&#8599;</span>
+                @lucians<span aria-hidden="true">&#8599;</span>
             </span>
             {days?.length ? (
                 <>
