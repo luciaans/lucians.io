@@ -1742,11 +1742,18 @@ text.alias {
     .hero-illusion {
         display: block;
         left: 78.5%;
-        top: -0.5cqw;
+        top: 0.5cqw;
         bottom: auto;
         width: 16.5%;
         opacity: 0.94;
+        filter: none;
         z-index: 1;
+    }
+    .hero-illusion::before {
+        display: none;
+    }
+    .dark .hero-illusion {
+        filter: none;
     }
     .bio,
     .discord-activity,
