@@ -19,7 +19,7 @@
 
 <div align="center">
   <a href="https://lucians.my.id">
-    <img src="public/readme-preview.jpg" alt="Lucians Portfolio Preview" width="100%" />
+    <img src="public/readme-preview-v2.jpg" alt="Lucians Portfolio Preview" width="100%" />
   </a>
 </div>
 

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+export const revalidate = 86400;
+
 const ID_PATTERN = /^\d{16,22}$/;
 const ICON_HASH_PATTERN = /^[a-zA-Z0-9_-]+$/;
 
@@ -10,9 +12,7 @@ export async function GET(_request: Request, { params }: { params: { id: string 
     }
 
     try {
-        const res = await fetch(`https://discord.com/api/v10/applications/${id}/rpc`, {
-            next: { revalidate: 86400 },
-        });
+        const res = await fetch(`https://discord.com/api/v10/applications/${id}/rpc`);
         if (!res.ok) {
             return new Response(null, { status: 404 });
         }
