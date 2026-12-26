@@ -42,7 +42,7 @@ export const metadata = {
         locale: "en_US",
         images: [
             {
-                url: "/opengraph-image",
+                url: "/opengraph-image.png",
                 width: 1200,
                 height: 630,
                 alt: title,
@@ -53,7 +53,7 @@ export const metadata = {
         card: "summary_large_image",
         title,
         description,
-        images: ["/opengraph-image"],
+        images: ["/opengraph-image.png"],
     },
 };
 
