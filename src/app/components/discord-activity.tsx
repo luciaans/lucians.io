@@ -243,6 +243,11 @@ function SpotifyProgress({ start, end }: { start: number; end: number }) {
                 <span className="dc-progress-fill" style={{ width: `${pct}%` }} />
             </span>
             <span>{formatTime(duration)}</span>
+            <span className="dc-eq" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+            </span>
         </span>
     );
 }
