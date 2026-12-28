@@ -3116,7 +3116,9 @@ main.font-geistSans,
 }
 .portrait-photo img {
     object-fit: cover;
-    object-position: center 57%;
+    object-position: 46% 36%;
+    transform: scale(1.12);
+    transform-origin: 48% 38%;
 }
 .portrait-glare {
     position: absolute;

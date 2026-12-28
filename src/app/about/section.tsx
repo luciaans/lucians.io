@@ -9,7 +9,7 @@ import Toolkit from "./toolkit";
 const spring = { stiffness: 230, damping: 26 };
 
 function InteractiveTiltCard() {
-    const [imgSrc, setImgSrc] = useState("/kiki-portrait.jpg");
+    const [imgSrc, setImgSrc] = useState("/kiki-portrait-v2.jpg");
     const reducedMotion = useReducedMotion();
     const x = useSpring(0, spring);
     const y = useSpring(0, spring);

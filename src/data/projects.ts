@@ -63,7 +63,7 @@ export const projects: Project[] = [
             "AI agent skills to compare papers, draft manuscripts, check citations and export to DOCX, PDF or LaTeX.",
         tech: ["Agent Skills", "Python", "Shell", "PowerShell"],
         year: "2026",
-        link: "https://orca-scribe-web.vercel.app/",
+        link: "https://orcascribe.web.id/",
         repo: "https://github.com/Hytam-Tech/orca-scribe",
         thumb: "/projects/orca-preview.webp",
     },
