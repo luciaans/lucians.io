@@ -159,21 +159,25 @@ function ProjectCard({ project, active }: { project: Project; active: boolean })
             >
                 <span className="case-cover">
                     {images.map((src) => {
-                        const image = <Image
-                            key={src}
-                            draggable={false}
-                            src={src}
-                            alt=""
-                            width={images.length > 1 ? 390 : 1280}
-                            height={images.length > 1 ? 844 : 800}
-                            unoptimized
-                        />;
+                        const image = (
+                            <Image
+                                key={src}
+                                draggable={false}
+                                src={src}
+                                alt=""
+                                width={images.length > 1 ? 390 : 1280}
+                                height={images.length > 1 ? 844 : 800}
+                                unoptimized
+                            />
+                        );
                         return src === "/projects/scaleup-today.webp" ? (
                             <span key={src} className="scaleup-phone" aria-hidden="true">
                                 {image}
                                 <span>Lucians</span>
                             </span>
-                        ) : image;
+                        ) : (
+                            image
+                        );
                     })}
                 </span>
             </ProjectPreview>
