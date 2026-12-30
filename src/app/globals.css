@@ -2444,6 +2444,7 @@ footer {
 }
 button.case-frame {
     cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
     border-radius: 14px;
     overflow: hidden;
     background: var(--surface);
@@ -2453,27 +2454,21 @@ button.case-frame {
         0 12px 24px -12px rgb(24 22 43 / 18%);
     transition:
         translate 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.24s ease,
         box-shadow 0.28s ease;
+}
+button.case-frame .case-cover {
+    clip-path: inset(0 round 13px);
 }
 button.case-frame:is(:hover, :focus-visible) {
     translate: 0 -3px;
-    border-color: color-mix(in srgb, var(--accent) 48%, var(--line));
-    box-shadow:
-        0 18px 36px -16px rgb(24 22 43 / 22%),
-        0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent);
+    box-shadow: 0 18px 36px -16px rgb(24 22 43 / 22%);
 }
 .dark button.case-frame:is(:hover, :focus-visible) {
-    box-shadow:
-        0 20px 42px -14px rgb(4 6 14 / 72%),
-        0 0 0 1px color-mix(in srgb, var(--accent) 26%, transparent);
+    box-shadow: 0 20px 42px -14px rgb(4 6 14 / 72%);
 }
 button.case-frame:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid currentColor;
     outline-offset: 2px;
-}
-button.case-frame:has(+ .case-zoom[open]) {
-    opacity: 0;
 }
 .case-frame video,
 .case-cover {
@@ -2506,23 +2501,20 @@ html:has(.case-zoom[open]) {
     overflow: hidden;
     background: var(--surface);
     color: var(--foreground, #191927);
-    box-shadow:
-        0 26px 72px -12px rgb(6 8 18 / 52%),
-        0 0 0 1px rgb(119 117 172 / 22%);
+    box-shadow: 0 26px 72px -12px rgb(6 8 18 / 52%);
 }
 .dark .case-zoom .case-frame {
     color: #faf9ff;
-    box-shadow:
-        0 28px 76px -10px rgb(2 4 12 / 78%),
-        0 0 0 1px rgb(185 182 230 / 20%);
+    box-shadow: 0 28px 76px -10px rgb(2 4 12 / 78%);
 }
 .case-zoom .case-frame > :last-child {
     border-radius: 0;
     max-height: calc(100dvh - 84px);
 }
 @media (prefers-reduced-motion: no-preference) {
+    .case-zoom[open],
     .case-zoom[open]::backdrop {
-        animation: case-fade 0.25s both;
+        animation: case-fade 150ms ease-out both;
     }
     @keyframes case-fade {
         from {
@@ -2593,7 +2585,6 @@ html:has(.case-zoom[open]) {
     max-height: 100%;
     object-fit: contain;
 }
-#masjid-nurrudin button.case-frame img,
 #kalimas-gallery button.case-frame img {
     width: 100%;
     height: 100%;
@@ -2608,21 +2599,70 @@ html:has(.case-zoom[open]) {
     outline: 3px solid var(--accent);
     outline-offset: -3px;
 }
-.case-photo .case-cover,
 .case-frame video {
     aspect-ratio: 16 / 9;
     border-radius: 8px;
 }
 #scaleup .case-cover {
+    position: relative;
     container-type: inline-size;
+    background: radial-gradient(ellipse at 35% 12%, #d9ecff, #98bdf4 70%, #83a8e6);
 }
-#scaleup .case-cover img {
-    width: 24%;
-    border: 0.45cqw solid #1b2136;
-    border-radius: 3cqw;
+#scaleup .case-cover::before {
+    content: "";
+    position: absolute;
+    bottom: 1%;
+    width: 58%;
+    height: 8%;
+    background: radial-gradient(closest-side, #14346a66, transparent);
+    filter: blur(1cqw);
 }
-#scaleup .case-cover img:nth-child(2) {
+#scaleup .case-cover > img {
+    position: absolute;
     width: 27%;
+    height: 25.5cqw;
+    object-fit: cover;
+    border-radius: 2.5cqw;
+    box-shadow: 0 0.25cqw 0 #e1e7f2, 0 1.6cqw 2.6cqw -1cqw #12275066;
+}
+#scaleup .case-cover > img:first-child {
+    left: 14.5%;
+    top: 22%;
+    object-position: center 30.4%;
+    transform: perspective(85cqw) rotateY(24deg) rotate(-9deg);
+}
+.scaleup-phone {
+    position: absolute;
+    width: 24%;
+    overflow: hidden;
+    border: 0.48cqw solid #121622;
+    border-radius: 3.3cqw;
+    transform: perspective(120cqw) rotateY(-14deg) rotate(10deg) translateY(-2%);
+    box-shadow:
+        0 0 0 0.12cqw #9098a7,
+        0.6cqw 0.25cqw 0 0.12cqw #343b49,
+        1cqw 2cqw 3cqw -1cqw #14254e80;
+}
+.scaleup-phone img {
+    display: block;
+}
+.scaleup-phone span {
+    position: absolute;
+    top: 5.2%;
+    left: 22.5%;
+    padding-right: 3%;
+    background: white;
+    color: #111827;
+    font: 600 1.12cqw/1.25 Arial, sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+}
+#scaleup .case-cover > img:last-child {
+    right: 14.5%;
+    top: 39%;
+    height: 26cqw;
+    object-position: center 54.6%;
+    transform: perspective(90cqw) rotateY(-22deg) rotate(15deg);
 }
 .case-live,
 .case-scroll {
@@ -2662,116 +2702,15 @@ html:has(.case-zoom[open]) {
     width: 100%;
     height: auto;
 }
-.case-bar {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    height: 40px;
-    padding: 0 14px;
-    background: linear-gradient(180deg, #f3f2f8 0%, #eae8f2 100%);
-    border-bottom: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 85%);
-}
-.dark .case-bar {
-    background: linear-gradient(180deg, #1f2438 0%, #161a29 100%);
-    border-bottom-color: rgb(185 182 230 / 16%);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%);
-}
-.case-dots {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    justify-self: start;
-}
-.case-dot {
-    position: relative;
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    padding: 0;
-    border: none;
-    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--accent) 28%, transparent);
-}
-.case-dot-close {
-    background: var(--accent);
-    cursor: pointer;
-    outline: none;
-    transition:
-        transform 0.18s ease,
-        filter 0.18s ease,
-        box-shadow 0.18s ease;
-}
-.case-dot-close:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-.case-dot-close::before {
-    content: "";
+.case-close {
     position: absolute;
-    inset: -6px;
-}
-.case-dot-close:is(:hover, :focus-visible) {
-    filter: brightness(1.08);
-    transform: scale(1.1);
-    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 55%, transparent);
-}
-.case-dot-min {
-    background: color-mix(in srgb, var(--accent) 58%, var(--paper));
-}
-.case-dot-max {
-    background: color-mix(in srgb, var(--accent) 28%, var(--paper));
-}
-.case-term {
-    justify-self: center;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 24px;
-    padding: 0 11px;
-    border-radius: 999px;
-    font:
-        500 11.5px/1 "JetBrains Mono",
-        monospace;
-    letter-spacing: 0.02em;
-    background: rgb(255 255 255 / 72%);
-    border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
-    color: var(--muted-color);
-    box-shadow: inset 0 1px 2px rgb(27 33 54 / 5%);
-    user-select: none;
-}
-.dark .case-term {
-    background: rgb(10 12 22 / 55%);
-    border-color: rgb(185 182 230 / 18%);
-    color: #b9b6e6;
-}
-.case-term-prompt {
-    color: var(--accent-text);
-    font-weight: 700;
-}
-.case-term-cursor {
-    width: 6px;
-    height: 11px;
-    border-radius: 1px;
-    background: var(--accent);
-    opacity: 0.85;
-}
-@media (max-width: 520px) {
-    .case-bar {
-        height: 36px;
-        padding: 0 11px;
-    }
-    .case-dots {
-        gap: 6px;
-    }
-    .case-dot {
-        width: 10px;
-        height: 10px;
-    }
-    .case-term {
-        height: 22px;
-        padding: 0 9px;
-        font-size: 10.5px;
-    }
+    right: 0;
+    bottom: 100%;
+    width: 40px;
+    height: 40px;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
 }
 @media (max-width: 640px) {
     .case-zoom {
@@ -2780,22 +2719,6 @@ html:has(.case-zoom[open]) {
     .case-live,
     .case-scroll {
         height: 69dvh;
-    }
-}
-@media (prefers-reduced-motion: no-preference) {
-    .case-term-cursor {
-        animation: case-cursor-blink 1.15s steps(2, start) infinite;
-    }
-    @keyframes case-cursor-blink {
-        to {
-            opacity: 0.15;
-        }
-    }
-    button.case-frame .case-cover {
-        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    button.case-frame:is(:hover, :focus-visible) .case-cover {
-        transform: scale(1.02);
     }
 }
 .case-detail,

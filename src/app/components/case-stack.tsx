@@ -18,7 +18,7 @@ const covers: Record<string, { title: string; images?: string[]; path?: string; 
     "orca-scribe": { title: "Orca Scribe", path: "/" },
     posestrip: { title: "PoseStrip", capture: "/projects/posestrip-scroll" },
     "kalimas-gallery": { title: "Kalimasite", capture: "/projects/kalimas-gallery-scroll" },
-    "masjid-nurrudin": { title: "Nurrudin Mosque", images: ["masjid-nurrudin-manual-interior-prayer.webp"] },
+    "masjid-nurrudin": { title: "Nurrudin Mosque", images: ["masjid-nurrudin-poster.webp"] },
     scaleup: { title: "ScaleUp", images: ["scaleup-meals.webp", "scaleup-today.webp", "scaleup-trend.webp"] },
     mutabaah: { title: "Mutaba’ah" },
     velune: { title: "Velune" },
@@ -37,14 +37,12 @@ function measureGutter(frame: HTMLDivElement | null) {
 
 function ProjectPreview({
     title,
-    plain,
     active,
     children,
     video,
     preview,
 }: {
     title: string;
-    plain: boolean;
     active: boolean;
     children: ReactNode;
     video?: string;
@@ -54,49 +52,24 @@ function ProjectPreview({
     useEffect(() => {
         if (open) return lockPageScroll();
     }, [open]);
-    const trigger = useRef<HTMLButtonElement>(null);
     const modal = useRef<HTMLDialogElement>(null);
     const still = useReducedMotion();
     const { t } = useGlobal();
 
-    function zoom(open: boolean) {
-        const dialog = modal.current!;
-        const button = trigger.current!;
-        if (open) {
-            setOpen(true);
-            dialog.showModal();
-            dialog.focus({ preventScroll: true });
-        }
-        const frame = dialog.querySelector(".case-frame")!;
-        const from = button.getBoundingClientRect();
-        const to = frame.getBoundingClientRect();
-        const small =
-            "translate(" +
-            (from.left - to.left) +
-            "px," +
-            (from.top - to.top) +
-            "px) scale(" +
-            from.width / to.width +
-            ")";
-        const animation = frame.animate(
-            { transform: open ? [small, "none"] : ["none", small] },
-            {
-                duration: still ? 0 : open ? 300 : 230,
-                easing: "cubic-bezier(.22,.8,.2,1)",
-            }
-        );
-        if (!open) animation.onfinish = () => dialog.close();
+    function openPreview() {
+        setOpen(true);
+        modal.current!.showModal();
+        modal.current!.focus({ preventScroll: true });
     }
 
     return (
         <>
             <button
-                ref={trigger}
                 tabIndex={active ? 0 : -1}
                 className="case-frame"
                 aria-label={t("Preview") + " " + title}
                 aria-haspopup="dialog"
-                onClick={() => zoom(true)}
+                onClick={openPreview}
             >
                 {children}
             </button>
@@ -107,73 +80,57 @@ function ProjectPreview({
                 data-lenis-prevent
                 onClose={() => setOpen(false)}
                 aria-label={title}
-                onCancel={(e) => {
-                    e.preventDefault();
-                    zoom(false);
-                }}
                 onClick={(e) => {
-                    if (e.target === e.currentTarget) zoom(false);
+                    if (e.target === e.currentTarget) e.currentTarget.close();
                 }}
             >
+                {(preview || video) && (
+                    <button
+                        type="button"
+                        className="case-close"
+                        aria-label={t("Close")}
+                        onClick={() => modal.current?.close()}
+                    >
+                        &times;
+                    </button>
+                )}
                 <div className="case-frame">
-                    {plain ? (
+                    {open && video && !preview ? (
+                        <video src={video} autoPlay={!still} muted loop playsInline controls />
+                    ) : open && preview ? (
+                        "live" in preview ? (
+                            <div className="case-live" ref={measureGutter}>
+                                <iframe
+                                    title={title}
+                                    src={preview.live}
+                                    referrerPolicy="no-referrer"
+                                    sandbox="allow-scripts allow-same-origin allow-popups"
+                                />
+                            </div>
+                        ) : (
+                            <div className="case-scroll" tabIndex={0} role="region" aria-label={title}>
+                                <picture>
+                                    <source media="(max-width: 640px)" srcSet={preview.capture + "-mobile.webp"} />
+                                    <Image
+                                        src={preview.capture + ".webp"}
+                                        alt={title}
+                                        width={1440}
+                                        height={900}
+                                        unoptimized
+                                    />
+                                </picture>
+                            </div>
+                        )
+                    ) : (
                         <button
                             className="case-photo"
                             type="button"
                             aria-label={t("Close")}
-                            onClick={() => zoom(false)}
+                            onClick={() => modal.current?.close()}
                         >
                             {children}
                         </button>
-                    ) : (
-                        <div className="case-bar">
-                            <div className="case-dots">
-                                <button
-                                    type="button"
-                                    className="case-dot case-dot-close"
-                                    onClick={() => zoom(false)}
-                                    aria-label={t("Close")}
-                                />
-                                <span className="case-dot case-dot-min" aria-hidden="true" />
-                                <span className="case-dot case-dot-max" aria-hidden="true" />
-                            </div>
-                            <div className="case-term" aria-hidden="true">
-                                <span className="case-term-prompt">&gt;_</span>
-                                <span className="case-term-path">~/preview</span>
-                                <span className="case-term-cursor" />
-                            </div>
-                        </div>
                     )}
-                    {!plain &&
-                        (open && video && !preview ? (
-                            <video src={video} autoPlay={!still} muted loop playsInline controls />
-                        ) : open && preview ? (
-                            "live" in preview ? (
-                                <div className="case-live" ref={measureGutter}>
-                                    <iframe
-                                        title={title}
-                                        src={preview.live}
-                                        referrerPolicy="no-referrer"
-                                        sandbox="allow-scripts allow-same-origin allow-popups"
-                                    />
-                                </div>
-                            ) : (
-                                <div className="case-scroll" tabIndex={0} role="region" aria-label={title}>
-                                    <picture>
-                                        <source media="(max-width: 640px)" srcSet={preview.capture + "-mobile.webp"} />
-                                        <Image
-                                            src={preview.capture + ".webp"}
-                                            alt={title}
-                                            width={1440}
-                                            height={900}
-                                            unoptimized
-                                        />
-                                    </picture>
-                                </div>
-                            )
-                        ) : (
-                            children
-                        ))}
                 </div>
             </dialog>
         </>
@@ -190,7 +147,6 @@ function ProjectCard({ project, active }: { project: Project; active: boolean })
         <article id={project.slug}>
             <ProjectPreview
                 active={active}
-                plain={project.slug === "masjid-nurrudin"}
                 title={title}
                 preview={
                     cover?.path !== undefined && project.link
@@ -202,8 +158,8 @@ function ProjectCard({ project, active }: { project: Project; active: boolean })
                 video={project.page?.video}
             >
                 <span className="case-cover">
-                    {images.map((src) => (
-                        <Image
+                    {images.map((src) => {
+                        const image = <Image
                             key={src}
                             draggable={false}
                             src={src}
@@ -211,8 +167,14 @@ function ProjectCard({ project, active }: { project: Project; active: boolean })
                             width={images.length > 1 ? 390 : 1280}
                             height={images.length > 1 ? 844 : 800}
                             unoptimized
-                        />
-                    ))}
+                        />;
+                        return src === "/projects/scaleup-today.webp" ? (
+                            <span key={src} className="scaleup-phone" aria-hidden="true">
+                                {image}
+                                <span>Lucians</span>
+                            </span>
+                        ) : image;
+                    })}
                 </span>
             </ProjectPreview>
         </article>
@@ -283,7 +245,8 @@ function cardPose(k: number, roll: number, hover: number, lift: number, n: numbe
         else y -= lift * 0.05;
     }
     // both ends fade to nothing before the wrap, so no card ever jumps in view
-    const back = Math.min(13, n - FALL);
+    // Fade the rear cards before they reach the section heading on narrow screens.
+    const back = Math.min(8.5, n - FALL);
     const opacity = s < 0 ? Math.max(0, 1 + s) : s > back - 1.5 ? Math.max(0, (back - s) / 1.5) : 1;
     return { y, z, rot, opacity, slot: s };
 }

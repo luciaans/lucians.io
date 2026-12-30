@@ -5,6 +5,10 @@ export const indonesian: Record<string, string> = {
     Projects: "Project",
     Website: "Website",
     "Roblox Map": "Roblox Map",
+    "Record your screen on Windows, trim pauses and add automatic zooms to product demos.":
+        "Rekam layar di Windows, potong jeda, dan tambahkan zoom otomatis untuk demo produk.",
+    "Manage MikroTik hotspots and print hourly Wi-Fi vouchers from a local dashboard.":
+        "Kelola hotspot MikroTik dan cetak voucher Wi-Fi per jam dari dashboard lokal.",
     "Staff at Pesantren Al-Jihad can log incidents, review student histories and export PDF reports.":
         "Pengurus Pesantren Al-Jihad bisa mencatat pelanggaran, cek riwayat santri, dan export laporan PDF.",
     "AI agent skills to compare papers, draft manuscripts, check citations and export to DOCX, PDF or LaTeX.":

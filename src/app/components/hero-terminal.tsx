@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useGlobal } from "../../context-providers/global-provider";
+import { projectsByDate } from "../../data/projects";
 import { showProject } from "./case-stack";
 import { navigateSection } from "./sections";
 
-const editions: [slug: string, title: string, note: string][] = [
+const terminalProjects: [slug: string, title: string, note: string][] = [
     ["orca-scribe", "Orca Scribe", "Compare papers, draft manuscripts and check citations with your AI agent."],
     [
         "posestrip",
@@ -25,7 +26,11 @@ const editions: [slug: string, title: string, note: string][] = [
     ["masjid-nurrudin", "Nurrudin Mosque", "I rebuilt Nurrudin Mosque in Roblox so visitors can explore it together."],
     ["velune", "Velune", "Open-source Spotify Web Player client for Android, Android TV and Wear OS."],
     ["bloodforge", "Bloodforge", "HTTP/1.1 load testing tool in Blood with a live GPU dashboard and SQLite diffs."],
+    ["lucravex", "Lucravex", "Record your screen on Windows, trim pauses and add automatic zooms to product demos."],
+    ["netvoy", "Netvoy", "Manage MikroTik hotspots and print hourly Wi-Fi vouchers from a local dashboard."],
 ];
+
+const editions = projectsByDate.flatMap(({ slug }) => terminalProjects.filter(([id]) => id === slug));
 
 const COMMAND_NAMES = [
     "help",
@@ -42,7 +47,7 @@ const COMMAND_NAMES = [
 const HELP_ITEMS: [cmd: string, en: string, id: string][] = [
     ["whoami", "profile & bio", "profil & bio"],
     ["skills", "tech stack", "tech stack"],
-    ["projects", "all 10 builds", "semua 10 project"],
+    ["projects", `all ${editions.length} builds`, `semua ${editions.length} project`],
     ["credentials", "certs & HKI", "sertifikat & HKI"],
     ["activities", "recent timeline", "aktivitas terbaru"],
     ["contact", "socials & links", "sosial & link"],
