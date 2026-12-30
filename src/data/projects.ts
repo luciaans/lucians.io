@@ -90,6 +90,28 @@ export const projects: Project[] = [
         thumb: "/projects/sidis-dashboard.webp",
     },
     {
+        index: "09",
+        slug: "velune",
+        name: "Velune",
+        description:
+            "Free, open-source Spotify Web Player client for Android, Android TV and Wear OS with synced lyrics, equalizer and extensions.",
+        tech: ["Kotlin", "Jetpack Compose", "Android", "Wear OS"],
+        year: "2026",
+        repo: "https://github.com/luciaans/Velune",
+        thumb: "/projects/velune-preview.webp",
+    },
+    {
+        index: "10",
+        slug: "bloodforge",
+        name: "Bloodforge",
+        description:
+            "Native HTTP/1.1 load testing and benchmarking tool in Blood with a live Direct3D 12 GPU dashboard, SQLite diffs and CI gates.",
+        tech: ["Blood", "Direct3D 12", "SQLite", "GitHub Actions"],
+        year: "2026",
+        repo: "https://github.com/luciaans/Bloodforge",
+        thumb: "/projects/bloodforge-preview.webp",
+    },
+    {
         index: "01",
         slug: "masjid-nurrudin",
         name: "Masjid Nurrudin UM Islamic Dakwah Experience",
@@ -526,6 +548,8 @@ export const projects: Project[] = [
 ];
 
 const DISPLAY_ORDER = [
+    "velune",
+    "bloodforge",
     "orca-scribe",
     "posestrip",
     "poniva",

@@ -13,11 +13,21 @@ export const indonesian: Record<string, string> = {
         "Bandingkan paper, susun naskah, dan cek sitasi bareng AI agent.",
     "Create photo strips and Instagram Stories in your browser. Photos stay on your device.":
         "Buat photo strip dan Instagram Stories langsung di browser. Foto tetap aman di perangkatmu.",
+    "Free, open-source Spotify Web Player client for Android, Android TV and Wear OS with synced lyrics, equalizer and extensions.":
+        "Client Spotify Web Player open-source untuk Android, Android TV, dan Wear OS lengkap dengan lirik tersinkronisasi, equalizer, dan ekstensi.",
+    "Native HTTP/1.1 load testing and benchmarking tool in Blood with a live Direct3D 12 GPU dashboard, SQLite diffs and CI gates.":
+        "Tool load testing dan benchmark HTTP/1.1 native berbahan bahasa Blood dengan dashboard GPU Direct3D 12, diff SQLite, dan gate CI.",
+    "Open-source Spotify Web Player client for Android, Android TV and Wear OS.":
+        "Client Spotify Web Player open-source untuk Android, Android TV, dan Wear OS.",
+    "HTTP/1.1 load testing tool in Blood with a live GPU dashboard and SQLite diffs.":
+        "Tool load testing HTTP/1.1 berbahan Blood dengan dashboard GPU live dan diff SQLite.",
     Credentials: "Kredensial",
     Activities: "Aktivitas",
     Contact: "Kontak",
     "Have something in mind?": "Punya ide atau project?",
     "Let’s talk": "Yuk ngobrol",
+    "Open to collaborate": "Terbuka untuk kolaborasi",
+    "Drop me an email": "Kirim email ke aku",
     "West Borneo": "Kalimantan Barat",
     Main: "Utama",
     "Open navigation": "Buka navigasi",

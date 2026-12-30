@@ -44,7 +44,12 @@ export default function Footer() {
                 <span>{t("Have something in mind?")}</span>
                 <StarDivider />
                 <a href="mailto:rizqialqadrie@gmail.com">
+                    <small aria-hidden="true">{t("Open to collaborate")}</small>
                     {t("Let’s talk")} <span aria-hidden="true">&#8599;</span>
+                    <small aria-hidden="true">{t("Drop me an email")}</small>
+                    {[0, 1, 2, 3].map((corner) => (
+                        <i key={corner} aria-hidden="true" />
+                    ))}
                 </a>
             </div>
             <div className="footer-art">

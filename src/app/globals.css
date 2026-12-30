@@ -1941,14 +1941,114 @@ text.alias {
     gap: clamp(10px, 2vw, 34px);
 }
 .footer-contact a {
+    position: relative;
+    flex: none;
     display: flex;
+    justify-content: center;
     align-items: center;
     min-height: 44px;
+    padding: 0.25em 0.65em;
+    border-radius: 999px;
+    isolation: isolate;
+    color: var(--surface);
     gap: 0.25em;
     font:
-        italic 1.45em/1 "Instrument Serif",
+        italic clamp(22px, 1.3em, 32px)/1 "Instrument Serif",
         serif;
-    color: var(--accent-text);
+    letter-spacing: -0.025em;
+}
+.footer-contact a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(#fff1, #0001), var(--accent-text);
+    box-shadow:
+        inset 0 1px 0 #ffffff35,
+        0 6px 14px -5px #25214440;
+}
+.footer-contact a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+.footer-contact small,
+.footer-contact i {
+    display: none;
+}
+@media (hover: hover) and (min-width: 600px) {
+    .footer-contact {
+        padding-block: 58px;
+        padding-right: max(0px, 54px - 4vw);
+        column-gap: 32px;
+    }
+    .footer-contact a {
+        width: 168px;
+        height: 52px;
+        padding: 0;
+    }
+    .footer-contact small,
+    .footer-contact i {
+        display: block;
+        position: absolute;
+        pointer-events: none;
+        opacity: 0;
+    }
+    .footer-contact small {
+        z-index: -2;
+        padding: 0 10px 10px;
+        white-space: nowrap;
+        font: 600 11px/26px var(--font-outfit);
+        letter-spacing: normal;
+        background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+        color: var(--accent-text);
+        filter: blur(2px);
+    }
+    .footer-contact small:first-of-type {
+        top: 0;
+        left: 0;
+        border-radius: 10px 10px 0 0;
+        --offset: -26px;
+    }
+    .footer-contact small:last-of-type {
+        bottom: 0;
+        right: 0;
+        padding-block: 10px 0;
+        border-radius: 0 0 10px 10px;
+        --offset: 26px;
+    }
+    .footer-contact i {
+        width: 30px;
+        height: 30px;
+        top: 0;
+        left: 0;
+        border: solid var(--accent);
+        border-width: 1.5px 0 0 1.5px;
+        border-radius: 100% 0 0;
+    }
+    .footer-contact i:nth-of-type(even) {
+        left: auto;
+        right: 0;
+        --flip: -1;
+    }
+    .footer-contact i:nth-of-type(n + 3) {
+        top: auto;
+        bottom: 0;
+        --vertical: -1;
+    }
+    .footer-contact a:is(:hover, :focus-visible) small {
+        opacity: 1;
+        transform: translateY(var(--offset)) rotate(4deg);
+        filter: none;
+    }
+    .footer-contact a:is(:hover, :focus-visible) i {
+        opacity: 1;
+        transform: scale(var(--flip, 1), var(--vertical, 1)) translate(-29px, -25px);
+        filter: drop-shadow(-7px -7px 1px var(--accent)) drop-shadow(-14px -14px 2px var(--accent));
+    }
+    .footer-contact a:active small {
+        transform: scale(0.5);
+    }
 }
 .footer-contact a span {
     font: 400 0.68em var(--font-outfit);
@@ -2006,7 +2106,6 @@ text.alias {
         font-size: clamp(15px, 4.3vw, 18px);
         gap: 10px;
     }
-    .footer-contact > span,
     .footer-contact > a {
         white-space: nowrap;
     }
@@ -2053,11 +2152,44 @@ text.alias {
     .star-divider::after {
         animation-direction: reverse;
     }
+    @media (hover: hover) and (min-width: 600px) {
+        .footer-contact a:is(:hover, :focus-visible):not(:active) {
+            scale: 1.05;
+        }
+        .footer-contact a:is(:hover, :focus-visible) small {
+            animation: contact-tint 3s ease-in-out infinite;
+        }
+    }
+    .footer-contact a {
+        transition: scale 300ms cubic-bezier(0.2, 1.7, 0.4, 1);
+    }
+    .footer-contact a:active {
+        scale: 0.94;
+        transition-duration: 90ms;
+    }
+    .footer-contact i {
+        transform: scale(var(--flip, 1), var(--vertical, 1));
+    }
+    .footer-contact a:active i {
+        transform: scale(var(--flip, 1), var(--vertical, 1)) translate(2px, 2px);
+    }
+    .footer-contact small,
+    .footer-contact i {
+        transition:
+            filter 250ms ease,
+            transform 340ms cubic-bezier(0.2, 1.42, 0.4, 1),
+            opacity 160ms;
+    }
     .footer-contact a span {
         transition: transform 0.25s;
     }
     .footer-contact a:is(:hover, :focus-visible) span {
         transform: translate(12%, -12%);
+    }
+}
+@keyframes contact-tint {
+    50% {
+        background-color: color-mix(in srgb, #dc8ab5 26%, var(--surface));
     }
 }
 @keyframes clock-pulse {
@@ -2152,16 +2284,157 @@ footer {
 }
 .cases {
     display: grid;
-    gap: clamp(36px, 4vw, 62px) clamp(20px, 2.5vw, 38px);
+    grid-template-columns: 1fr min(49%, 54svh) 1fr;
+    gap: clamp(16px, 2vw, 32px);
+    align-items: center;
 }
-@media (min-width: 640px) {
-    .cases {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+.case-stage {
+    grid-area: 1/2;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    overflow-clip-margin: 36px;
+    aspect-ratio: 1/1.26;
+    perspective: 1100px;
+    perspective-origin: 50% 0;
+    container-type: inline-size;
+    touch-action: pan-x pinch-zoom;
+    user-select: none;
+}
+.case-stage article {
+    position: absolute;
+    width: 96%;
+    left: 2%;
+    top: 49%;
+    border-radius: 14px;
+}
+.dark .case-stage article {
+    box-shadow: 0 14px 32px -18px rgb(0 0 0 / 55%);
+}
+.case-info {
+    grid-area: 1/1;
+}
+.case-info .case-caption h3 {
+    width: 100%;
+    font-size: clamp(26px, 2.6vw, 40px);
+}
+.case-info .case-caption {
+    justify-content: flex-start;
+    margin: 0 0 12px;
+}
+.case-controls {
+    grid-area: 1/3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+.case-count {
+    font:
+        italic 26px/1 "Instrument Serif",
+        serif;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-color);
+    word-spacing: 3px;
+    margin-right: 10px;
+}
+.case-count strong {
+    display: inline-block;
+    color: var(--accent-text);
+    font-weight: inherit;
+}
+.case-controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent-text);
+    --shift: -3px;
+}
+.case-controls button:last-child {
+    --shift: 3px;
+}
+.case-controls button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+@media (hover: hover) {
+    .case-controls button:hover {
+        background-color: var(--accent-text);
+        color: var(--surface);
     }
 }
-.cases article {
-    display: flex;
-    flex-direction: column;
+@media (prefers-reduced-motion: no-preference) {
+    .case-count strong {
+        animation: case-number 220ms ease-out;
+    }
+    .case-controls button {
+        transition:
+            background-color 180ms,
+            color 180ms,
+            transform 220ms cubic-bezier(0.2, 1.6, 0.4, 1);
+    }
+    .case-controls button:active {
+        transform: scale(0.89);
+    }
+    .case-controls svg {
+        transition: transform 240ms cubic-bezier(0.2, 1.6, 0.4, 1);
+    }
+    .case-controls button:is(:hover, :focus-visible) svg {
+        transform: translateY(var(--shift));
+    }
+}
+@keyframes case-number {
+    from {
+        opacity: 0;
+        transform: translateY(0.35em);
+    }
+}
+@media (max-width: 900px) {
+    .cases {
+        grid-template-columns: 1fr auto;
+        max-width: 520px;
+        margin: auto;
+        align-items: start;
+    }
+    .case-stage {
+        grid-area: 1/1/2/3;
+        width: 100%;
+    }
+    .case-info {
+        grid-area: 2/1/3/3;
+    }
+    .case-info .case-caption h3 {
+        padding-right: 110px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+    .case-controls {
+        grid-area: 2/2;
+        z-index: 1;
+        flex-wrap: wrap;
+        width: 100px;
+    }
+    .case-controls button {
+        border: 4px solid transparent;
+        background-clip: padding-box;
+    }
+    .case-controls svg {
+        width: 17px;
+        height: 17px;
+    }
+    .case-count {
+        position: absolute;
+        transform: translateY(40px);
+        width: 100px;
+        text-align: center;
+        margin: 0;
+        font-size: 21px;
+    }
 }
 .case-frame {
     display: block;
@@ -2175,7 +2448,9 @@ button.case-frame {
     overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--line);
-    box-shadow: 0 2px 10px -4px rgb(24 22 43 / 8%);
+    box-shadow:
+        0 2px 5px rgb(24 22 43 / 6%),
+        0 12px 24px -12px rgb(24 22 43 / 18%);
     transition:
         translate 0.28s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.24s ease,
@@ -2293,7 +2568,7 @@ html:has(.case-zoom[open]) {
 .case-caption a:hover .case-arrow {
     transform: translate(2px, -2px);
 }
-.cases article > p {
+.case-info > p {
     color: var(--muted-color);
     font-size: 14.5px;
     line-height: 1.55;
@@ -2318,16 +2593,22 @@ html:has(.case-zoom[open]) {
     max-height: 100%;
     object-fit: contain;
 }
-#masjid-nurrudin button.case-frame img {
-    height: 100%;
-    object-fit: cover;
-}
+#masjid-nurrudin button.case-frame img,
 #kalimas-gallery button.case-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-#masjid-nurrudin .case-zoom .case-cover,
+.case-photo {
+    display: block;
+    width: 100%;
+    cursor: zoom-out;
+}
+.case-photo:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+}
+.case-photo .case-cover,
 .case-frame video {
     aspect-ratio: 16 / 9;
     border-radius: 8px;
@@ -3598,7 +3879,7 @@ main.font-geistSans,
     }
 }
 @media (max-width: 600px) {
-    .cases article > p {
+    .case-info > p {
         font-size: 14px;
     }
     .kit-viewport {

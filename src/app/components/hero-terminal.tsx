@@ -23,6 +23,8 @@ const editions: [slug: string, title: string, note: string][] = [
     ["kalimas-gallery", "Kalimasite", "A digital home for the people and stories of Desa Kalimas."],
     ["mutabaah", "Mutaba'ah", "Student advisors can follow daily worship records in one place."],
     ["masjid-nurrudin", "Nurrudin Mosque", "I rebuilt Nurrudin Mosque in Roblox so visitors can explore it together."],
+    ["velune", "Velune", "Open-source Spotify Web Player client for Android, Android TV and Wear OS."],
+    ["bloodforge", "Bloodforge", "HTTP/1.1 load testing tool in Blood with a live GPU dashboard and SQLite diffs."],
 ];
 
 const COMMAND_NAMES = [
@@ -40,7 +42,7 @@ const COMMAND_NAMES = [
 const HELP_ITEMS: [cmd: string, en: string, id: string][] = [
     ["whoami", "profile & bio", "profil & bio"],
     ["skills", "tech stack", "tech stack"],
-    ["projects", "all 8 builds", "semua 8 project"],
+    ["projects", "all 10 builds", "semua 10 project"],
     ["credentials", "certs & HKI", "sertifikat & HKI"],
     ["activities", "recent timeline", "aktivitas terbaru"],
     ["contact", "socials & links", "sosial & link"],
